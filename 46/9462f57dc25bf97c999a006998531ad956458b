@@ -1,0 +1,96 @@
+the-daily-room/tests/site.mjs
+  s_b45306ee107ccf::t_02c5567d6b9375 1-62
+the-daily-room/tests/serve.mjs
+  s_b45306ee107ccf::t_02c5567d6b9375 1-30
+the-daily-room/tests/play.mjs
+  s_b45306ee107ccf::t_02c5567d6b9375 2-57
+  s_b45306ee107ccf::t_b0dbce0edf23a0 1
+the-daily-room/tests/kits.mjs
+  s_b45306ee107ccf::t_02c5567d6b9375 7-62
+  s_b45306ee107ccf::t_e7a583c7672768 1-6,63-64
+the-daily-room/tools/props.mjs
+  s_b45306ee107ccf::t_02c5567d6b9375 8-80
+  s_b45306ee107ccf::t_76c1529e01b3e7 1-7,81-86
+.github/workflows/deploy.yml
+  s_b45306ee107ccf::t_08fd79c3a94dc0 26
+.gitignore
+  s_b45306ee107ccf::t_5fa0827c2389ab 1-5
+README.md
+  s_b45306ee107ccf::t_2ea73b22c10382 3,5-7
+the-daily-room/README.md
+  s_b45306ee107ccf::t_090e48ae943ab4 1-58
+the-daily-room/SPEC.md
+  s_b45306ee107ccf::t_3f183f96b0b32b 1-555
+the-daily-room/days/001.json
+  s_b45306ee107ccf::t_f1958beb6679e3 1-812
+the-daily-room/days/002.json
+  s_b45306ee107ccf::t_9ae116f7064402 1-179
+the-daily-room/engine/core.js
+  s_b45306ee107ccf::t_d312f89686ea9a 1-613
+the-daily-room/engine/engine.css
+  s_b45306ee107ccf::t_34c0d53c904b95 1-345
+the-daily-room/engine/engine.js
+  s_b45306ee107ccf::t_21589a17bf5d23 1-1068
+the-daily-room/engine/icon.svg
+  s_b45306ee107ccf::t_1ef2dd31eba4f4 1
+the-daily-room/engine/kits.js
+  s_b45306ee107ccf::t_c4d560c08d2e8b 1-306
+the-daily-room/engine/vendor/react-dom.production.min.js
+  s_b45306ee107ccf::t_cb94be04a5bfce 1-267
+the-daily-room/engine/vendor/react.production.min.js
+  s_b45306ee107ccf::t_c861e128f6c0e7 1-31
+the-daily-room/props/AUTHORING.md
+  s_b45306ee107ccf::t_16acf3288a875f 1-149
+the-daily-room/props/_base.json
+  s_b45306ee107ccf::t_44f3f2895ff0e7 1-41
+the-daily-room/props/architecture.json
+  s_b45306ee107ccf::t_4c396f49850e19 1-40
+the-daily-room/props/backdrops.json
+  s_b45306ee107ccf::t_8b0793898302cc 1-1023
+the-daily-room/props/containers.json
+  s_b45306ee107ccf::t_a9c71a43a63da8 1-867
+the-daily-room/props/decor.json
+  s_b45306ee107ccf::t_3246ae16a1e942 1-789
+the-daily-room/props/furniture.json
+  s_b45306ee107ccf::t_c212435cf4d898 1-1017
+the-daily-room/props/items.json
+  s_b45306ee107ccf::t_ad7b8c4f0cbf8b 1-1086
+the-daily-room/props/lighthouse.json
+  s_b45306ee107ccf::t_527764128055b2 1-85
+the-daily-room/props/lights.json
+  s_b45306ee107ccf::t_aa47fe02c70e33 1-41
+the-daily-room/props/locks.json
+  s_b45306ee107ccf::t_6e3fddb580e9ea 1-882
+the-daily-room/props/machines.json
+  s_b45306ee107ccf::t_020350d4402655 1-1175
+the-daily-room/props/symbols.json
+  s_b45306ee107ccf::t_366a97b3e6c639 1-654
+the-daily-room/tests/rooms/objects-test.json
+  s_b45306ee107ccf::t_4b88e5d4b59d33 1-66
+the-daily-room/tests/rooms/test-bench.json
+  s_b45306ee107ccf::t_8b7c9a56558129 1-126
+the-daily-room/tools/lib.mjs
+  s_b45306ee107ccf::t_f0688286cb552e 1-34
+the-daily-room/tools/package.json
+  s_b45306ee107ccf::t_6e9be9ee74393e 1-7
+the-daily-room/tools/site.mjs
+  s_b45306ee107ccf::t_6f1f3930ef2e3d 1-91
+the-daily-room/tools/validate.mjs
+  s_b45306ee107ccf::t_d32dceff6cdaee 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "469462f57dc25bf97c999a006998531ad956458b",
+  "prompts": {},
+  "sessions": {
+    "s_b45306ee107ccf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15044b79-816c-408a-8581-4e565b5a654e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}
