@@ -1,0 +1,126 @@
+{
+  "//": "Not a daily room: a test bench that exercises every mechanic the lighthouse does not use. tests/play.mjs plays it.",
+  "engine": "1.0",
+  "number": 0,
+  "title": "The Test Bench",
+  "story": { "intro": ["A workshop where every new mechanism is tried before it goes into a real room."], "outro": "Every mechanism on the bench worked." },
+  "intro": { "preview": "bench", "help": "Two walls. Turn the painting, crack the keypad, set the levers, tune the radio, spin the safe, fix the tiles." },
+  "theme": { "palette": { "ink": "#2b2726", "wall": "#9a8f7a", "wallD": "#857a66", "wood": "#87654a", "woodD": "#5e4535", "woodL": "#a3805f", "brass": "#c4a04c", "brassD": "#8f702d", "cream": "#ebdfc3", "rust": "#a64b36", "teal": "#4f7f7a", "hole": "#231c19", "lamp": "#ffd86b", "floor": "#6a5444" } },
+  "ui": { "text": { "startDesktop": "Use the arrows to turn between the two walls." } },
+  "sound": { "ambient": "clock" },
+  "defs": { "patterns": { "pPaper": { "kind": "stripes", "size": 18, "color": "wallD", "bg": "wall", "width": 3 } } },
+  "consts": { "CODE": [3, 1, 4] },
+  "state": {
+    "angle": 0, "paintingDone": false,
+    "code": [], "padDone": false,
+    "levers": [0, 0, 1, 1, 1], "leversDone": false,
+    "freq": 0, "radioDone": false,
+    "dial": 0, "safeOpen": false,
+    "tiles": [1, 0, 3, 2], "tilesDone": false,
+    "shelfTaken": false, "pump": 0, "pumped": false
+  },
+  "items": {
+    "halfA": { "name": "Bow of a key", "icon": { "viewBox": "-14 -14 40 28", "g": [{ "circle": [0, 0, 9, 0.3, 14], "fill": "brass" }] },
+      "combine": [{ "with": "halfB", "run": [{ "take": ["halfA", "halfB"] }, { "give": "key" }, { "sfx": "magic" }, { "say": "The two halves click together into a key." }] }] },
+    "halfB": { "name": "Blade of a key", "icon": { "viewBox": "0 -14 40 28", "g": [{ "rect": [4, -3, 30, 6, 0.3], "fill": "brass" }] } },
+    "key": { "name": "Workshop key", "icon": { "viewBox": "-14 -14 64 28", "g": [{ "circle": [0, 0, 9, 0.3, 14], "fill": "brass" }, { "rect": [8, -3, 34, 6, 0.3], "fill": "brass" }] } }
+  },
+  "symbols": {
+    "painting": [
+      { "rect": [-90, -60, 180, 120], "fill": "woodD" },
+      { "rect": [-78, -48, 156, 96], "fill": "cream" },
+      { "blob": [-30, 10, 26], "fill": "teal" },
+      { "star": [40, -12, 18, 8], "fill": "lamp" },
+      { "text": "314", "at": [0, 40], "size": 26, "font": "serif", "rotate": 180, "fill": "rust" }
+    ]
+  },
+  "room": { "size": [1000, 620], "label": "The test bench", "background": [
+    { "rect": [0, 0, 1000, 620], "exact": true, "fill": "@pPaper", "stroke": "none" },
+    { "rect": [0, 545, 1000, 75], "exact": true, "fill": "floor", "stroke": "none" },
+    { "line": [0, 545, 1000, 545] }
+  ] },
+  "walls": [
+    { "id": "bench", "name": "Bench wall", "g": [
+      { "use": "painting", "at": [220, 220], "rotate": "=angle", "cls": "smooth", "hot": { "label": "Painting", "box": [120, 150, 200, 140], "tip": [220, 140], "open": "painting" } },
+      { "g": [{ "rect": [430, 180, 110, 150], "fill": "brass" }, { "repeat": 9, "g": [{ "rect": ["=446+(i%3)*28", "=200+floor(i/3)*36", 22, 26, 0.4], "fill": "cream", "sw": 2 }] }],
+        "hot": { "label": "Keypad", "box": [430, 180, 110, 150], "open": "keypad" } },
+      { "g": [{ "rect": [620, 200, 170, 110], "fill": "woodD" }, { "repeat": "=levers", "as": "l", "g": [{ "rect": ["=640+i*28", "=l?214:250", 14, 40, 0.4], "fill": "=l?'lamp':'cream'", "sw": 2 }] }],
+        "hot": { "label": "Lever panel", "box": [620, 200, 170, 110], "open": "levers" } },
+      { "g": [{ "rect": [840, 150, 120, 395], "fill": "wood" }, { "circle": [940, 360, 7, 0.4, 14], "fill": "brass" }, { "text": "{leversDone && radioDone && tilesDone && paintingDone ? 'READY' : 'LOCKED'}", "at": [900, 200], "size": 16, "font": "display", "fill": "cream" }],
+        "hot": { "label": "Exit door", "box": [840, 150, 120, 395], "open": "door" } }
+    ] },
+    { "id": "shelf", "name": "Shelf wall", "g": [
+      { "g": [{ "rect": [120, 220, 180, 120], "fill": "woodL" }, { "circle": [170, 280, 30, 0.6], "fill": "cream" }, { "rect": [220, 250, 60, 10, 0.4], "fill": "=radioDone?'lamp':'woodD'" }],
+        "hot": { "label": "Radio", "box": [120, 220, 180, 120], "open": "radio" } },
+      { "g": [{ "rect": [380, 300, 160, 200], "fill": "#4a4643" }, { "circle": [460, 400, 40, 0.6], "fill": "brass" }, { "rect": [400, 320, 120, 160], "fill": "hole", "when": "safeOpen" }],
+        "hot": { "label": "Safe", "box": [380, 300, 160, 200], "open": "safe" } },
+      { "g": [{ "rect": [620, 240, 140, 140], "fill": "woodD" }, { "rect": [636, 256, 108, 108], "fill": "=tilesDone?'lamp':'cream'" }],
+        "hot": { "label": "Tile box", "box": [620, 240, 140, 140], "open": "tiles" } },
+      { "g": [{ "rect": [820, 200, 120, 30], "fill": "woodL" }, { "rect": [850, 180, 40, 8, 0.3], "fill": "brass", "when": "!shelfTaken" }],
+        "hot": { "label": "Pump", "box": [800, 160, 160, 380], "open": "pump" } }
+    ] }
+  ],
+  "views": {
+    "painting": { "title": "Painting", "caption": "{paintingDone?'Upside down, the numbers make sense.':'It turns on its nail. Drag it round.'}", "body": [
+      { "type": "art", "viewBox": "-120 -100 240 200", "size": "m", "frame": "zoom", "label": "The painting", "g": [
+        { "use": "painting", "rotate": "=angle", "cls": "smooth", "label": "Turn the painting",
+          "drag": { "mode": "rotate", "var": "angle", "center": [0, 0], "step": 90 } }
+      ] }
+    ] },
+    "keypad": { "title": "Keypad", "caption": "{padDone?'Something dropped into the tray.':'Three digits.'}", "body": [
+      { "type": "keypad", "var": "code", "length": 3, "auto": true, "when": "!padDone",
+        "onSubmit": [{ "if": "code==CODE", "then": [{ "sfx": "solve" }, { "set": { "padDone": true } }, { "give": "halfA" }, { "fb": { "text": "Accepted.", "ok": true } }], "else": [{ "wrong": "Rejected." }, { "reset": "code" }] }] }
+    ] },
+    "levers": { "title": "Lever panel", "caption": "{leversDone?'All the lamps are lit.':'Each lever also flips its right-hand neighbour.'}", "body": [
+      { "type": "switches", "var": "levers", "look": "lever", "name": "Lever", "links": [[1], [2], [3], [4], []] }
+    ] },
+    "radio": { "title": "Radio", "caption": "{radioDone?'A clear voice: the station is found.':'Static.'}", "body": [
+      { "type": "slider", "var": "freq", "min": 0, "max": 10, "step": 1, "label": "Tuning", "show": "{v} MHz", "marks": ["0", "5", "10"] }
+    ] },
+    "safe": { "title": "Safe", "caption": "{safeOpen?'The door swings open.':'Turn the dial to three quarters and let go.'}", "body": [
+      { "type": "rotor", "var": "dial", "step": 30, "label": "Safe dial", "show": "{v}°", "when": "!safeOpen",
+        "onRelease": [{ "if": "dial==270", "then": [{ "sfx": "unlock" }, { "set": { "safeOpen": true } }, { "give": "halfB" }, { "fb": { "text": "Open!", "ok": true } }] }] }
+    ] },
+    "tiles": { "title": "Tile box", "caption": "{tilesDone?'The pattern is whole.':'Swap tiles to put the bars in order.'}", "body": [
+      { "type": "grid", "var": "tiles", "rows": 2, "cols": 2, "mode": "swap", "aria": "Tile {i+1}",
+        "cell": [{ "rect": [10, "=80-v*20", 80, "=10+v*20"], "exact": true, "fill": "teal", "stroke": "none" }, { "text": "{v+1}", "at": [50, 40], "size": 24, "font": "serif" }] }
+    ] },
+    "pump": { "title": "Pump", "caption": "{pumped?'Pumped.':'Press and hold the handle.'}", "body": [
+      { "type": "art", "viewBox": "0 0 200 200", "size": "s", "label": "Pump", "g": [
+        { "rect": [40, "=160-pump*100", 120, "=20+pump*100"], "exact": true, "fill": "teal", "stroke": "none" },
+        { "rect": [60, 20, 80, 30, 0.6], "fill": "brass", "label": "Pump handle", "hold": { "ms": 700, "var": "pump", "keep": true, "onComplete": [{ "set": { "pumped": true } }, { "sfx": "pour" }] } }
+      ] }
+    ] },
+    "door": { "title": "Exit door", "caption": "Needs the lamps, the radio, the tiles, the painting and a key.", "body": [
+      { "type": "controls", "children": [
+        { "type": "button", "label": "UNLOCK", "onClick": [
+          { "if": "selected=='key' && leversDone && radioDone && tilesDone && paintingDone && pumped", "then": [{ "sfx": "unlock" }, { "fb": { "text": "Unlocked.", "ok": true } }, { "escape": { "wall": "bench" } }], "else": [{ "wrong": "Not yet." }] }
+        ] }
+      ] }
+    ] }
+  },
+  "rules": [
+    { "when": "mod(angle,360)==180", "do": [{ "set": { "paintingDone": true } }, { "sfx": "chime" }] },
+    { "when": "all(levers,1)", "do": [{ "set": { "leversDone": true } }, { "say": "The lever lamps are all lit." }] },
+    { "when": "freq==7", "do": [{ "set": { "radioDone": true } }] },
+    { "when": "tiles==[0,1,2,3]", "do": [{ "set": { "tilesDone": true } }, { "sfx": "solve" }] }
+  ],
+  "goals": [
+    { "id": "all", "done": "escaped", "hints": ["Every object on the bench is a test.", "Each close-up's caption says what it wants.", "Painting 180°, code 314, first lever, 7 MHz, safe 270°, tiles 1-2-3-4, hold the pump, combine the halves."] }
+  ],
+  "walkthrough": [
+    { "click": "Painting" }, { "key": "ArrowRight", "on": "Turn the painting", "times": 2 }, { "expect": "Upside down" }, { "back": true },
+    { "click": "Keypad" }, { "press": "9" }, { "press": "9" }, { "press": "9" }, { "expect": "Rejected." },
+    { "press": "3" }, { "press": "1" }, { "press": "4" }, { "expect": "Accepted." }, { "expectItem": "Bow of a key" }, { "back": true },
+    { "click": "Lever panel" }, { "click": "Lever 1" }, { "expect": "All the lamps are lit." }, { "back": true },
+    { "turn": "right" }, { "expectWall": "Shelf wall" },
+    { "click": "Radio" }, { "key": "ArrowRight", "on": "Tuning", "times": 7 }, { "expect": "the station is found" }, { "back": true },
+    { "click": "Safe" }, { "key": "ArrowRight", "on": "Safe dial", "times": 9 }, { "expect": "Open!" }, { "expectItem": "Blade of a key" }, { "back": true },
+    { "click": "Tile box" }, { "click": "Tile 1" }, { "click": "Tile 2" }, { "click": "Tile 3" }, { "click": "Tile 4" }, { "expect": "The pattern is whole." }, { "back": true },
+    { "click": "Pump" }, { "key": "Enter", "on": "Pump handle" }, { "expect": "Pumped." }, { "back": true },
+    { "select": "Bow of a key" }, { "select": "Blade of a key" }, { "expectItem": "Workshop key" },
+    { "turn": "left" }, { "click": "Exit door" }, { "press": "UNLOCK" }, { "expect": "Not yet." },
+    { "select": "Workshop key" }, { "press": "UNLOCK" }, { "expect": "Unlocked." }, { "wait": 5400 },
+    { "expect": "YOU ESCAPED!" }, { "expect": "Every mechanism on the bench worked." }
+  ]
+}

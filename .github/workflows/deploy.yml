@@ -23,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: mkdir _site && cp index.html favicon.png _site/
+      - run: node the-daily-room/tools/site.mjs _site/the-daily-room
       - uses: actions/upload-pages-artifact@v5
       - id: deployment
         uses: actions/deploy-pages@v5

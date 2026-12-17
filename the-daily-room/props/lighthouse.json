@@ -1,0 +1,85 @@
+{
+  "category": "lighthouse",
+  "props": {
+    "seaChest": {
+      "name": "Sea chest", "anchor": "floor", "size": [290, 200],
+      "desc": "Wooden chest with iron bands and a brass hasp that shows a row of symbols. Opens to show contents.",
+      "tags": ["container", "chest", "wood", "nautical", "lock"],
+      "params": { "open": false, "empty": false, "value": [0, 0, 0, 0], "symbol": "signalFlag", "label": "FROM THE MASTHEAD DOWN", "color": "wood" },
+      "paramDocs": { "open": "lid up", "empty": "contents taken", "value": "symbol indices shown on the hasp", "label": "text under the symbols" },
+      "variants": [{}, { "open": true }, { "open": true, "empty": true, "value": [2, 3, 0, 4] }],
+      "slots": { "inside": [0, -100] },
+      "g": [{ "g": [
+        { "g": [
+          { "path": "M472 452 L490 372 Q600 346 710 372 L728 452 Z", "fill": "woodD" },
+          { "path": "M486 448 L500 384 Q600 362 700 384 L714 448 Z", "fill": "#3a2b22", "stroke": "none" },
+          { "rect": [480, 440, 240, 14, 0.6], "fill": "hole" }
+        ], "when": "open" },
+        { "path": "M468 456 Q600 404 732 456 Z", "fill": "woodD", "when": "!open" },
+        { "rect": [470, 452, 260, 94], "fill": "=color" },
+        { "rect": [500, 452, 16, 94, 0.6], "fill": "iron" },
+        { "rect": [684, 452, 16, 94, 0.6], "fill": "iron" },
+        { "rect": [458, 480, 12, 22, 0.5], "fill": "iron", "sw": 2 },
+        { "rect": [730, 480, 12, 22, 0.5], "fill": "iron", "sw": 2 },
+        { "rect": [548, 466, 104, 48, 0.6], "fill": "brass" },
+        { "repeat": "=value", "as": "kk", "g": [{ "use": "=symbol", "with": { "k": "=kk" }, "transform": "translate({567+i*22} 480.5) scale(.35)" }] },
+        { "text": "{label}", "at": [600, 505], "size": 7.4, "spacing": 0.6, "font": "serif", "fill": "ink" }
+      ], "transform": "translate(-600 -546)" }]
+    },
+    "signalFlag": {
+      "name": "Signal flag", "anchor": "item", "size": [52, 32], "count": 5,
+      "names": ["red", "blue with a white border", "ochre with a black ball", "black and white checks", "white with a red cross"],
+      "desc": "Five nautical signal flags. A symbol set: use it on dials, keypads, tiles and as clues.",
+      "tags": ["symbol", "flag", "nautical", "code"],
+      "params": { "k": 0 },
+      "variants": [{ "k": 0 }, { "k": 1 }, { "k": 2 }, { "k": 3 }, { "k": 4 }],
+      "g": [{ "g": [
+        { "rect": [-26, -16, 52, 32], "exact": true, "fill": "=k==0?'rust':k==2?'ochre':'cream'" },
+        { "rect": [-16.6, -8.96, 33.28, 17.92], "exact": true, "fill": "blue", "when": "k==1" },
+        { "circle": [0, 0, 8.96], "exact": true, "fill": "ink", "when": "k==2" },
+        { "rect": [-26, -16, 26, 16], "exact": true, "fill": "ink", "when": "k==3" },
+        { "rect": [0, 0, 26, 16], "exact": true, "fill": "ink", "when": "k==3" },
+        { "rect": [-5.2, -16, 10.4, 32], "exact": true, "fill": "rust", "when": "k==4" },
+        { "rect": [-26, -3.84, 52, 7.68], "exact": true, "fill": "rust", "when": "k==4" },
+        { "rect": [-26, -16, 52, 32], "exact": true, "fill": "none", "stroke": "ink", "sw": 2.5 }
+      ], "stroke": "none" }]
+    },
+    "glassPrism": {
+      "name": "Glass prism", "anchor": "item", "size": [32, 30],
+      "desc": "A cut triangular prism. Good as one of several matching pieces.",
+      "tags": ["item", "glass", "lens", "light"],
+      "params": {},
+      "g": [
+        { "poly": [[-14, 12], [14, 12], [0, -14]], "j": 0.4, "fill": "#cde3e5" },
+        { "path": "M-2 -8 L-9 9", "stroke": "white", "sw": 2.5, "fill": "none", "opacity": 0.8 },
+        { "path": "M0 -14 L3 12", "stroke": "ink", "sw": 1.2, "fill": "none", "opacity": 0.35 }
+      ]
+    },
+    "brassKey": {
+      "name": "Small brass key", "anchor": "item", "size": [56, 22],
+      "desc": "A small old key.",
+      "tags": ["item", "key", "brass"],
+      "params": { "color": "brass" },
+      "g": [{ "g": [
+        { "rect": [8, -2.5, 34, 5, 0.3], "fill": "=color" },
+        { "rect": [32, 2, 4, 7, 0.2], "fill": "=color" },
+        { "rect": [38, 2, 4, 5, 0.2], "fill": "=color" },
+        { "circle": [0, 0, 9, 0.3, 14], "fill": "=color" },
+        { "circle": [0, 0, 3.5, 0.2, 10], "fill": "hole" }
+      ], "transform": "translate(-17 0)", "sw": 2 }]
+    },
+    "turningHandle": {
+      "name": "Turning handle", "anchor": "item", "size": [130, 36],
+      "desc": "A brass crank handle with a square boss. Fits a square socket.",
+      "tags": ["item", "handle", "crank", "brass", "tool"],
+      "params": {},
+      "g": [{ "g": [
+        { "poly": [[0, -8], [92, -6], [92, 6], [0, 8]], "j": 0.6, "fill": "brass" },
+        { "path": "M4 -4 L88 -3", "stroke": "brassL", "sw": 2.5, "fill": "none" },
+        { "rect": [-16, -16, 32, 32, 0.6], "fill": "brassD" },
+        { "rect": [-6, -6, 12, 12, 0.4], "fill": "hole" },
+        { "circle": [98, 0, 13, 0.5, 16], "fill": "woodL" }
+      ], "transform": "translate(-48 0)" }]
+    }
+  }
+}

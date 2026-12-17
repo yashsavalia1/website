@@ -1,0 +1,1086 @@
+{
+  "category": "items",
+  "props": {
+    "ironKey": {
+      "name": "Iron key",
+      "anchor": "item",
+      "size": [74,34],
+      "desc": "A heavy old iron key with an open ring bow and a big slotted bit.",
+      "tags": ["item","key","iron","metal"],
+      "roles": ["item","pickup"],
+      "params": {"color":"stoneD"},
+      "g": [{ "sw":2.5,"at":[1.5,-0.5], "g": [
+        {"rect":[-10,-4,43,8,0.5],"fill":"=color"},
+        {"poly":[[14,3],[32,3],[32,15],[26,15],[26,10],[21,10],[21,15],[14,15]],"j":0.5,"fill":"=color"},
+        {"path":"M-33 0 A11 11 0 1 1 -11 0 A11 11 0 1 1 -33 0","fill":"none","stroke":"ink","sw":10.1},
+        {"path":"M-33 0 A11 11 0 1 1 -11 0 A11 11 0 1 1 -33 0","fill":"none","stroke":"=color","sw":5.5},
+        {"rect":[-9,-7,6,14,0.5],"fill":"=color"},
+        {"path":"M0 -1.5 L30 -1.5","fill":"none","stroke":"white","sw":2,"opacity":0.35},
+        {"path":"M-31 -6 A11 11 0 0 1 -23 -11","fill":"none","stroke":"white","sw":2,"opacity":0.35}
+      ] }]
+    },
+    "skeletonKey": {
+      "name": "Skeleton key",
+      "anchor": "item",
+      "size": [34,78],
+      "desc": "A bone-white key with a skull for a bow.",
+      "tags": ["item","key","bone","spooky"],
+      "roles": ["item","pickup"],
+      "params": {"color":"cream"},
+      "g": [{ "sw":2.5, "g": [
+        {"rect":[-3.5,-10,7,47,0.5],"fill":"=color"},
+        {"poly":[[3,20],[14,20],[14,25],[9,25],[9,29],[14,29],[14,35],[3,35]],"j":0.5,"fill":"=color"},
+        {"path":"M-8 -14 L-8 -7 L8 -7 L8 -14 Q16 -19 15.5 -26 Q14 -37.5 0 -37.5 Q-14 -37.5 -15.5 -26 Q-16 -19 -8 -14 Z","fill":"=color"},
+        {"ellipse":[-6.5,-23,4,4.8,0.4,20],"fill":"hole","stroke":"none"},
+        {"ellipse":[6.5,-23,4,4.8,0.4,20],"fill":"hole","stroke":"none"},
+        {"poly":[[0,-18],[2.5,-14],[-2.5,-14]],"j":0.2,"fill":"hole","stroke":"none"},
+        {"path":"M-3 -11 L-3 -7 M3 -11 L3 -7","fill":"none","sw":1.5},
+        {"rect":[-6.5,0,13,5,0.5],"fill":"=color"}
+      ] }]
+    },
+    "silverKey": {
+      "name": "Silver key",
+      "anchor": "item",
+      "size": [66,31],
+      "desc": "A modern flat house key with a toothed blade.",
+      "tags": ["item","key","silver","metal","house"],
+      "roles": ["item","pickup"],
+      "params": {"color":"silver"},
+      "g": [{ "sw":2.5,"at":[0.5,0], "g": [
+        {"path":"M-8 -6 L24 -6 L31 0 L27 5 L24 2 L20.5 6 L17 2 L13.5 6.5 L10 2 L6.5 6 L3 2 L0 6 L-8 6 Z","fill":"=color"},
+        {"path":"M-6 -2 L24 -2","fill":"none","sw":1.6,"stroke":"steelD"},
+        {"path":"M-18 -14 Q-6 -13.5 -5 -5 L-5 5 Q-6 13.5 -18 14 Q-32 13 -32 0 Q-32 -13 -18 -14 Z","fill":"=color"},
+        {"circle":[-23,0,4,0.4,20],"fill":"hole"},
+        {"path":"M-28 -4 Q-25 -10 -17 -10.5","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "goldKey": {
+      "name": "Gold key",
+      "anchor": "item",
+      "size": [77,42],
+      "desc": "An ornate golden key with a clover bow and a red stone.",
+      "tags": ["item","key","gold","ornate","treasure"],
+      "roles": ["item","pickup"],
+      "params": {"color":"gold","stone":"red"},
+      "g": [{ "sw":2.5,"at":[0.5,0], "g": [
+        {"rect":[-12,-3.5,48,7,0.5],"fill":"=color"},
+        {"poly":[[18,-14],[24,-14],[24,-9],[29,-9],[29,-14],[35,-14],[35,14],[29,14],[29,9],[24,9],[24,14],[18,14]],"j":0.5,"fill":"=color"},
+        {"path":"M24 -3 L29 -3 M24 3 L29 3","fill":"none","sw":1.6},
+        {"circle":[-29,0,8.5,0.4,20],"fill":"=color"},
+        {"circle":[-19,-10.5,8.5,0.4,20],"fill":"=color"},
+        {"circle":[-19,10.5,8.5,0.4,20],"fill":"=color"},
+        {"circle":[-30,0,3,0.4,12],"fill":"hole","sw":2},
+        {"circle":[-18.5,-11.5,3,0.4,12],"fill":"hole","sw":2},
+        {"circle":[-18.5,11.5,3,0.4,12],"fill":"hole","sw":2},
+        {"circle":[-19,0,5,0.4,14],"fill":"=stone","sw":2},
+        {"rect":[-7,-7,6,14,0.5],"fill":"=color"},
+        {"path":"M3 -1 L15 -1","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "heartKey": {
+      "name": "Heart key",
+      "anchor": "item",
+      "size": [36,74],
+      "desc": "A small rosy key with a heart-shaped bow.",
+      "tags": ["item","key","heart","love"],
+      "roles": ["item","pickup"],
+      "params": {"color":"rose"},
+      "g": [{ "sw":2.5, "g": [
+        {"rect":[-3.5,-8,7,43,0.5],"fill":"=color"},
+        {"rect":[3,19,9,5.5,0.5],"fill":"=color"},
+        {"rect":[3,28.5,12,6,0.5],"fill":"=color"},
+        {"path":"M0 -3 Q-17 -15 -16.5 -25 Q-15 -35.5 -7 -35.5 Q-2 -35.5 0 -30 Q2 -35.5 7 -35.5 Q15 -35.5 16.5 -25 Q17 -15 0 -3 Z","fill":"=color"},
+        {"path":"M0 -12.5 Q-8 -18 -7.5 -22.5 Q-6 -27 -2.5 -25.5 L0 -23 L2.5 -25.5 Q6 -27 7.5 -22.5 Q8 -18 0 -12.5 Z","fill":"hole","sw":2},
+        {"path":"M-12.5 -25 Q-11.5 -31 -7 -31.5","fill":"none","stroke":"white","sw":2,"opacity":0.6},
+        {"rect":[-6,2,12,5,0.5],"fill":"=color"}
+      ] }]
+    },
+    "carKey": {
+      "name": "Car key",
+      "anchor": "item",
+      "size": [81,35],
+      "desc": "A car key with a plastic remote head and a metal blade.",
+      "tags": ["item","key","car","vehicle","remote"],
+      "roles": ["item","pickup"],
+      "params": {"color":"slate","accent":"red"},
+      "g": [{ "sw":2.5, "g": [
+        {"path":"M-37 0 A6 6 0 1 1 -25 0 A6 6 0 1 1 -37 0","fill":"none","stroke":"ink","sw":6.4},
+        {"path":"M-37 0 A6 6 0 1 1 -25 0 A6 6 0 1 1 -37 0","fill":"none","stroke":"steelL","sw":2.2},
+        {"poly":[[6,-5],[34,-5],[38,0],[34,5],[6,5]],"j":0.5,"fill":"steelL"},
+        {"path":"M10 0 L32 0","fill":"none","sw":2,"stroke":"steelD"},
+        {"path":"M-18 -16 L4 -16 Q10 -14 10 -7 L10 7 Q10 14 4 16 L-18 16 Q-27 14 -27 0 Q-27 -14 -18 -16 Z","fill":"=color"},
+        {"path":"M-15 -11.5 L-1 -11.1 Q2 -11.5 2 -8.5 L1.6 -5.5 Q2 -2.5 -1 -2.8 L-15 -2.5 Q-18 -2.5 -17.7 -5.5 L-18 -8.5 Q-18 -11.5 -15 -11.5 Z","fill":"=accent","sw":2},
+        {"path":"M-15 2.5 L-1 2.9 Q2 2.5 2 5.5 L1.6 8.5 Q2 11.5 -1 11.2 L-15 11.5 Q-18 11.5 -17.7 8.5 L-18 5.5 Q-18 2.5 -15 2.5 Z","fill":"greyL","sw":2}
+      ] }]
+    },
+    "keycard": {
+      "name": "Keycard",
+      "anchor": "item",
+      "size": [77,51],
+      "desc": "A plastic access card with a magnetic stripe, a chip and a word on it.",
+      "tags": ["item","key","card","access","office","modern"],
+      "roles": ["item","pickup"],
+      "params": {"color":"blue","text":"STAFF"},
+      "variants": [{},{"color":"rust","text":"LAB 4"}],
+      "paramDocs": {"text":"word printed on the card, up to 8 letters, shrinks to fit"},
+      "g": [{ "sw":2.5, "g": [
+        {"path":"M-32 -24 L32 -23.6 Q37 -24 37 -19 L36.6 19 Q37 24 32 23.7 L-32 24 Q-37 24 -36.7 19 L-37 -19 Q-37 -24 -32 -24 Z","fill":"=color"},
+        {"rect":[-36,-17,72,9,0.2],"fill":"black","stroke":"none"},
+        {"path":"M-28 -2 L-17 -1.6 Q-15 -2 -15 0 L-15.4 8 Q-15 10 -17 9.7 L-28 10 Q-30 10 -29.7 8 L-30 0 Q-30 -2 -28 -2 Z","fill":"brassL","sw":1.6},
+        {"path":"M-30 4 L-15 4 M-22.5 -2 L-22.5 10","fill":"none","sw":1.2},
+        {"text":"{text}","at":[11,9],"size":"=min(14,66/max(1,len(str(text))))","font":"sans","fill":"white","weight":700},
+        {"rect":[-30,15,36,3.5,0.2],"fill":"white","stroke":"none","opacity":0.5}
+      ] }]
+    },
+    "screwdriver": {
+      "name": "Screwdriver",
+      "anchor": "item",
+      "size": [81,80],
+      "desc": "A flat-head screwdriver with a chunky handle.",
+      "tags": ["item","tool","metal","repair"],
+      "roles": ["item","pickup"],
+      "params": {"color":"ochre"},
+      "g": [{ "sw":2.5,"at":[0.5,-0.5], "g": [
+        {"g":[{"rect":[-10,-3.5,46,7,0.5],"fill":"steelL"},{"poly":[[34,-3.5],[41,-6],[50,-4],[50,4],[41,6],[34,3.5]],"j":0.5,"fill":"steelL"},{"path":"M-46 -9 Q-51 0 -46 9 L-22 10 Q-16 6 -8 7 L-8 -7 Q-16 -6 -22 -10 Z","fill":"=color"},{"path":"M-42 -3.5 L-20 -3.5 M-42 3.5 L-20 3.5","fill":"none","sw":1.6},{"path":"M-2 -.5 L34 -.5","fill":"none","stroke":"white","sw":2,"opacity":0.6}],"rotate":-45}
+      ] }]
+    },
+    "hammer": {
+      "name": "Hammer",
+      "anchor": "item",
+      "size": [77,87],
+      "desc": "A claw hammer with a wooden handle.",
+      "tags": ["item","tool","metal","wood","repair"],
+      "roles": ["item","pickup"],
+      "params": {"color":"woodL"},
+      "g": [{ "sw":2.5,"at":[-9.5,-2], "g": [
+        {"g":[{"path":"M-5 -26 L5 -26 L5 10 L7 44 L-7 44 L-5 10 Z","fill":"=color"},{"path":"M-1.5 -8 L-2 38","fill":"none","stroke":"white","sw":2,"opacity":0.35},{"path":"M33 -42 L33 -20 L23 -20 L20 -24 L8 -23 L-8 -23 Q-22 -22 -33 -9 Q-30 -34 -8 -39 L20 -38 L23 -42 Z","fill":"steel"},{"path":"M-20 -30 Q-12 -35 -2 -35 L18 -34","fill":"none","stroke":"white","sw":2,"opacity":0.6},{"path":"M22 -37 L22 -25","fill":"none","sw":1.6}],"rotate":22}
+      ] }]
+    },
+    "wrench": {
+      "name": "Wrench",
+      "anchor": "item",
+      "size": [82,82],
+      "desc": "A steel spanner with one open jaw and one ring end.",
+      "tags": ["item","tool","metal","repair","spanner"],
+      "roles": ["item","pickup"],
+      "params": {"color":"steel"},
+      "g": [{ "sw":2.5,"at":[-1,1], "g": [
+        {"g":[{"path":"M-26 -5.5 L20 -5.5 Q24 -16 38 -15.5 L48 -9 L36 -5.5 Q32 0 36 5.5 L48 9 L38 15.5 Q24 16 20 5.5 L-26 5.5 Z","fill":"=color"},{"circle":[-35,0,13.5,0.4,20],"fill":"=color"},{"circle":[-35,0,6.5,0.4,6],"fill":"hole"},{"path":"M-18 -1.5 L18 -1.5","fill":"none","stroke":"white","sw":2,"opacity":0.6}],"rotate":-45}
+      ] }]
+    },
+    "crowbar": {
+      "name": "Crowbar",
+      "anchor": "item",
+      "size": [80,78],
+      "desc": "A painted steel bar with a hooked claw, for prying.",
+      "tags": ["item","tool","metal","pry"],
+      "roles": ["item","pickup"],
+      "params": {"color":"red"},
+      "g": [{ "sw":2.5,"at":[-1,-3], "g": [
+        {"path":"M-30 34 L14 -22 Q24 -34 33 -25 Q37 -19 31 -11","fill":"none","stroke":"ink","sw":12.5},
+        {"path":"M-30 34 L14 -22 Q24 -34 33 -25 Q37 -19 31 -11","fill":"none","stroke":"=color","sw":7.5},
+        {"poly":[[-27,27],[-37,36],[-34,40],[-23,33]],"j":0.5,"fill":"steelL"},
+        {"poly":[[34,-15],[27,-4],[23,-8],[27,-17]],"j":0.5,"fill":"steelL"},
+        {"path":"M-24 24 L13 -22","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "pliers": {
+      "name": "Pliers",
+      "anchor": "item",
+      "size": [44,83],
+      "desc": "Pliers with insulated grips, good for pulling or bending.",
+      "tags": ["item","tool","metal","repair","grip"],
+      "roles": ["item","pickup"],
+      "params": {"color":"blue"},
+      "g": [{ "sw":2.5,"at":[0,-1], "g": [
+        {"path":"M4 2 Q-18 10 -15 36","fill":"none","stroke":"ink","sw":12.5},
+        {"path":"M4 2 Q-18 10 -15 36","fill":"none","stroke":"=color","sw":7.5},
+        {"path":"M-4 2 Q18 10 15 36","fill":"none","stroke":"ink","sw":12.5},
+        {"path":"M-4 2 Q18 10 15 36","fill":"none","stroke":"=color","sw":7.5},
+        {"path":"M-1 -39 L-8 -37 L-13 -16 L-9 4 L3 4 L-1 -12 Z","fill":"steel"},
+        {"path":"M1 -39 L8 -37 L13 -16 L9 4 L-3 4 L1 -12 Z","fill":"steel"},
+        {"path":"M-6 -32 L-1 -32 M-7 -27 L-1 -27 M-8 -22 L-1 -22 M6 -32 L1 -32 M7 -27 L1 -27 M8 -22 L1 -22","fill":"none","sw":1.6},
+        {"circle":[0,-5,6,0.4,14],"fill":"steelL"},
+        {"circle":[0,-5,1.5,0.4,8],"fill":"ink","stroke":"none"}
+      ] }]
+    },
+    "scissors": {
+      "name": "Scissors",
+      "anchor": "item",
+      "size": [53,81],
+      "desc": "Household scissors with loop handles.",
+      "tags": ["item","tool","cut","craft","office"],
+      "roles": ["item","pickup"],
+      "params": {"color":"teal"},
+      "g": [{ "sw":2.5,"at":[0,3.5], "g": [
+        {"g":[{"poly":[[-5,4],[-5.5,-28],[1,-44],[4,-4],[4,6]],"j":0.5,"fill":"steelL"},{"path":"M0 5 L-3 13","fill":"none","stroke":"ink","sw":10},{"path":"M0 5 L-3 13","fill":"none","stroke":"=color","sw":5},{"path":"M-14 24 A8 11 0 1 1 2 24 A8 11 0 1 1 -14 24","fill":"none","stroke":"ink","sw":10},{"path":"M-14 24 A8 11 0 1 1 2 24 A8 11 0 1 1 -14 24","fill":"none","stroke":"=color","sw":5}],"rotate":-17,"scale":[-1,1]},
+        {"g":[{"poly":[[-5,4],[-5.5,-28],[1,-44],[4,-4],[4,6]],"j":0.5,"fill":"steelL"},{"path":"M0 5 L-3 13","fill":"none","stroke":"ink","sw":10},{"path":"M0 5 L-3 13","fill":"none","stroke":"=color","sw":5},{"path":"M-14 24 A8 11 0 1 1 2 24 A8 11 0 1 1 -14 24","fill":"none","stroke":"ink","sw":10},{"path":"M-14 24 A8 11 0 1 1 2 24 A8 11 0 1 1 -14 24","fill":"none","stroke":"=color","sw":5}],"rotate":17},
+        {"circle":[0,0,3,0.4,10],"fill":"steelD","sw":2}
+      ] }]
+    },
+    "paintbrush": {
+      "name": "Paintbrush",
+      "anchor": "item",
+      "size": [77,76],
+      "desc": "An artist's brush with a loaded, coloured tip.",
+      "tags": ["item","tool","art","paint"],
+      "roles": ["item","pickup"],
+      "params": {"color":"rust","handle":"woodL"},
+      "paramDocs": {"color":"paint on the tip"},
+      "g": [{ "sw":2.5,"at":[-0.5,0.5], "g": [
+        {"g":[{"path":"M-51 0 Q-46 -5 -30 -5 L-8 -6 L-8 6 L-30 5 Q-46 5 -51 0 Z","fill":"=handle"},{"path":"M8 -8 Q22 -14 34 -8 Q44 -3 52 0 Q44 4 34 8 Q22 14 8 8 Z","fill":"creamD"},{"path":"M24 -10.5 Q30 -10 34 -8 Q44 -3 52 0 Q44 4 34 8 Q30 10 24 10.5 Q29 5 25 0 Q28 -6 24 -10.5 Z","fill":"=color"},{"rect":[-9,-7.5,18,15,0.5],"fill":"steelL"},{"path":"M-3 -7 L-3 7 M3 -7 L3 7","fill":"none","sw":1.6}],"rotate":-45}
+      ] }]
+    },
+    "handSaw": {
+      "name": "Hand saw",
+      "anchor": "item",
+      "size": [90,45],
+      "desc": "A short wood saw with a steel blade and a wooden handle.",
+      "tags": ["item","tool","cut","wood","metal"],
+      "roles": ["item","pickup"],
+      "params": {"color":"woodL"},
+      "g": [{ "sw":2.5,"at":[-0.5,0], "g": [
+        {"path":"M-43 -5 L22 -16 L22 15 L17 19 L14 13 L8 17 L5 11 L-1 15 L-4 9 L-10 13 L-13 7 L-19 11 L-22 5 L-28 9 L-31 4 L-37 7 L-43 3 Z","fill":"steelL"},
+        {"path":"M-36 -3 L14 -11","fill":"none","stroke":"white","sw":2,"opacity":0.6},
+        {"path":"M16 -17 Q30 -24 42 -18 Q46 -8 40 0 Q46 10 43 20 Q32 22 26 16 L16 14 Q20 0 16 -17 Z","fill":"=color"},
+        {"path":"M26 -9 Q32 -13 36 -9 Q37 -4 34 0 Q37 6 35 11 Q30 12 26 7 Q29 0 26 -9 Z","fill":"hole","sw":2}
+      ] }]
+    },
+    "ropeCoil": {
+      "name": "Coil of rope",
+      "anchor": "item",
+      "size": [76,54],
+      "desc": "A coil of strong rope lying flat, with one loose end.",
+      "tags": ["item","tool","rope","nautical","climb"],
+      "roles": ["item","pickup"],
+      "params": {"color":"pine"},
+      "g": [{ "sw":2.5,"at":[-6,-4], "g": [
+        {"path":"M14 17 Q30 24 38 15","fill":"none","stroke":"ink","sw":12},
+        {"path":"M14 17 Q30 24 38 15","fill":"none","stroke":"=color","sw":7},
+        {"path":"M-25 13 A25 11 0 1 1 25 13 A25 11 0 1 1 -25 13","fill":"none","stroke":"ink","sw":13},
+        {"path":"M-25 13 A25 11 0 1 1 25 13 A25 11 0 1 1 -25 13","fill":"none","stroke":"=color","sw":8},
+        {"path":"M-25 13 A25 11 0 1 0 25 13","fill":"none","sw":7,"dash":"1.6 6","stroke":"ink","opacity":0.45,"lc":"butt"},
+        {"path":"M-25 4 A25 11 0 1 1 25 4 A25 11 0 1 1 -25 4","fill":"none","stroke":"ink","sw":13},
+        {"path":"M-25 4 A25 11 0 1 1 25 4 A25 11 0 1 1 -25 4","fill":"none","stroke":"=color","sw":8},
+        {"path":"M-25 4 A25 11 0 1 0 25 4","fill":"none","sw":7,"dash":"1.6 6","stroke":"ink","opacity":0.45,"lc":"butt"},
+        {"path":"M-25 -5 A25 11 0 1 1 25 -5 A25 11 0 1 1 -25 -5","fill":"none","stroke":"ink","sw":13},
+        {"path":"M-25 -5 A25 11 0 1 1 25 -5 A25 11 0 1 1 -25 -5","fill":"none","stroke":"=color","sw":8},
+        {"path":"M-25 -5 A25 11 0 1 0 25 -5","fill":"none","sw":7,"dash":"1.6 6","stroke":"ink","opacity":0.45,"lc":"butt"},
+        {"path":"M-25 -5 A25 11 0 1 1 25 -5","fill":"none","sw":7,"dash":"1.6 6","stroke":"ink","opacity":0.45,"lc":"butt"}
+      ] }]
+    },
+    "flashlight": {
+      "name": "Flashlight",
+      "anchor": "item",
+      "size": [89,38],
+      "desc": "A hand torch. Its beam shows when it is on.",
+      "tags": ["item","light","tool","electric"],
+      "roles": ["item","pickup"],
+      "params": {"on":false,"color":"red"},
+      "variants": [{},{"on":true}],
+      "paramDocs": {"on":"beam on"},
+      "g": [{ "sw":2.5,"at":[0.5,0], "g": [
+        {"poly":[[26,-13],[44,-18],[44,18],[26,13]],"j":0.5,"fill":"lamp","stroke":"none","opacity":0.75,"when":"on","cls":"glow"},
+        {"rect":[-43,-6.5,8,13,0.5],"fill":"ironL"},
+        {"rect":[-36,-8.5,36,17,0.5],"fill":"=color"},
+        {"path":"M-36 2 L0 2 L0 8 L-36 8 Z","fill":"ink","stroke":"none","opacity":0.22},
+        {"path":"M-32 -4.5 L-4 -4.5","fill":"none","stroke":"white","sw":2,"opacity":0.6},
+        {"poly":[[0,-8.5],[10,-15],[24,-15],[24,15],[10,15],[0,8.5]],"j":0.5,"fill":"ironL"},
+        {"path":"M11 -11 L11 11","fill":"none","stroke":"white","sw":2,"opacity":0.3},
+        {"ellipse":[24,0,5,15,0.4,20],"fill":"=on?'lamp':'glass'"},
+        {"rect":[-22,-11.5,12,5,0.5],"fill":"=on?'lamp':'cream'","sw":2}
+      ] }]
+    },
+    "uvTorch": {
+      "name": "UV torch",
+      "anchor": "item",
+      "size": [87,84],
+      "desc": "A slim ultraviolet penlight. Its violet beam shows when it is on.",
+      "tags": ["item","light","tool","uv","secret","electric"],
+      "roles": ["item","pickup"],
+      "params": {"on":false,"color":"purple","beam":"#a884ff"},
+      "variants": [{},{"on":true}],
+      "paramDocs": {"on":"violet beam on","beam":"beam colour"},
+      "g": [{ "sw":2.5,"at":[-1.5,3], "g": [
+        {"g":[{"poly":[[26,-10],[46,-17],[46,17],[26,10]],"j":0.5,"fill":"=beam","stroke":"none","opacity":0.75,"when":"on","cls":"glow"},{"path":"M-42 -9 L4 -8.6 Q8 -9 8 -5 L7.6 5 Q8 9 4 8.7 L-42 9 Q-46 9 -45.7 5 L-46 -5 Q-46 -9 -42 -9 Z","fill":"=color"},{"path":"M-44 3 L8 3 L8 8.5 L-44 8.5 Z","fill":"ink","stroke":"none","opacity":0.22},{"path":"M-20 -4.5 L4 -4.5","fill":"none","stroke":"white","sw":2,"opacity":0.6},{"path":"M-42 -9.5 L-42 -14.5 L-14 -14.5 L-14 -9.5","fill":"none","sw":3},{"path":"M-34 -8 L-34 8","fill":"none"},{"rect":[8,-12,14,24,0.5],"fill":"ironL"},{"rect":[21,-12,6,24,0.5],"fill":"=on?beam:'pink'"},{"circle":[-4,0,4,0.4,10],"fill":"=on?'white':'plum'","sw":2}],"rotate":-45}
+      ] }]
+    },
+    "matchbox": {
+      "name": "Matchbox",
+      "anchor": "item",
+      "size": [74,46],
+      "desc": "A box of matches, slid open to show the red heads.",
+      "tags": ["item","fire","light","kitchen"],
+      "roles": ["item","pickup"],
+      "params": {"color":"ochre"},
+      "g": [{ "sw":2.5, "g": [
+        {"rect":[0,-17,35,34,0.5],"fill":"cream"},
+        {"repeat":4,"g":[{"line":[8,"=-11.5+i*7.7",26,"=-11.5+i*7.7",0.2],"stroke":"woodP","sw":3},{"circle":[28,"=-11.5+i*7.7",3.2,0.2,10],"fill":"red","sw":1.6}]},
+        {"rect":[-35,-21,44,42,0.5],"fill":"=color"},
+        {"rect":[-35,12,44,9,0.5],"fill":"rustD","sw":2},
+        {"ellipse":[-13,-4.5,13,12,0.4,20],"fill":"cream","sw":2},
+        {"path":"M-13 -14 Q-6 -6 -7.5 -1 Q-9 4 -13 4 Q-17 4 -18.5 -1 Q-19 -5 -15.5 -7 Q-14.5 -10 -13 -14 Z","fill":"rust","sw":1.5}
+      ] }]
+    },
+    "matchstick": {
+      "name": "Matchstick",
+      "anchor": "item",
+      "size": [54,75],
+      "desc": "A single wooden match. It can burn.",
+      "tags": ["item","fire","light"],
+      "roles": ["item","pickup"],
+      "params": {"lit":false,"color":"red"},
+      "variants": [{},{"lit":true}],
+      "paramDocs": {"lit":"flame burning","color":"head colour when unlit"},
+      "g": [{ "sw":2.5,"at":[2.5,0], "g": [
+        {"path":"M11 0 Q0 -10 5 -19 Q9 -26 13 -36 Q18 -28 21 -21 Q26 -8 15 0 Z","fill":"flame","when":"lit","cls":"flicker"},
+        {"path":"M12 -3 Q6 -10 10 -15 Q12 -19 14 -23 Q21 -10 15 -3 Z","fill":"lamp","stroke":"none","when":"lit","cls":"flicker"},
+        {"poly":[[-28,31],[-23,36],[13,0],[8,-5]],"j":0.5,"fill":"woodP"},
+        {"path":"M-22 30 L7 1","fill":"none","stroke":"white","sw":2,"opacity":0.4},
+        {"poly":[[-1,4],[4,9],[13,0],[8,-5]],"j":0.5,"fill":"black","stroke":"none","when":"lit"},
+        {"g":[{"ellipse":[0,0,8,6,0.4,20],"fill":"=lit?'black':color"}],"at":[13,-5],"rotate":-45}
+      ] }]
+    },
+    "glassFuse": {
+      "name": "Glass fuse",
+      "anchor": "item",
+      "size": [72,26],
+      "desc": "A glass tube fuse with metal caps. A burnt one has a broken wire.",
+      "tags": ["item","electric","part","repair"],
+      "roles": ["item","pickup"],
+      "params": {"broken":false,"color":"brass"},
+      "variants": [{},{"broken":true}],
+      "paramDocs": {"broken":"blown: the wire is snapped and the glass sooty"},
+      "g": [{ "sw":2.5, "g": [
+        {"rect":[-22,-9,44,18,0.5],"fill":"=broken?'glassD':'glass'"},
+        {"ellipse":[0,1,11,6,0.4,20],"fill":"ink","stroke":"none","opacity":0.5,"when":"broken"},
+        {"path":"M-20 0 L-12 0 Q-8 -5 -4 0 Q0 5 4 0 Q8 -5 12 0 L20 0","fill":"none","sw":2,"when":"!broken"},
+        {"path":"M-20 0 L-12 0 Q-9 -5 -6 -2 M20 0 L12 0 Q9 5 7 2","fill":"none","sw":2,"when":"broken"},
+        {"path":"M-18 -5.5 L17 -5.5","fill":"none","stroke":"white","sw":2,"opacity":0.85},
+        {"rect":[-34,-11,14,22,0.5],"fill":"=color"},
+        {"rect":[20,-11,14,22,0.5],"fill":"=color"},
+        {"path":"M-31 -6 L-24 -6 M23 -6 L30 -6","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "batteryCell": {
+      "name": "Battery",
+      "anchor": "item",
+      "size": [33,72],
+      "desc": "A fat round battery with a plus mark at the top.",
+      "tags": ["item","electric","power","part"],
+      "roles": ["item","pickup"],
+      "params": {"color":"charcoal","accent":"copper"},
+      "g": [{ "sw":2.5,"at":[0,0.5], "g": [
+        {"rect":[-6,-35,12,7,0.5],"fill":"steelL"},
+        {"path":"M-12 -29 L12 -28.6 Q15 -29 15 -26 L14.6 31 Q15 34 12 33.7 L-12 34 Q-15 34 -14.7 31 L-15 -26 Q-15 -29 -12 -29 Z","fill":"=color"},
+        {"path":"M-15 -26 Q-15 -29 -12 -29 L12 -29 Q15 -29 15 -26 L15 -8 L-15 -8 Z","fill":"=accent"},
+        {"rect":[5,-28,8,61,0.5],"fill":"black","stroke":"none","opacity":0.25},
+        {"path":"M-10 -24 L-10 29","fill":"none","stroke":"white","sw":2,"opacity":0.6},
+        {"path":"M0 -24 L0 -13 M-5.5 -18.5 L5.5 -18.5","fill":"none","stroke":"white","sw":3},
+        {"path":"M-4 25 L5 25","fill":"none","stroke":"white","sw":3},
+        {"poly":[[2,-4],[-6,9],[0,9],[-2,19],[7,5],[1,5]],"j":0.2,"fill":"lamp","sw":1.6}
+      ] }]
+    },
+    "smallGear": {
+      "name": "Small gear",
+      "anchor": "item",
+      "size": [48,47],
+      "desc": "A small brass cog with eight teeth.",
+      "tags": ["item","part","gear","machine","clock"],
+      "roles": ["item","pickup"],
+      "params": {"color":"brass"},
+      "g": [{ "sw":2.5, "g": [
+        {"gear":[22,8],"fill":"=color"},
+        {"circle":[0,0,11,0.4,20],"fill":"brassD","stroke":"none","opacity":0.5},
+        {"circle":[0,0,6,0.4,14],"fill":"hole"},
+        {"path":"M-13 -3 A13.5 13.5 0 0 1 -3 -13","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "largeGear": {
+      "name": "Large gear",
+      "anchor": "item",
+      "size": [84,84],
+      "desc": "A big steel cog with spokes and sixteen teeth.",
+      "tags": ["item","part","gear","machine","clock"],
+      "roles": ["item","pickup"],
+      "params": {"color":"steel"},
+      "g": [{ "sw":2.5, "g": [
+        {"gear":[40,16],"fill":"=color"},
+        {"repeat":4,"g":[{"path":"M7 11 L17 19 A25 25 0 0 1 -17 19 L-7 11 A13 13 0 0 0 7 11 Z","fill":"hole","rotate":"=i*90"}]},
+        {"circle":[0,0,6,0.4,14],"fill":"hole"},
+        {"path":"M-29 -3 A29 29 0 0 1 -3 -29","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "lightBulb": {
+      "name": "Light bulb",
+      "anchor": "item",
+      "size": [63,80],
+      "desc": "A screw-in light bulb with a visible filament.",
+      "tags": ["item","electric","light","part"],
+      "roles": ["item","pickup"],
+      "params": {"on":false},
+      "variants": [{},{"on":true}],
+      "paramDocs": {"on":"glowing"},
+      "g": [{ "sw":2.5,"at":[0,1.5], "g": [
+        {"circle":[0,-10,33,0.4,20],"fill":"@gGlow","stroke":"none","when":"on","cls":"glow"},
+        {"path":"M-10 18 Q-10 10 -17 4 Q-24 -3 -24 -12 Q-23 -35 0 -35 Q23 -35 24 -12 Q24 -3 17 4 Q10 10 10 18 Z","fill":"=on?'lamp':'glass'"},
+        {"path":"M-5 17 L-7 -6 L-3 -12 L0 -6 L3 -12 L7 -6 L5 17","fill":"none","stroke":"=on?'flame':'ink'","sw":2},
+        {"path":"M-17 -14 Q-16 -26 -6 -29","fill":"none","stroke":"white","sw":3,"opacity":0.8},
+        {"poly":[[-11,18],[11,18],[10,32],[5,37],[-5,37],[-10,32]],"j":0.5,"fill":"brass"},
+        {"path":"M-11 24 L10.5 22 M-10.5 30 L10 28","fill":"none","sw":2}
+      ] }]
+    },
+    "roundLens": {
+      "name": "Lens",
+      "anchor": "item",
+      "size": [62,51],
+      "desc": "A loose round glass lens in a thin metal rim, with two mounting lugs.",
+      "tags": ["item","glass","optics","part","light"],
+      "roles": ["item","pickup"],
+      "params": {"color":"brass","glass":"sky"},
+      "g": [{ "sw":2.5, "g": [
+        {"rect":[-29,-5,58,10,0.5],"fill":"=color"},
+        {"circle":[0,0,24,0.4,26],"fill":"=color"},
+        {"circle":[0,0,18.5,0.4,24],"fill":"=glass","sw":2},
+        {"path":"M10 -14 A17 17 0 0 1 -6 16 A26 26 0 0 0 10 -14 Z","fill":"white","stroke":"none","opacity":0.35},
+        {"path":"M-12.5 -3 A13 13 0 0 1 -3 -12.5","fill":"none","stroke":"white","sw":3.5,"opacity":0.9},
+        {"circle":[-12,4,1.6,0.4,8],"fill":"white","stroke":"none","opacity":0.9}
+      ] }]
+    },
+    "magnifyingGlass": {
+      "name": "Magnifying glass",
+      "anchor": "item",
+      "size": [71,71],
+      "desc": "A round magnifying glass with a wooden handle.",
+      "tags": ["item","glass","optics","tool","detective"],
+      "roles": ["item","pickup"],
+      "params": {"color":"mahogany","accent":"brass"},
+      "g": [{ "sw":2.5,"at":[-9.5,-9.5], "g": [
+        {"g":[{"rect":[20,-3.5,10,7,0.5],"fill":"=accent"},{"path":"M28 -5 L54 -7 Q59 0 54 7 L28 5 Z","fill":"=color"},{"path":"M33 -1.5 L51 -2.5","fill":"none","stroke":"white","sw":2,"opacity":0.35}],"rotate":45},
+        {"circle":[0,0,24,0.4,26],"fill":"=accent"},
+        {"circle":[0,0,18,0.4,24],"fill":"glass","sw":2},
+        {"path":"M-12 -2 A12.5 12.5 0 0 1 -2 -12","fill":"none","stroke":"white","sw":3.5,"opacity":0.9},
+        {"path":"M6 10 L10 6","fill":"none","stroke":"white","sw":2.5,"opacity":0.6}
+      ] }]
+    },
+    "cassetteTape": {
+      "name": "Cassette tape",
+      "anchor": "item",
+      "size": [79,53],
+      "desc": "A music tape with a paper label.",
+      "tags": ["item","media","music","retro","sound"],
+      "roles": ["item","pickup"],
+      "params": {"color":"charcoal","accent":"mustard","text":"MIX"},
+      "paramDocs": {"text":"handwriting on the label, up to 12 letters, shrinks to fit"},
+      "g": [{ "sw":2.5, "g": [
+        {"path":"M-34 -25 L34 -24.6 Q38 -25 38 -21 L37.6 21 Q38 25 34 24.7 L-34 25 Q-38 25 -37.7 21 L-38 -21 Q-38 -25 -34 -25 Z","fill":"=color"},
+        {"path":"M-28 -19 L28 -18.6 Q31 -19 31 -16 L30.6 8 Q31 11 28 10.7 L-28 11 Q-31 11 -30.7 8 L-31 -16 Q-31 -19 -28 -19 Z","fill":"cream","sw":2},
+        {"rect":[-30,-7,60,17,0.2],"fill":"=accent","stroke":"none"},
+        {"text":"{text}","at":[0,-9],"size":"=min(9.5,84/max(1,len(str(text))))","font":"hand","fill":"ink","weight":700},
+        {"path":"M-18 -4.5 L18 -4.1 Q24 -4.5 24 1.5 L23.6 2.5 Q24 8.5 18 8.2 L-18 8.5 Q-24 8.5 -23.7 2.5 L-24 1.5 Q-24 -4.5 -18 -4.5 Z","fill":"ironL","sw":2},
+        {"circle":[-15,2,4.5,0.4,8],"fill":"white","sw":2},
+        {"circle":[15,2,4.5,0.4,8],"fill":"white","sw":2},
+        {"poly":[[-19,25],[-15,15],[15,15],[19,25]],"j":0.5,"fill":"ironL","sw":2}
+      ] }]
+    },
+    "floppyDisk": {
+      "name": "Floppy disk",
+      "anchor": "item",
+      "size": [62,61],
+      "desc": "A square computer disk with a metal shutter and a label.",
+      "tags": ["item","media","computer","retro","data"],
+      "roles": ["item","pickup"],
+      "params": {"color":"navy","text":"DATA"},
+      "paramDocs": {"text":"handwriting on the label, up to 8 letters, shrinks to fit"},
+      "g": [{ "sw":2.5, "g": [
+        {"poly":[[-29,-29],[22,-29],[29,-22],[29,29],[-29,29]],"j":0.5,"fill":"=color"},
+        {"rect":[-15,-29,29,19,0.5],"fill":"steelL","sw":2},
+        {"rect":[2,-26,7,13,0.5],"fill":"=color","sw":1.6},
+        {"rect":[-21,-2,42,31,0.5],"fill":"cream","sw":2},
+        {"text":"{text}","at":[0,11],"size":"=min(13,56/max(1,len(str(text))))","font":"hand","fill":"ink","weight":700},
+        {"path":"M-16 17 L16 17 M-16 23 L16 23","fill":"none","sw":1.6,"stroke":"=color","opacity":0.6}
+      ] }]
+    },
+    "filmReel": {
+      "name": "Film reel",
+      "anchor": "item",
+      "size": [78,71],
+      "desc": "A metal reel of cinema film with a loose end.",
+      "tags": ["item","media","cinema","film","retro"],
+      "roles": ["item","pickup"],
+      "params": {"color":"steelL"},
+      "g": [{ "sw":2.5,"at":[-1,-1], "g": [
+        {"poly":[[0,22],[38,24],[38,35],[0,33]],"j":0.5,"fill":"charcoal"},
+        {"repeat":5,"g":[{"rect":["=8+i*6.5","=26.5+i*.3",3,4.5],"exact":true,"fill":"cream","stroke":"none"}]},
+        {"circle":[-3,0,33,0.4,30],"fill":"=color"},
+        {"repeat":5,"g":[{"circle":[0,-19,8,0.3,16],"fill":"hole","transform":"translate(-3 0) rotate({i*72})"}]},
+        {"circle":[-3,0,5,0.4,12],"fill":"hole"},
+        {"path":"M-32 -8 A30 30 0 0 1 -19 -25.5","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "vinylRecord": {
+      "name": "Vinyl record",
+      "anchor": "item",
+      "size": [73,74],
+      "desc": "A black music record with a coloured label.",
+      "tags": ["item","media","music","retro","sound"],
+      "roles": ["item","pickup"],
+      "params": {"color":"rust"},
+      "g": [{ "sw":2.5, "g": [
+        {"circle":[0,0,35,0.4,32],"fill":"charcoal"},
+        {"circle":[0,0,29,0.2,28],"fill":"none","stroke":"grey","sw":1.1,"opacity":0.7},
+        {"circle":[0,0,24,0.2,28],"fill":"none","stroke":"grey","sw":1.1,"opacity":0.7},
+        {"circle":[0,0,19,0.2,28],"fill":"none","stroke":"grey","sw":1.1,"opacity":0.7},
+        {"path":"M-10 -10 L-29 -17 A34 34 0 0 1 -17 -29 Z M10 10 L29 17 A34 34 0 0 1 17 29 Z","fill":"white","stroke":"none","opacity":0.28},
+        {"circle":[0,0,13,0.4,20],"fill":"=color","sw":2},
+        {"path":"M-8 -3 A8.5 8.5 0 0 1 8 -3","fill":"none","stroke":"cream","sw":2},
+        {"circle":[0,0,2.6,0.4,10],"fill":"cream","sw":1.6}
+      ] }]
+    },
+    "goldCoin": {
+      "name": "Gold coin",
+      "anchor": "item",
+      "size": [51,56],
+      "desc": "A thick gold coin stamped with a crown.",
+      "tags": ["item","treasure","coin","money","gold"],
+      "roles": ["item","pickup"],
+      "params": {"color":"gold","edge":"goldD"},
+      "g": [{ "sw":2.5,"at":[0,-1], "g": [
+        {"circle":[0,3,24,0.4,26],"fill":"=edge"},
+        {"circle":[0,-1.5,24,0.4,26],"fill":"=color"},
+        {"circle":[0,-1.5,18.5,0.4,24],"fill":"none","sw":1.6},
+        {"poly":[[-11,7],[-12.5,-9],[-5.5,-3],[0,-12],[5.5,-3],[12.5,-9],[11,7]],"j":0.3,"fill":"=edge","sw":2},
+        {"path":"M-20.5 -7 A21.5 21.5 0 0 1 -7 -21.5","fill":"none","stroke":"white","sw":2.2,"opacity":0.8}
+      ] }]
+    },
+    "silverCoin": {
+      "name": "Silver coin",
+      "anchor": "item",
+      "size": [52,56],
+      "desc": "A thick silver coin stamped with a crescent moon.",
+      "tags": ["item","treasure","coin","money","silver","moon"],
+      "roles": ["item","pickup"],
+      "params": {"color":"silver","edge":"steelD"},
+      "g": [{ "sw":2.5,"at":[0,-1], "g": [
+        {"circle":[0,3,24,0.4,26],"fill":"=edge"},
+        {"circle":[0,-1.5,24,0.4,26],"fill":"=color"},
+        {"circle":[0,-1.5,18.5,0.4,24],"fill":"none","sw":1.6},
+        {"path":"M5 -13 A12 12 0 1 0 10.5 5 A10 10 0 1 1 5 -13 Z","fill":"=edge","sw":2},
+        {"star":[6.5,-4,4.5,2,5,0.1],"fill":"=edge","sw":1.2},
+        {"path":"M-20.5 -7 A21.5 21.5 0 0 1 -7 -21.5","fill":"none","stroke":"white","sw":2.2,"opacity":0.8}
+      ] }]
+    },
+    "cutGem": {
+      "name": "Cut gem",
+      "anchor": "item",
+      "size": [62,53],
+      "desc": "A large faceted jewel.",
+      "tags": ["item","treasure","gem","jewel","crystal"],
+      "roles": ["item","pickup"],
+      "params": {"color":"teal"},
+      "variants": [{},{"color":"red"},{"color":"purple"},{"color":"mustard"}],
+      "g": [{ "sw":2.5,"at":[0,-0.5], "g": [
+        {"poly":[[-17,-24],[17,-24],[29,-9],[0,25],[-29,-9]],"j":0.3,"fill":"=color"},
+        {"poly":[[-17,-24],[-11,-9],[-29,-9]],"j":0,"fill":"white","stroke":"none","opacity":0.45},
+        {"poly":[[-17,-24],[0,-24],[-11,-9]],"j":0,"fill":"white","stroke":"none","opacity":0.2},
+        {"poly":[[0,-24],[-11,-9],[11,-9]],"j":0,"fill":"white","stroke":"none","opacity":0.5},
+        {"poly":[[-29,-9],[-11,-9],[0,25]],"j":0,"fill":"white","stroke":"none","opacity":0.22},
+        {"poly":[[29,-9],[11,-9],[0,25]],"j":0,"fill":"ink","stroke":"none","opacity":0.3},
+        {"poly":[[17,-24],[29,-9],[11,-9]],"j":0,"fill":"ink","stroke":"none","opacity":0.12},
+        {"path":"M-29 -9 L29 -9 M-11 -9 L0 25 L11 -9 L0 -24 L-11 -9 L-17 -24 M11 -9 L17 -24","fill":"none","sw":1.5,"opacity":0.75}
+      ] }]
+    },
+    "pearl": {
+      "name": "Pearl",
+      "anchor": "item",
+      "size": [46,45],
+      "desc": "A big lustrous pearl.",
+      "tags": ["item","treasure","jewel","sea"],
+      "roles": ["item","pickup"],
+      "params": {"color":"linen"},
+      "g": [{ "sw":2.5,"at":[-3.5,3], "g": [
+        {"circle":[0,0,18,0.4,24],"fill":"=color"},
+        {"path":"M-15 7 A16.5 16.5 0 0 0 16 -5 A21 21 0 0 1 -15 7 Z","fill":"pink","stroke":"none","opacity":0.75},
+        {"path":"M-8 14 A16.5 16.5 0 0 0 16 3 A22 22 0 0 1 -8 14 Z","fill":"sky","stroke":"none","opacity":0.9},
+        {"ellipse":[-6,-7,5,4,0.2,20],"fill":"white","stroke":"none","rotate":-35,"origin":[-6,-7]},
+        {"star":[16,-15,9,2.6,4,0.1],"fill":"white","sw":1.6}
+      ] }]
+    },
+    "goldRing": {
+      "name": "Gold ring",
+      "anchor": "item",
+      "size": [43,64],
+      "desc": "A gold ring set with a large stone.",
+      "tags": ["item","treasure","jewel","gold","wedding"],
+      "roles": ["item","pickup"],
+      "params": {"color":"teal","band":"gold"},
+      "paramDocs": {"color":"stone colour"},
+      "g": [{ "sw":2.5,"at":[0,-2.5], "g": [
+        {"path":"M-16 13 A16 16 0 1 1 16 13 A16 16 0 1 1 -16 13","fill":"none","stroke":"ink","sw":10.5},
+        {"path":"M-16 13 A16 16 0 1 1 16 13 A16 16 0 1 1 -16 13","fill":"none","stroke":"=band","sw":5.5},
+        {"path":"M-14 20 A16 16 0 0 1 -13 5","fill":"none","stroke":"white","sw":1.8,"opacity":0.6},
+        {"poly":[[-9,-7],[9,-7],[6,2],[-6,2]],"j":0.5,"fill":"=band"},
+        {"poly":[[-9,-28],[9,-28],[16,-19],[0,-3],[-16,-19]],"j":0.3,"fill":"=color"},
+        {"poly":[[-9,-28],[0,-28],[-6,-19],[-16,-19]],"j":0,"fill":"white","stroke":"none","opacity":0.5},
+        {"path":"M-16 -19 L16 -19 M-6 -19 L0 -3 L6 -19","fill":"none","sw":1.5,"opacity":0.8}
+      ] }]
+    },
+    "amulet": {
+      "name": "Amulet",
+      "anchor": "item",
+      "size": [52,89],
+      "desc": "A gold pendant on a cord, with a polished oval stone.",
+      "tags": ["item","treasure","jewel","magic","necklace"],
+      "roles": ["item","pickup"],
+      "params": {"color":"purple","metal":"gold"},
+      "paramDocs": {"color":"stone colour"},
+      "g": [{ "sw":2.5,"at":[0,1], "g": [
+        {"path":"M-5 -4 Q-27 -18 -22 -34 Q-12 -44 0 -42 Q12 -44 22 -34 Q27 -18 5 -4","fill":"none","sw":5},
+        {"path":"M-5 -4 Q-27 -18 -22 -34 Q-12 -44 0 -42 Q12 -44 22 -34 Q27 -18 5 -4","fill":"none","stroke":"leather","sw":1.8},
+        {"rect":[-4.5,-7,9,9,0.5],"fill":"=metal"},
+        {"star":[0,19,22.5,17.5,10,0.3],"fill":"=metal"},
+        {"ellipse":[0,19,10.5,12.5,0.4,20],"fill":"=color"},
+        {"path":"M-5 17 Q-5 11 1 10","fill":"none","stroke":"white","sw":2.6,"opacity":0.8},
+        {"path":"M3 27 Q7 24 7 19","fill":"none","stroke":"white","sw":1.6,"opacity":0.4}
+      ] }]
+    },
+    "puzzlePiece": {
+      "name": "Puzzle piece",
+      "anchor": "item",
+      "size": [61,61],
+      "desc": "One piece of a jigsaw, with two tabs and two gaps.",
+      "tags": ["item","puzzle","game","part","toy"],
+      "roles": ["item","pickup"],
+      "params": {"color":"green"},
+      "variants": [{},{"color":"mustard"},{"color":"rust"},{"color":"blue"}],
+      "g": [{ "sw":2.5,"at":[-4.5,2.5], "g": [
+        {"path":"M-24 -16 L-9 -16 Q-6 -17 -8 -21 Q-11 -31 -3 -31 Q5 -31 2 -21 Q0 -17 3 -16 L18 -16 L18 -1 Q19 2 23 0 Q33 -3 33 5 Q33 13 23 10 Q19 8 18 11 L18 26 L3 26 Q0 25 2 21 Q5 12 -3 12 Q-11 12 -8 21 Q-6 25 -9 26 L-24 26 L-24 11 Q-23 8 -19 10 Q-10 13 -10 5 Q-10 -3 -19 0 Q-23 2 -24 -1 Z","fill":"=color","sw":3},
+        {"path":"M-19.5 -5 L-19.5 -11.5 L-11 -11.5","fill":"none","stroke":"white","sw":2.5,"opacity":0.6},
+        {"path":"M7 25 L17 25 L17 12 Q15 20 7 25 Z","fill":"ink","stroke":"none","opacity":0.22}
+      ] }]
+    },
+    "sealedLetter": {
+      "name": "Sealed letter",
+      "anchor": "item",
+      "size": [78,54],
+      "desc": "A cream envelope closed with a wax seal.",
+      "tags": ["item","paper","letter","clue","mail"],
+      "roles": ["item","pickup"],
+      "params": {"color":"cream","seal":"red"},
+      "paramDocs": {"seal":"wax colour"},
+      "g": [{ "sw":2.5, "g": [
+        {"rect":[-37,-25,74,50,0.5],"fill":"=color"},
+        {"path":"M-36 24 L-9 2 M36 24 L9 2","fill":"none","sw":2},
+        {"path":"M-36.5 -25 L36.5 -25 L4 7 Q0 10 -4 7 Z","fill":"=color"},
+        {"path":"M-34 -21 L-4 7 Q0 10 4 7 L34 -21 L4 12 Q0 15 -4 12 Z","fill":"ink","stroke":"none","opacity":0.22},
+        {"blob":[0,5,11.5,0.08,16],"fill":"=seal"},
+        {"circle":[0,5,7,0.4,14],"fill":"none","sw":1.5},
+        {"star":[0,5,4.5,2,5,0.1],"fill":"ink","stroke":"none","opacity":0.7}
+      ] }]
+    },
+    "foldedNote": {
+      "name": "Folded note",
+      "anchor": "item",
+      "size": [57,66],
+      "desc": "A handwritten note with two sharp creases.",
+      "tags": ["item","paper","note","clue","writing"],
+      "roles": ["item","pickup"],
+      "params": {"color":"paper"},
+      "g": [{ "sw":2.5,"at":[-0.5,0], "g": [
+        {"poly":[[-20,-31],[22,-31],[27,-11],[-25,-11]],"j":0.5,"fill":"=color"},
+        {"poly":[[-25,-11],[27,-11],[20,10],[-20,10]],"j":0.5,"fill":"=color"},
+        {"poly":[[-25,-11],[27,-11],[20,10],[-20,10]],"j":0.5,"fill":"ink","stroke":"none","opacity":0.16},
+        {"poly":[[-20,10],[20,10],[26,31],[-26,31]],"j":0.5,"fill":"=color"},
+        {"path":"M-14 -25 Q-8 -27 -4 -25 T6 -25 T15 -25 M-16 -18 Q-10 -20 -5 -18 T9 -18 M-17 -4 Q-10 -6 -4 -4 T8 -4 T18 -4 M-14 3 Q-8 1 -2 3 T10 3 M-16 17 Q-9 15 -4 17 T6 17 T16 17 M-18 24 Q-12 22 -7 24 T2 24","fill":"none","sw":1.8,"stroke":"navy"}
+      ] }]
+    },
+    "ticketStub": {
+      "name": "Ticket stub",
+      "anchor": "item",
+      "size": [82,51],
+      "desc": "A torn admission ticket with a word on it.",
+      "tags": ["item","paper","ticket","clue","theatre","travel"],
+      "roles": ["item","pickup"],
+      "params": {"color":"mustard","text":"ADMIT"},
+      "variants": [{},{"color":"rose","text":"ROW 7"}],
+      "paramDocs": {"text":"printed word, up to 8 letters, shrinks to fit"},
+      "g": [{ "sw":2.5,"at":[1,-0.5], "g": [
+        {"g":[{"path":"M-38 -19 L32 -19 L36 -14 L31 -9 L37 -4 L32 1 L37 6 L31 11 L36 16 L33 19 L-38 19 L-38 7 A7 7 0 0 0 -38 -7 Z","fill":"=color"},{"path":"M-21 -16 L-21 17","fill":"none","sw":2,"dash":"3 4.5"},{"path":"M-16 -13.5 L26 -13.5 M-16 13.5 L26 13.5","fill":"none","sw":1.6},{"text":"{text}","at":[6,4.5],"size":"=min(13,54/max(1,len(str(text))))","font":"serif","fill":"ink","weight":700},{"star":[-28.5,11,4,1.8,5,0.1],"fill":"ink","stroke":"none"},{"star":[-28.5,-11,4,1.8,5,0.1],"fill":"ink","stroke":"none"}],"rotate":-8}
+      ] }]
+    },
+    "playingCard": {
+      "name": "Playing card",
+      "anchor": "item",
+      "size": [51,73],
+      "desc": "A playing card showing a rank and one large suit mark.",
+      "tags": ["item","paper","game","cards","code"],
+      "roles": ["item","pickup"],
+      "params": {"text":"A","suit":"spades"},
+      "variants": [{},{"text":"Q","suit":"hearts"},{"text":"7","suit":"diamonds"},{"text":"10","suit":"clubs"}],
+      "paramDocs": {"text":"rank: A, 2-10, J, Q, K","suit":"'spades', 'hearts', 'diamonds' or 'clubs'"},
+      "g": [{ "sw":2.5, "g": [
+        {"path":"M-19 -35 L19 -34.6 Q24 -35 24 -30 L23.6 30 Q24 35 19 34.7 L-19 35 Q-24 35 -23.7 30 L-24 -30 Q-24 -35 -19 -35 Z","fill":"white"},
+        {"g":[{"path":"M0 15 Q-17 3 -14.5 -7 Q-12 -14 -5.5 -13 Q-1 -12 0 -7 Q1 -12 5.5 -13 Q12 -14 14.5 -7 Q17 3 0 15 Z","fill":"red","when":"suit=='hearts'"},{"path":"M0 -17 L12.5 0 L0 17 L-12.5 0 Z","fill":"red","when":"suit=='diamonds'"},{"path":"M0 -16 Q17 -3 14.5 5 Q12 11 5.5 10 Q3 9.5 2 8 L5.5 16 L-5.5 16 L-2 8 Q-3 9.5 -5.5 10 Q-12 11 -14.5 5 Q-17 -3 0 -16 Z","fill":"ink","when":"suit=='spades'"},{"path":"M-5 -4 A7 7 0 1 1 5 -4 A7 7 0 1 1 2 7 L5.5 16 L-5.5 16 L-2 7 A7 7 0 1 1 -5 -4 Z","fill":"ink","when":"suit=='clubs'"}],"stroke":"none"},
+        {"text":"{text}","at":[-14.5,-19],"size":"=len(str(text))>1?11.5:15","font":"serif","fill":"=suit=='hearts'||suit=='diamonds'?'red':'ink'","weight":700,"spacing":-0.5},
+        {"text":"{text}","at":[14.5,19],"size":"=len(str(text))>1?11.5:15","font":"serif","fill":"=suit=='hearts'||suit=='diamonds'?'red':'ink'","weight":700,"rotate":180}
+      ] }]
+    },
+    "sixSidedDie": {
+      "name": "Die",
+      "anchor": "item",
+      "size": [59,60],
+      "desc": "A chunky six-sided die. The front face shows the value.",
+      "tags": ["item","game","dice","code","toy"],
+      "roles": ["item","pickup"],
+      "params": {"value":1,"color":"cream"},
+      "variants": [{"value":1},{"value":2},{"value":3},{"value":4},{"value":5},{"value":6}],
+      "paramDocs": {"value":"1 to 6, shown on the front face; the other faces stay blank"},
+      "g": [{ "sw":2.5,"at":[-0.5,0], "g": [
+        {"poly":[[-27,-14],[-14,-28],[28,-28],[15,-14]],"j":0.5,"fill":"=color"},
+        {"poly":[[15,-14],[28,-28],[28,14],[15,28]],"j":0.5,"fill":"=color"},
+        {"poly":[[15,-14],[28,-28],[28,14],[15,28]],"j":0.5,"fill":"ink","stroke":"none","opacity":0.3},
+        {"rect":[-27,-14,42,42,0.5],"fill":"=color"},
+        {"poly":[[-27,-14],[-14,-28],[28,-28],[15,-14]],"j":0.5,"fill":"white","stroke":"none","opacity":0.45},
+        {"circle":[-6,7,4.7,0.2,14],"fill":"ink","stroke":"none","when":"value%2==1"},
+        {"circle":[-17.5,-4.5,4.7,0.2,14],"fill":"ink","stroke":"none","when":"value>1"},
+        {"circle":[5.5,18.5,4.7,0.2,14],"fill":"ink","stroke":"none","when":"value>1"},
+        {"circle":[5.5,-4.5,4.7,0.2,14],"fill":"ink","stroke":"none","when":"value>3"},
+        {"circle":[-17.5,18.5,4.7,0.2,14],"fill":"ink","stroke":"none","when":"value>3"},
+        {"circle":[-17.5,7,4.7,0.2,14],"fill":"ink","stroke":"none","when":"value==6"},
+        {"circle":[5.5,7,4.7,0.2,14],"fill":"ink","stroke":"none","when":"value==6"}
+      ] }]
+    },
+    "closedBook": {
+      "name": "Closed book",
+      "anchor": "item",
+      "size": [56,72],
+      "desc": "A hardback book with a title plate, or an emblem when it has no title.",
+      "tags": ["item","book","paper","library","clue"],
+      "roles": ["item","pickup"],
+      "params": {"color":"plum","text":""},
+      "variants": [{},{"color":"greenD","text":"ATLAS"}],
+      "paramDocs": {"text":"title on the plate, up to 7 letters, shrinks to fit; leave empty for an emblem"},
+      "g": [{ "sw":2.5, "g": [
+        {"poly":[[-21,27],[25,24],[26,34],[-20,34]],"j":0.5,"fill":"paper"},
+        {"path":"M-18 29.5 L24 28.5 M-18 32 L24 31.5","fill":"none","sw":1,"opacity":0.6},
+        {"path":"M-20 34 L26 34","fill":"none","sw":3},
+        {"rect":[-26,-34,51,61,0.5],"fill":"=color"},
+        {"path":"M-26 -33 L-26 28 Q-26 34 -20 34 L-20 28 L-16 27 L-16 -34 Z","fill":"=color"},
+        {"path":"M-25 -32 L-25 28 Q-25 33 -21 33 L-16 27 L-16 -33 Z","fill":"ink","stroke":"none","opacity":0.35},
+        {"path":"M-11 -29 L20 -29 L20 22 L-11 22 Z","fill":"none","sw":2,"stroke":"brass"},
+        {"rect":[-9.5,-19,28.5,15,0.5],"fill":"cream","sw":1.6,"when":"text!=''"},
+        {"text":"{text}","at":[4.8,-8.8],"size":"=min(9,31/max(1,len(str(text))))","font":"serif","fill":"ink","weight":700},
+        {"poly":[[4.5,-18],[14,-4],[4.5,10],[-5,-4]],"j":0.5,"fill":"brass","sw":2,"when":"text==''"},
+        {"circle":[4.5,-4,3,0.4,10],"fill":"=color","sw":1.6,"when":"text==''"}
+      ] }]
+    },
+    "photograph": {
+      "name": "Photograph",
+      "anchor": "item",
+      "size": [66,75],
+      "desc": "An instant photo with a white border: a little house on a hill.",
+      "tags": ["item","paper","picture","clue","memory"],
+      "roles": ["item","pickup"],
+      "params": {"color":"sky","accent":"rust"},
+      "g": [{ "sw":2.5,"at":[0,0.5], "g": [
+        {"g":[{"rect":[-28,-33,56,66,0.5],"fill":"white"},{"rect":[-22.5,-27.5,45,42,0.5],"fill":"=color","sw":2},{"circle":[13,-18,4.5,0.4,12],"fill":"lamp","sw":1.6},{"path":"M-21.5 13.5 L-21.5 4 Q-5 -8 21.5 6 L21.5 13.5 Z","fill":"sageD","sw":1.6},{"rect":[-12,-9,16,13,0.5],"fill":"cream","sw":1.6},{"poly":[[-15,-8],[-4,-19],[7,-8]],"j":0.5,"fill":"=accent","sw":1.6},{"rect":[-6,-3,5,7,0.5],"fill":"ink","stroke":"none"},{"path":"M-14 24 Q-8 21 -4 24 T5 24 T14 23","fill":"none","sw":2,"stroke":"navy"}],"rotate":-6}
+      ] }]
+    },
+    "potionBottle": {
+      "name": "Potion bottle",
+      "anchor": "item",
+      "size": [53,75],
+      "desc": "A round flask of bright liquid, stopped with a cork.",
+      "tags": ["item","magic","glass","liquid","lab","bottle"],
+      "roles": ["item","pickup"],
+      "params": {"color":"purple"},
+      "variants": [{},{"color":"green"},{"color":"red"},{"color":"teal"}],
+      "paramDocs": {"color":"liquid colour"},
+      "g": [{ "sw":2.5,"at":[0,1], "g": [
+        {"rect":[-6,-37,12,11,0.5],"fill":"pineD"},
+        {"path":"M-7 -27 L7 -27 L7 -12 Q25 -5 25 12 Q24 35 0 35 Q-24 35 -25 12 Q-25 -5 -7 -12 Z","fill":"glass"},
+        {"path":"M-21.5 4 Q-10 -1 0 4 T21.5 4 Q24 31 0 31.5 Q-24 31 -21.5 4 Z","fill":"=color","sw":1.8},
+        {"circle":[7,13,3.5,0.4,10],"fill":"white","stroke":"none","opacity":0.5},
+        {"circle":[-3,22,2.6,0.4,10],"fill":"white","stroke":"none","opacity":0.5},
+        {"circle":[1,9,2,0.4,8],"fill":"white","stroke":"none","opacity":0.5},
+        {"rect":[-9.5,-29,19,6,0.5],"fill":"glassD","sw":2},
+        {"path":"M-17 14 Q-18 2 -9 -5","fill":"none","stroke":"white","sw":3.2,"opacity":0.8}
+      ] }]
+    },
+    "emptyBottle": {
+      "name": "Empty bottle",
+      "anchor": "item",
+      "size": [31,87],
+      "desc": "A tall clear bottle with nothing in it. Could be filled.",
+      "tags": ["item","glass","bottle","kitchen","container"],
+      "roles": ["item","pickup"],
+      "params": {"color":"glass"},
+      "variants": [{},{"color":"green"}],
+      "g": [{ "sw":2.5,"at":[0,0.5], "g": [
+        {"path":"M-5.5 -40 L5.5 -40 L5.5 -19 Q14 -12 14 -2 L14 36 Q14 41 9 41 L-9 41 Q-14 41 -14 36 L-14 -2 Q-14 -12 -5.5 -19 Z","fill":"=color","fo":0.75},
+        {"path":"M-11 37 Q0 31 11 37","fill":"none","sw":1.8,"opacity":0.6},
+        {"rect":[-7.5,-42,15,6,0.5],"fill":"=color"},
+        {"path":"M-9 30 L-9 -2 Q-8 -9 -3 -14","fill":"none","stroke":"white","sw":3.2,"opacity":0.9},
+        {"path":"M9 4 L9 22","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "teaCup": {
+      "name": "Teacup",
+      "anchor": "item",
+      "size": [75,52],
+      "desc": "A cup of tea on its saucer.",
+      "tags": ["item","kitchen","drink","cup","china"],
+      "roles": ["item","pickup"],
+      "params": {"color":"white","accent":"rose","liquid":"leather"},
+      "paramDocs": {"accent":"painted band","liquid":"drink colour"},
+      "g": [{ "sw":2.5,"at":[1,-1.5], "g": [
+        {"ellipse":[-3,19,34,6.5,0.4,20],"fill":"=color"},
+        {"ellipse":[-3,18,20,3,0.4,20],"fill":"ink","stroke":"none","opacity":0.2},
+        {"path":"M18 -10 Q34 -13 31 -1 Q28 8 14 8","fill":"none","stroke":"ink","sw":8.6},
+        {"path":"M18 -10 Q34 -13 31 -1 Q28 8 14 8","fill":"none","stroke":"=color","sw":4},
+        {"path":"M-27 -17 L21 -17 Q21 14 7 18 L-13 18 Q-27 14 -27 -17 Z","fill":"=color"},
+        {"path":"M-26.5 -6 L20.5 -6 Q19.5 0 18 4 L-24 4 Q-26 0 -26.5 -6 Z","fill":"=accent","stroke":"none"},
+        {"ellipse":[-3,-17,24,5.5,0.4,20],"fill":"=color"},
+        {"ellipse":[-3,-16,19,3.3,0.4,20],"fill":"=liquid","sw":1.6},
+        {"path":"M-20 8 Q-17 14 -12 15","fill":"none","stroke":"ink","sw":2,"opacity":0.25}
+      ] }]
+    },
+    "spoon": {
+      "name": "Spoon",
+      "anchor": "item",
+      "size": [80,80],
+      "desc": "A plain metal spoon.",
+      "tags": ["item","kitchen","metal","silver","cutlery"],
+      "roles": ["item","pickup"],
+      "params": {"color":"silver"},
+      "g": [{ "sw":2.5,"at":[0.5,-0.5], "g": [
+        {"g":[{"path":"M-50 -5 Q-54 0 -50 5 L-34 4 L14 2.8 L14 -2.8 L-34 -4 Z","fill":"=color"},{"ellipse":[31,0,19,12.5,0.4,24],"fill":"=color"},{"ellipse":[31,0.5,13.5,8,0.4,20],"fill":"steel","sw":1.6},{"path":"M24 -2.5 Q29 -6 37 -4.5","fill":"none","stroke":"white","sw":2,"opacity":0.8},{"path":"M-44 -1 L-4 -.6","fill":"none","stroke":"white","sw":1.6,"opacity":0.6}],"rotate":-45}
+      ] }]
+    },
+    "tableKnife": {
+      "name": "Table knife",
+      "anchor": "item",
+      "size": [82,82],
+      "desc": "A round-tipped table knife with a riveted wooden handle.",
+      "tags": ["item","kitchen","metal","cutlery","cut"],
+      "roles": ["item","pickup"],
+      "params": {"color":"mahogany"},
+      "g": [{ "sw":2.5,"at":[-1.5,-1.5], "g": [
+        {"g":[{"path":"M-8 -5 L40 -7 Q52 -6 51 1 Q48 9 36 9 L-8 7 Z","fill":"steelL"},{"path":"M-2 -1.5 L42 -3","fill":"none","stroke":"white","sw":2,"opacity":0.6},{"path":"M2 4.5 L38 5.5","fill":"none","sw":1.6,"stroke":"steelD"},{"path":"M-50 -7 Q-54 0 -50 8 L-10 7 L-8 1 L-10 -6 Z","fill":"=color"},{"circle":[-40,0.5,2.2,0.4,8],"fill":"brass","sw":1.4},{"circle":[-21,0.5,2.2,0.4,8],"fill":"brass","sw":1.4}],"rotate":-135}
+      ] }]
+    },
+    "wineCork": {
+      "name": "Cork",
+      "anchor": "item",
+      "size": [41,49],
+      "desc": "A wine cork, stained at one end. Plugs a hole.",
+      "tags": ["item","kitchen","bottle","wood","plug"],
+      "roles": ["item","pickup"],
+      "params": {"color":"pine"},
+      "g": [{ "sw":2.5,"at":[0.5,1], "g": [
+        {"g":[{"path":"M-13 -18 L-14 18 Q0 26 14 18 L13 -18 Z","fill":"=color"},{"path":"M-13.7 9 Q0 16 13.7 9 L14 18 Q0 26 -14 18 Z","fill":"plum"},{"ellipse":[0,-18,13,5.5,0.4,20],"fill":"=color"},{"ellipse":[0,-18,11.5,4.2,0.4,20],"fill":"white","stroke":"none","opacity":0.3},{"path":"M-8 -8 L-5 -7 M4 -9 L7 -8 M-9 2 L-7 3 M-1 -3 L3 -2 M7 3 L9 2 M-2 6 L0 7","fill":"none","sw":2.2,"stroke":"pineD"}],"rotate":18}
+      ] }]
+    },
+    "oilCan": {
+      "name": "Oil can",
+      "anchor": "item",
+      "size": [87,66],
+      "desc": "A thumb-pump oil can with a long thin spout.",
+      "tags": ["item","tool","repair","machine","liquid"],
+      "roles": ["item","pickup"],
+      "params": {"color":"green"},
+      "g": [{ "sw":2.5,"at":[-1.5,2], "g": [
+        {"poly":[[1,-12],[5,-9],[43,-29],[41,-33]],"j":0.2,"fill":"steelL"},
+        {"path":"M-21 14 Q-39 12 -37 -4 Q-34 -14 -22 -9","fill":"none","stroke":"ink","sw":8.6},
+        {"path":"M-21 14 Q-39 12 -37 -4 Q-34 -14 -22 -9","fill":"none","stroke":"=color","sw":4},
+        {"path":"M-24 24 L-22 6 Q-18 -8 -5 -11 L7 -11 Q18 -8 22 6 L24 24 Z","fill":"=color"},
+        {"rect":[-27,21,54,8,0.5],"fill":"=color"},
+        {"rect":[-6,-17,13,8,0.5],"fill":"steelL"},
+        {"path":"M8 -9 Q18 -6 21 7 L22 22 L12 22 Z","fill":"ink","stroke":"none","opacity":0.22},
+        {"path":"M-15 14 Q-14 1 -7 -4","fill":"none","stroke":"white","sw":2.6,"opacity":0.6},
+        {"path":"M41 -23 Q35 -14 41 -12.5 Q47 -14 41 -23 Z","fill":"ochre","sw":1.6}
+      ] }]
+    },
+    "pocketWatch": {
+      "name": "Pocket watch",
+      "anchor": "item",
+      "size": [58,80],
+      "desc": "A gold pocket watch. The hands show the set time.",
+      "tags": ["item","clock","time","gold","code","treasure"],
+      "roles": ["item","pickup"],
+      "params": {"value":0,"color":"gold"},
+      "variants": [{},{"value":260},{"value":585}],
+      "paramDocs": {"value":"minutes after 12:00, 0 to 719"},
+      "g": [{ "sw":2.5,"at":[0,2], "g": [
+        {"path":"M-7 -31 A7 7 0 1 1 7 -31","fill":"none","stroke":"ink","sw":6.6},
+        {"path":"M-7 -31 A7 7 0 1 1 7 -31","fill":"none","stroke":"=color","sw":2.6},
+        {"rect":[-4.5,-28,9,9,0.5],"fill":"=color"},
+        {"circle":[0,9,27,0.4,28],"fill":"=color"},
+        {"circle":[0,9,21,0.4,26],"fill":"white","sw":2},
+        {"repeat":12,"g":[{"path":"M0 -18 L0 -15","rotate":"=i*30","sw":"=i%3==0?2.6:1.2"}],"at":[0,9]},
+        {"g":[{"path":"M-2 3 L0 -10.5 L2 3 Z","fill":"ink","rotate":"=value*0.5","sw":1.4},{"path":"M-1 3 L0 -16 L1 3 Z","fill":"ink","rotate":"=mod(value,60)*6","sw":1}],"at":[0,9]},
+        {"circle":[0,9,2.4,0.4,10],"fill":"red","sw":1.4},
+        {"path":"M-23.5 4 A24 24 0 0 1 -8 -13.6","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "compass": {
+      "name": "Compass",
+      "anchor": "item",
+      "size": [62,72],
+      "desc": "A brass pocket compass. The red needle points to the set angle.",
+      "tags": ["item","navigation","direction","nautical","brass","code"],
+      "roles": ["item","pickup"],
+      "params": {"angle":0,"color":"brass","face":"navy"},
+      "variants": [{},{"angle":60},{"angle":225}],
+      "paramDocs": {"angle":"needle, degrees clockwise; 0 points up at N"},
+      "g": [{ "sw":2.5,"at":[-0.5,2], "g": [
+        {"rect":[-7,-36,14,10,0.5],"fill":"=color"},
+        {"circle":[0,4,29,0.4,28],"fill":"=color"},
+        {"circle":[0,4,23.5,0.4,26],"fill":"=face","sw":2},
+        {"repeat":3,"g":[{"path":"M0 -20 L0 -15.5","stroke":"cream","sw":2.4,"rotate":"=90+i*90"}],"at":[0,4]},
+        {"text":"N","at":[0,-9.5],"size":9,"font":"sans","fill":"cream","weight":700},
+        {"g":[{"poly":[[0,-13],[5,0],[-5,0]],"j":0.1,"fill":"red","sw":1.6},{"poly":[[0,13],[5,0],[-5,0]],"j":0.1,"fill":"white","sw":1.6}],"at":[0,4],"rotate":"=angle"},
+        {"circle":[0,4,2.6,0.4,10],"fill":"=color","sw":1.4},
+        {"path":"M-25 -1 A25.8 25.8 0 0 1 -9 -20","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "magnet": {
+      "name": "Magnet",
+      "anchor": "item",
+      "size": [58,62],
+      "desc": "A red horseshoe magnet with bare steel tips.",
+      "tags": ["item","metal","tool","science","pull"],
+      "roles": ["item","pickup"],
+      "params": {"color":"red"},
+      "g": [{ "sw":2.5,"at":[0,-3], "g": [
+        {"path":"M-27 -12 L-27 6 A27 26 0 0 0 27 6 L27 -12 L10 -12 L10 5 A10 10 0 0 1 -10 5 L-10 -12 Z","fill":"=color"},
+        {"rect":[-27,-26,17,15,0.5],"fill":"silver"},
+        {"rect":[10,-26,17,15,0.5],"fill":"silver"},
+        {"path":"M-21.5 -5 L-21.5 6 A21.5 21 0 0 0 -11 24","fill":"none","stroke":"white","sw":2.6,"opacity":0.6}
+      ] }]
+    },
+    "feather": {
+      "name": "Feather",
+      "anchor": "item",
+      "size": [75,79],
+      "desc": "A long feather with a bare quill end. Could be a pen.",
+      "tags": ["item","nature","bird","writing","light"],
+      "roles": ["item","pickup"],
+      "params": {"color":"white","accent":"blue"},
+      "g": [{ "sw":2.5,"at":[0.5,-1], "g": [
+        {"path":"M-20 18 Q-28 -2 -10 -18 Q8 -34 35 -37 Q35 -12 20 2 L13 1 L15 7 Q8 13 0 16 L-5 12 L-6 18 Q-12 21 -20 18 Z","fill":"=color"},
+        {"path":"M6 -29 Q20 -35.5 35 -37 Q35 -20 28 -9 Q24 -20 18 -21 Q16 -28 6 -29 Z","fill":"=accent","stroke":"none"},
+        {"path":"M-20 18 Q-28 -2 -10 -18 Q8 -34 35 -37 Q35 -12 20 2 L13 1 L15 7 Q8 13 0 16 L-5 12 L-6 18 Q-12 21 -20 18 Z","fill":"none"},
+        {"path":"M-36 38 Q-14 8 24 -28","fill":"none","sw":3.4},
+        {"path":"M-11 8 L-17 1 M-2 -1 L-9 -10 M8 -11 L2 -20 M-8 5 L3 6 M2 -5 L13 -5","fill":"none","sw":1.6,"opacity":0.6}
+      ] }]
+    },
+    "seashell": {
+      "name": "Seashell",
+      "anchor": "item",
+      "size": [64,61],
+      "desc": "A ribbed scallop shell.",
+      "tags": ["item","sea","beach","nature","nautical"],
+      "roles": ["item","pickup"],
+      "params": {"color":"pink"},
+      "g": [{ "sw":2.5, "g": [
+        {"poly":[[-13,17],[13,17],[15,28],[-15,28]],"j":0.5,"fill":"=color"},
+        {"path":"M0 24 L-27 4 Q-34 -4 -27 -9 Q-29 -19 -19 -19 Q-17 -28 -8 -25 Q0 -32 8 -25 Q17 -28 19 -19 Q29 -19 27 -9 Q34 -4 27 4 Z","fill":"=color"},
+        {"path":"M0 24 L27 4 Q34 -4 27 -9 Q29 -19 19 -19 Z","fill":"ink","stroke":"none","opacity":0.15},
+        {"path":"M0 22 L-26 -8 M0 22 L-18 -18 M0 22 L-8 -24 M0 22 L8 -24 M0 22 L18 -18 M0 22 L26 -8","fill":"none","sw":2},
+        {"path":"M-15 -8 L-9 2 M-2.5 -19 L-1 -2","fill":"none","stroke":"white","sw":2.4,"opacity":0.6}
+      ] }]
+    },
+    "whistle": {
+      "name": "Whistle",
+      "anchor": "item",
+      "size": [74,46],
+      "desc": "A referee's pea whistle with a ring.",
+      "tags": ["item","sound","sport","signal","police"],
+      "roles": ["item","pickup"],
+      "params": {"color":"mustard"},
+      "g": [{ "sw":2.5,"at":[1,-1], "g": [
+        {"path":"M-34 -11 A7 7 0 1 1 -20 -11 A7 7 0 1 1 -34 -11","fill":"none","stroke":"ink","sw":6.6},
+        {"path":"M-34 -11 A7 7 0 1 1 -20 -11 A7 7 0 1 1 -34 -11","fill":"none","stroke":"steelL","sw":2.4},
+        {"path":"M34 -16 L-8 -16 Q-27 -14 -27 4 Q-26 22 -8 22 Q9 22 11 3 L34 -1 Z","fill":"=color"},
+        {"poly":[[2,-17],[13,-17],[7,-6]],"j":0.5,"fill":"hole","sw":2},
+        {"circle":[-8,3,10.5,0.4,18],"fill":"hole","sw":2},
+        {"circle":[-6,6,5.5,0.4,12],"fill":"pine","sw":1.6},
+        {"path":"M-21 3 Q-20 -9 -8 -11","fill":"none","stroke":"white","sw":2,"opacity":0.6},
+        {"path":"M26 -15 L26 0","fill":"none","sw":1.6}
+      ] }]
+    },
+    "badgeStar": {
+      "name": "Star badge",
+      "anchor": "item",
+      "size": [69,67],
+      "desc": "A five-pointed metal badge with round tips.",
+      "tags": ["item","metal","police","western","detective","star"],
+      "roles": ["item","pickup"],
+      "params": {"color":"gold","accent":"goldD"},
+      "g": [{ "sw":2.5,"at":[0,2], "g": [
+        {"star":[0,1,30,14.5,5,0.4],"fill":"=color","sw":3},
+        {"repeat":5,"g":[{"circle":[0,-30,4.5,0.2,12],"fill":"=color","rotate":"=i*72"}],"at":[0,1]},
+        {"circle":[0,1,11.5,0.4,20],"fill":"=accent","sw":2},
+        {"star":[0,1,8,3.6,5,0.2],"fill":"=color","sw":1.6},
+        {"path":"M-2 -20 L-6 -11 M-21 -6 L-13 -6","fill":"none","stroke":"white","sw":2.2,"opacity":0.7}
+      ] }]
+    },
+    "chessKnight": {
+      "name": "Chess knight",
+      "anchor": "item",
+      "size": [47,79],
+      "desc": "A carved chess piece shaped like a horse's head.",
+      "tags": ["item","game","chess","wood","horse"],
+      "roles": ["item","pickup"],
+      "params": {"color":"cream"},
+      "variants": [{},{"color":"ironL"},{"color":"mahogany"}],
+      "g": [{ "sw":2.5, "g": [
+        {"path":"M-13 21 Q-14 8 -1 -3 Q-7 -3 -12 2 Q-19 5 -22 -3 Q-20 -13 -12 -20 Q-10 -28 -3 -30 L-2 -38 L5 -31 Q20 -26 20 0 Q20 12 14 21 Z","fill":"=color"},
+        {"path":"M4 -30 Q19 -25 19 0 Q19 12 13 20 L6 20 Q14 2 10 -14 Z","fill":"ink","stroke":"none","opacity":0.22},
+        {"path":"M3 -27 Q12 -18 12 -4 M12 -14 L18 -14 M12 -5 L19 -4","fill":"none","sw":1.8},
+        {"circle":[-6,-18,2.4,0.4,8],"fill":"ink","stroke":"none"},
+        {"path":"M-18 -3 L-15 -5","fill":"none","sw":1.6},
+        {"rect":[-16,20,32,8,0.5],"fill":"=color"},
+        {"rect":[-21,27,42,10,0.5],"fill":"=color"},
+        {"path":"M-16 31.5 L4 31.5","fill":"none","stroke":"white","sw":2,"opacity":0.6}
+      ] }]
+    },
+    "doorknob": {
+      "name": "Doorknob",
+      "anchor": "item",
+      "size": [69,52],
+      "desc": "A loose round doorknob with its plate and square spindle.",
+      "tags": ["item","door","part","metal","repair"],
+      "roles": ["item","pickup"],
+      "params": {"color":"brass","accent":"steelL"},
+      "g": [{ "sw":2.5,"at":[2,0], "g": [
+        {"rect":[-34,-4,20,8,0.5],"fill":"=accent"},
+        {"rect":[-18,-24,9,48,0.5],"fill":"=color"},
+        {"rect":[-9,-7,12,14,0.5],"fill":"=color"},
+        {"path":"M-9 1 L3 1 L3 7 L-9 7 Z","fill":"ink","stroke":"none","opacity":0.22},
+        {"ellipse":[14,0,17,21,0.4,26],"fill":"=color"},
+        {"path":"M2 14 Q14 18 24 4 Q27 -4 25 -14 Q31 -6 30 4 Q26 20 14 20 Q6 20 2 14 Z","fill":"ink","stroke":"none","opacity":0.22},
+        {"path":"M3 -4 Q5 -14 13 -15.5","fill":"none","stroke":"white","sw":3,"opacity":0.75},
+        {"path":"M-15 -18 L-15 14","fill":"none","stroke":"white","sw":1.6,"opacity":0.6}
+      ] }]
+    },
+    "metalPipe": {
+      "name": "Pipe elbow",
+      "anchor": "item",
+      "size": [63,63],
+      "desc": "A bent length of metal pipe with a flange at each end.",
+      "tags": ["item","part","plumbing","metal","repair","water"],
+      "roles": ["item","pickup"],
+      "params": {"color":"copper"},
+      "g": [{ "sw":2.5,"at":[-1,-0.5], "g": [
+        {"path":"M-17 26 L-17 2 Q-17 -17 2 -17 L26 -17","fill":"none","stroke":"ink","sw":20,"lc":"butt"},
+        {"path":"M-17 26 L-17 2 Q-17 -17 2 -17 L26 -17","fill":"none","stroke":"=color","sw":15,"lc":"butt"},
+        {"path":"M-21 22 L-21 1 Q-20 -20 1 -21 L20 -21","fill":"none","stroke":"white","sw":2.4,"opacity":0.6},
+        {"rect":[-29,20,24,10,0.5],"fill":"=color"},
+        {"rect":[20,-29,10,24,0.5],"fill":"=color"},
+        {"path":"M-25.5 4 L-9 4 M-4 -25.5 L-4 -9","fill":"none","sw":1.8,"opacity":0.6}
+      ] }]
+    }
+  }
+}

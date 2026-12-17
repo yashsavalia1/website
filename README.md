@@ -1,5 +1,7 @@
 # website
 
-One file: `index.html`. No build step. Open it in a browser.
+`index.html` is the home page. No build step. Open it in a browser.
 
-Pushing to `main` deploys it to GitHub Pages.
+`the-daily-room/` is a daily escape room game, at `/the-daily-room/`. See its README.
+
+Pushing to `main` deploys both to GitHub Pages.

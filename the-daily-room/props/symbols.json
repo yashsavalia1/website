@@ -1,0 +1,654 @@
+{
+  "category": "symbols",
+  "props": {
+    "cardSuit": {
+      "name": "Card suit",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 4,
+      "names": ["hearts","diamonds","clubs","spades"],
+      "desc": "The four playing-card suits. Cream-edged, so the black suits read on paper, brass and dark panels.",
+      "tags": ["symbol","cards","game","casino"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"red":"red","black":"ink","halo":"cream"},
+      "paramDocs": {"k":"which symbol, 0 to 3","red":"hearts and diamonds","black":"clubs and spades","halo":"pale edge; 'none' removes it"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3}],
+      "g": [
+        {"scale":0.93,"repeat":2,"g":[{"stroke":"=i==0?halo:'ink'","sw":"=i==0?6:2","g":[{"when":"k==0","path":"M0 17 C-8 10 -19 3 -19 -7 C-19 -14 -14 -17 -9.5 -17 C-5 -17 -1.5 -14 0 -10 C1.5 -14 5 -17 9.5 -17 C14 -17 19 -14 19 -7 C19 3 8 10 0 17 Z","fill":"=red"},{"when":"k==1","path":"M0 -18 Q5 -8 14 0 Q5 8 0 18 Q-5 8 -14 0 Q-5 -8 0 -18 Z","fill":"=red"},{"when":"k==2","path":"M-3 5 C-5 10 -14 11 -17 4 C-20 -3 -13 -9 -7 -6 C-12 -12 -7 -18 0 -18 C7 -18 12 -12 7 -6 C13 -9 20 -3 17 4 C14 11 5 10 3 5 Q3 13 8 17 H-8 Q-3 13 -3 5 Z","fill":"=black"},{"when":"k==3","path":"M0 -18 C4 -11 18 -5 18 4 C18 11 8 12 3 6 Q3 13 8 17 H-8 Q-3 13 -3 6 C-8 12 -18 11 -18 4 C-18 -5 -4 -11 0 -18 Z","fill":"=black"}]}]}
+      ]
+    },
+    "dieFace": {
+      "name": "Die face",
+      "anchor": "item",
+      "size": [40,40],
+      "count": 6,
+      "names": ["one","two","three","four","five","six"],
+      "desc": "A die showing one to six pips. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","dice","game","number"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"cream","pip":"ink"},
+      "paramDocs": {"k":"pips minus one (0 shows one pip)","color":"die colour","pip":"pip colour"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"path":"M-13 -18 Q0 -18.6 13 -18 Q18 -18 18 -13 Q18.6 0 18 13 Q18 18 13 18 Q0 17.5 -13 18 Q-18 18 -18 13 Q-17.5 0 -18 -13 Q-18 -18 -13 -18 Z","fill":"=color"},
+        {"when":"k==0||k==2||k==4","g":[{"circle":[0,0,3.7],"exact":true}],"fill":"=pip","stroke":"none"},
+        {"when":"k>0","g":[{"circle":[-9.5,-9.5,3.7],"exact":true},{"circle":[9.5,9.5,3.7],"exact":true}],"fill":"=pip","stroke":"none"},
+        {"when":"k>2","g":[{"circle":[9.5,-9.5,3.7],"exact":true},{"circle":[-9.5,9.5,3.7],"exact":true}],"fill":"=pip","stroke":"none"},
+        {"when":"k==5","g":[{"circle":[-9.5,0,3.7],"exact":true},{"circle":[9.5,0,3.7],"exact":true}],"fill":"=pip","stroke":"none"}
+      ]
+    },
+    "chessPiece": {
+      "name": "Chess piece",
+      "anchor": "item",
+      "size": [40,40],
+      "count": 6,
+      "names": ["king","queen","rook","bishop","knight","pawn"],
+      "desc": "The six chess pieces as silhouettes. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","chess","game"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"cream"},
+      "paramDocs": {"k":"which symbol, 0 to 5","color":"piece colour, light works best"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-12 -6 Q0 -12 12 -6 L8 12 H-8 Z","fill":"=color"},{"path":"M-2 -18.5 H2 V-15.5 H5.5 V-11.5 H2 V-8 H-2 V-11.5 H-5.5 V-15.5 H-2 Z","fill":"=color","sw":2},{"path":"M-9 6 H9","fill":"none","sw":2},{"rect":[-13,12,26,6,0.4],"fill":"=color"}]},
+        {"when":"k==1","g":[{"path":"M-16 -10 L-8 -2 L-8 -14 L0 -4 L8 -14 L8 -2 L16 -10 L9 12 H-9 Z","fill":"=color"},{"circle":[-16,-11,2.4,0.25,14],"fill":"=color","sw":2},{"circle":[-8,-15.5,2.4,0.25,14],"fill":"=color","sw":2},{"circle":[8,-15.5,2.4,0.25,14],"fill":"=color","sw":2},{"circle":[16,-11,2.4,0.25,14],"fill":"=color","sw":2},{"path":"M-9.5 6 H9.5","fill":"none","sw":2},{"rect":[-13,12,26,6,0.4],"fill":"=color"}]},
+        {"when":"k==2","g":[{"path":"M-13 -17 H-6.5 V-12 H-3 V-17 H3 V-12 H6.5 V-17 H13 V-7 L8 -3 V12 H-8 V-3 L-13 -7 Z","fill":"=color"},{"path":"M-8 -3 H8","fill":"none","sw":2},{"rect":[-13,12,26,6,0.4],"fill":"=color"}]},
+        {"when":"k==3","g":[{"path":"M0 -14 C9 -8 10 0 4 4 L7 12 H-7 L-4 4 C-10 0 -9 -8 0 -14 Z","fill":"=color"},{"circle":[0,-15.5,2.6,0.25,14],"fill":"=color","sw":2},{"path":"M6.5 -6 L0 0","fill":"none","sw":2.6},{"rect":[-13,12,26,6,0.4],"fill":"=color"}]},
+        {"when":"k==4","g":[{"path":"M-9 12 C-10 4 -1 1 -1 -4 L-8 -1 Q-14 1 -14 -5 L-6 -13 L-5 -18 L0 -15 C11 -13 13 -2 10 12 Z","fill":"=color"},{"circle":[-4,-8.5,1.7],"exact":true,"fill":"ink","stroke":"none"},{"path":"M5 -9 Q8 -3 6 5","fill":"none","sw":2},{"rect":[-13,12,26,6,0.4],"fill":"=color"}]},
+        {"when":"k==5","g":[{"path":"M-4 -1 L-8 12 H8 L4 -1 Z","fill":"=color"},{"circle":[0,-7,7,0.25,14],"fill":"=color"},{"rect":[-13,12,26,6,0.4],"fill":"=color"}]}
+      ]
+    },
+    "zodiacSign": {
+      "name": "Zodiac sign",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 12,
+      "names": ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],
+      "desc": "The twelve zodiac glyphs in calendar order, Aries to Pisces. Ink lines with a cream halo: reads on paper, brass and dark panels.",
+      "tags": ["symbol","zodiac","astrology","stars","glyph"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"ink","halo":"cream"},
+      "paramDocs": {"k":"which symbol, 0 to 11","color":"line colour","halo":"pale edge behind the lines so they read on dark panels; 'none' removes it"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7},{"k":8},{"k":9},{"k":10},{"k":11}],
+      "g": [
+        {"scale":0.91,"repeat":2,"g":[{"g":[{"when":"k==0","path":"M0 17 V-1 C0 -12 -5 -17 -10 -17 C-17 -17 -19 -9 -14 -5 M0 -1 C0 -12 5 -17 10 -17 C17 -17 19 -9 14 -5"},{"when":"k==1","g":[{"path":"M-14 -17 C-12 -6 -6 -3 0 -3 C6 -3 12 -6 14 -17"},{"circle":[0,7,10],"exact":true}]},{"when":"k==2","path":"M-14 -17 Q0 -10 14 -17 M-14 17 Q0 10 14 17 M-6 -13.5 V13.5 M6 -13.5 V13.5"},{"when":"k==3","g":[{"circle":[-10,-4,5],"exact":true},{"circle":[10,4,5],"exact":true},{"path":"M-15 -5 C-13 -17 7 -19 18 -10 M15 5 C13 17 -7 19 -18 10"}]},{"when":"k==4","g":[{"circle":[-9,6,5],"exact":true},{"path":"M-6 2 C-13 -7 -11 -17 -1 -17 C9 -17 11 -8 7 0 C3 9 3 17 10 17 Q15 17 16 11"}]},{"when":"k==5","path":"M-20 -14 Q-14 -17 -13.5 -9 V12 M-13.5 -8 Q-9 -19 -4.5 -10 V12 M-4.5 -8 Q0 -19 4.5 -10 V8 Q5 16 14 17 M4.5 -5 C11 -15 19 -8 15 1 C12 8 5 13 -1 17"},{"when":"k==6","path":"M-18 15 H18 M-18 6 H-6 C-14 -3 -10 -16 0 -16 C10 -16 14 -3 6 6 H18"},{"when":"k==7","path":"M-20 -14 Q-14 -17 -13.5 -9 V12 M-13.5 -8 Q-9 -19 -4.5 -10 V12 M-4.5 -8 Q0 -19 4.5 -10 V4 Q4.5 12 12 12 H19 M14 6.5 L19.5 12 L14 17"},{"when":"k==8","path":"M-15 16 L15 -15 M3 -16 H16 V-3 M-13 -2 L1 12"},{"when":"k==9","path":"M-18 -14 Q-12 -17 -11 -8 V7 M-11 -6 C-8 -19 2 -18 2 -6 V7 C2 15 -3 18 -8 16 M2 6 C4 -4 18 -4 17 5 C16 13 5 13 2 6"},{"when":"k==10","path":"M-19 -3 L-12 -11 L-5.5 -4 L1.5 -11 L8 -4 L15 -11 L19 -6 M-19 11 L-12 3 L-5.5 10 L1.5 3 L8 10 L15 3 L19 8"},{"when":"k==11","path":"M-14 -17 Q-3 0 -14 17 M14 -17 Q3 0 14 17 M-16 0 H16"}],"fill":"none","stroke":"=i==0?halo:color","sw":"=i==0?9.3:3.8"}]}
+      ]
+    },
+    "planetSymbol": {
+      "name": "Planet",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"],
+      "desc": "The eight planets in order from the Sun, each with its own markings, moons or rings. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","planet","space","astronomy"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 7"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"circle":[0,0,12.5,0.45,28],"fill":"greyL"},{"path":"M4 -11.5 A12 12 0 0 1 -5 11 Q9 6 4 -11.5 Z","fill":"stoneD","stroke":"none","opacity":0.45},{"circle":[-4,-4,3.4,0.25,14],"fill":"stoneD","sw":1.5},{"circle":[3,5,2.8,0.25,14],"fill":"stoneD","sw":1.5},{"circle":[-6,5,1.8,0.25,14],"fill":"stoneD","sw":1.2}]},
+        {"when":"k==1","g":[{"circle":[-3,2,15.5,0.45,28],"fill":"sand"},{"path":"M2 -12 A15 15 0 1 1 -14 13 Q8 12 2 -12 Z","fill":"ochre","stroke":"none","opacity":0.6},{"path":"M14 -19 Q15 -12 22 -11 Q15 -10 14 -3 Q13 -10 6 -11 Q13 -12 14 -19 Z","fill":"white","sw":2}]},
+        {"when":"k==2","g":[{"circle":[-3,1,16,0.45,28],"fill":"blue"},{"path":"M-13 -10 Q-6 -16 1 -12 L-2 -5 L-7 -3 L-8 3 L-15 -2 Z","fill":"green","sw":1.5},{"path":"M1 0 L9 -3 L11 4 L5 13 L1 8 Z","fill":"green","sw":1.5},{"circle":[19,-13,4,0.25,14],"fill":"cream","sw":2}]},
+        {"when":"k==3","g":[{"circle":[0,0,14,0.45,28],"fill":"rust"},{"path":"M-7 -12 Q0 -7 7 -12 Q0 -16 -7 -12 Z","fill":"white","sw":1.5},{"path":"M-9 1 Q-3 -3 1 1 T9 1","fill":"none","sw":2.4,"stroke":"rustD"},{"path":"M-5 8 Q0 5 5 8","fill":"none","sw":2.4,"stroke":"rustD"},{"circle":[-20,-9,3,0.25,14],"fill":"cream","sw":2},{"circle":[20,9,3,0.25,14],"fill":"cream","sw":2}]},
+        {"when":"k==4","g":[{"circle":[0,0,18],"exact":true,"fill":"cream","stroke":"none"},{"path":"M-13.4 -12 H13.4 A18 18 0 0 1 16.6 -7 H-16.6 A18 18 0 0 1 -13.4 -12 Z M-17.9 -2 H17.9 A18 18 0 0 1 17.7 3 H-17.7 A18 18 0 0 1 -17.9 -2 Z M-13.4 12 H13.4 A18 18 0 0 1 9.2 15.5 H-9.2 A18 18 0 0 1 -13.4 12 Z","fill":"woodP","stroke":"none"},{"ellipse":[6,6,5.5,3.6,0.4,20],"fill":"rust","sw":1.5},{"circle":[0,0,18,0.45,28],"fill":"none"}]},
+        {"when":"k==5","g":[{"g":[{"ellipse":[0,0,22.5,7,0.4,20],"fill":"brassL"},{"ellipse":[0,0,16,3.6,0.4,20],"fill":"woodD","sw":1.5},{"path":"M-12 0 A12 12 0 0 1 12 0 Z","fill":"mustard"},{"path":"M-11.5 3.5 A12 12 0 0 0 11.5 3.5 Q0 9 -11.5 3.5 Z","fill":"mustard","sw":2}],"rotate":-16}]},
+        {"when":"k==6","g":[{"path":"M-18 0 A18 18 0 1 1 18 0 A18 18 0 1 1 -18 0 Z M-14.5 0 A14.5 14.5 0 1 0 14.5 0 A14.5 14.5 0 1 0 -14.5 0 Z","fill":"snow","sw":2},{"circle":[0,0,9.5,0.45,28],"fill":"glass","sw":2.6},{"path":"M3 -8.6 A9 9 0 0 1 -4 8 Q6 5 3 -8.6 Z","fill":"teal","stroke":"none","opacity":0.5}]},
+        {"when":"k==7","g":[{"circle":[0,0,16,0.45,28],"fill":"blueD"},{"path":"M-10 -7 q4 -4 8 0 t8 0","fill":"none","sw":2.8,"stroke":"snow"},{"path":"M-13 1 q4.5 -4 9 0 t9 0 t6 -1","fill":"none","sw":2.8,"stroke":"snow"},{"path":"M-8 9 q4 -4 8 0 t7 0","fill":"none","sw":2.8,"stroke":"snow"}]}
+      ]
+    },
+    "moonPhase": {
+      "name": "Moon phase",
+      "anchor": "item",
+      "size": [40,40],
+      "count": 8,
+      "names": ["new moon","waxing crescent","first quarter","waxing gibbous","full moon","waning gibbous","last quarter","waning crescent"],
+      "desc": "The eight moon phases in order from new moon (lit side as seen from the northern hemisphere). Waxing and waning are mirror images, so keep them upright. Cream rim: reads on any background.",
+      "tags": ["symbol","moon","night","astronomy","calendar"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"lamp","dark":"navy"},
+      "paramDocs": {"k":"which symbol, 0 to 7","color":"lit part","dark":"shadowed part"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"circle":[0,0,18,0.45,28],"fill":"cream","sw":2},
+        {"circle":[0,0,15],"exact":true,"fill":"=dark","stroke":"none"},
+        {"when":"k==1","g":[{"path":"M0 -15 A15 15 0 0 1 0 15 A8.5 15 0 0 0 0 -15 Z","fill":"=color","stroke":"none"}]},
+        {"when":"k==2","g":[{"path":"M0 -15 A15 15 0 0 1 0 15 Z","fill":"=color","stroke":"none"}]},
+        {"when":"k==3","g":[{"path":"M0 -15 A15 15 0 0 1 0 15 A8.5 15 0 0 1 0 -15 Z","fill":"=color","stroke":"none"}]},
+        {"when":"k==4","g":[{"circle":[0,0,15],"exact":true,"fill":"=color","stroke":"none"},{"circle":[-5,-5,3.4],"exact":true,"fill":"mustard","stroke":"none"},{"circle":[5,3,4.2],"exact":true,"fill":"mustard","stroke":"none"},{"circle":[-4,7,2.4],"exact":true,"fill":"mustard","stroke":"none"}]},
+        {"when":"k==5","g":[{"path":"M0 -15 A15 15 0 0 1 0 15 A8.5 15 0 0 1 0 -15 Z","fill":"=color","stroke":"none","scale":[-1,1]}]},
+        {"when":"k==6","g":[{"path":"M0 -15 A15 15 0 0 0 0 15 Z","fill":"=color","stroke":"none"}]},
+        {"when":"k==7","g":[{"path":"M0 -15 A15 15 0 0 1 0 15 A8.5 15 0 0 0 0 -15 Z","fill":"=color","stroke":"none","scale":[-1,1]}]},
+        {"circle":[0,0,15],"exact":true,"fill":"none","sw":2}
+      ]
+    },
+    "constellation": {
+      "name": "Constellation",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["the Plough","Cassiopeia","Orion","the Swan","the Lion","the Lyre","the Crown","the Triangle"],
+      "desc": "Eight star patterns on a dark sky tile, which carries its own background so it reads anywhere.",
+      "tags": ["symbol","stars","night","astronomy","map"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"navy","star":"lamp","line":"sky"},
+      "paramDocs": {"k":"which symbol, 0 to 7","color":"sky tile","star":"stars","line":"joining lines"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"rect":[-23,-18,46,36,0.4],"fill":"=color"},
+        {"when":"k==0","g":[{"path":"M-18 -9 L-10 -11 L-3 -6 L4 -2 L6 8 L18 9 L18 -3 L4 -2","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[-18,-9,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-10,-11,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-3,-6,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[4,-2,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[6,8,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[18,9,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[18,-3,2.6],"exact":true,"fill":"=star","stroke":"none"}]},
+        {"when":"k==1","g":[{"path":"M-18 -8 L-9 8 L0 -5 L9 9 L18 -9","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[-18,-8,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-9,8,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[0,-5,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[9,9,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[18,-9,2.6],"exact":true,"fill":"=star","stroke":"none"}]},
+        {"when":"k==2","g":[{"path":"M-9 -14 L9 -13 L5 -1 L9 14 L-9 14 L-5 1 L-9 -14 M-5 1 L0 0 L5 -1","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[-9,-14,3.4],"exact":true,"fill":"=star","stroke":"none"},{"circle":[9,-13,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-5,1,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[0,0,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[5,-1,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-9,14,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[9,14,3.4],"exact":true,"fill":"=star","stroke":"none"}]},
+        {"when":"k==3","g":[{"path":"M0 -15 L0 -5 L0 5 L0 15 M-17 -1 L0 -5 L17 -1","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[0,-15,3.4],"exact":true,"fill":"=star","stroke":"none"},{"circle":[0,-5,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[0,5,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[0,15,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-17,-1,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[17,-1,2.6],"exact":true,"fill":"=star","stroke":"none"}]},
+        {"when":"k==4","g":[{"path":"M-18 9 L-18 -1 L-9 3 L-18 9 M-9 3 L9 4 L8 -4 L13 -9 L10 -15 L3 -13 M-18 -1 L8 -4","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[-18,9,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-18,-1,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-9,3,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[9,4,3.4],"exact":true,"fill":"=star","stroke":"none"},{"circle":[8,-4,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[13,-9,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[10,-15,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[3,-13,2.6],"exact":true,"fill":"=star","stroke":"none"}]},
+        {"when":"k==5","g":[{"path":"M7 -15 L-1 -8 L5 -5 L7 -15 M-1 -8 L-7 12 L0 15 L5 -5","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[7,-15,3.8],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-1,-8,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[5,-5,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-7,12,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[0,15,2.6],"exact":true,"fill":"=star","stroke":"none"}]},
+        {"when":"k==6","g":[{"path":"M-17 -8 L-15 2 L-8 9 L0 11 L8 9 L15 2 L17 -8","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[-17,-8,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-15,2,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[-8,9,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[0,11,3.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[8,9,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[15,2,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[17,-8,2.6],"exact":true,"fill":"=star","stroke":"none"}]},
+        {"when":"k==7","g":[{"path":"M-16 10 L15 11 L12 -11 L-16 10","fill":"none","sw":1.8,"stroke":"=line"},{"circle":[-16,10,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[15,11,2.6],"exact":true,"fill":"=star","stroke":"none"},{"circle":[12,-11,2.6],"exact":true,"fill":"=star","stroke":"none"}]}
+      ]
+    },
+    "weatherIcon": {
+      "name": "Weather",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["sun","cloud","rain","snow","lightning","wind","fog","rainbow"],
+      "desc": "Eight kinds of weather. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","weather","sky","forecast"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 7"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-3.4 -13.6 L0 -19 L3.4 -13.6 Z M7.2 -12 L13.4 -13.4 L12 -7.2 Z M13.6 -3.4 L19 0 L13.6 3.4 Z M12 7.2 L13.4 13.4 L7.2 12 Z M3.4 13.6 L0 19 L-3.4 13.6 Z M-7.2 12 L-13.4 13.4 L-12 7.2 Z M-13.6 3.4 L-19 0 L-13.6 -3.4 Z M-12 -7.2 L-13.4 -13.4 L-7.2 -12 Z","fill":"flame","sw":2},{"circle":[0,0,11,0.45,28],"fill":"lamp"}]},
+        {"when":"k==1","g":[{"path":"M-14 11 C-23 11 -23 -1 -13 -1 C-12 -11 4 -13 7 -3 C20 -6 22 11 12 11 Z","fill":"white"}]},
+        {"when":"k==2","g":[{"path":"M-14 4 C-23 4 -23 -8 -13 -8 C-12 -18 4 -20 7 -10 C20 -13 22 4 12 4 Z","fill":"sky"},{"path":"M-8 6 Q-5 14 -11 18.5 Q-17 16 -8 6 Z","fill":"blue","sw":1.8},{"path":"M2 6 Q5 14 -1 18.5 Q-7 16 2 6 Z","fill":"blue","sw":1.8},{"path":"M12 6 Q15 14 9 18.5 Q3 16 12 6 Z","fill":"blue","sw":1.8}]},
+        {"when":"k==3","g":[{"path":"M0 -17 L0 17 M-6 -14.8 L0 -9.5 L6 -14.8 M6 14.8 L0 9.5 L-6 14.8 M14.7 -8.5 L-14.7 8.5 M9.9 -12.6 L8.2 -4.8 L15.8 -2.2 M-9.9 12.6 L-8.2 4.8 L-15.8 2.2 M14.7 8.5 L-14.7 -8.5 M15.8 2.2 L8.2 4.7 L9.9 12.6 M-15.8 -2.2 L-8.2 -4.8 L-9.9 -12.6","fill":"none","sw":8.4,"stroke":"cream"},{"path":"M0 -17 L0 17 M-6 -14.8 L0 -9.5 L6 -14.8 M6 14.8 L0 9.5 L-6 14.8 M14.7 -8.5 L-14.7 8.5 M9.9 -12.6 L8.2 -4.8 L15.8 -2.2 M-9.9 12.6 L-8.2 4.8 L-15.8 2.2 M14.7 8.5 L-14.7 -8.5 M15.8 2.2 L8.2 4.7 L9.9 12.6 M-15.8 -2.2 L-8.2 -4.8 L-9.9 -12.6","fill":"none","sw":3.4,"stroke":"blueD"}],"at":[0.5,0.8],"scale":0.94},
+        {"when":"k==4","g":[{"path":"M-14 4 C-23 4 -23 -8 -13 -8 C-12 -18 4 -20 7 -10 C20 -13 22 4 12 4 Z","fill":"greyL"},{"path":"M2 0 L-7 11 H-1 L-4 19 L9 7 H3 L7 0 Z","fill":"lamp","sw":2}]},
+        {"when":"k==5","g":[{"path":"M-21 -5 H6 C15 -5 15 -16 7 -16 Q2 -16 2 -12 M-21 3 H15 C24 3 23 15 14 14 Q10 13 11 9 M-15 11 H2","fill":"none","sw":8.8,"stroke":"cream"},{"path":"M-21 -5 H6 C15 -5 15 -16 7 -16 Q2 -16 2 -12 M-21 3 H15 C24 3 23 15 14 14 Q10 13 11 9 M-15 11 H2","fill":"none","sw":3.8,"stroke":"slate"}],"at":[0,1],"scale":0.96},
+        {"when":"k==6","g":[{"path":"M-19 -13 H7 M-11 -5 H19 M-19 4 H13 M-8 12.5 H17","fill":"none","sw":9.4,"stroke":"cream"},{"path":"M-19 -13 H7 M-11 -5 H19 M-19 4 H13 M-8 12.5 H17","fill":"none","sw":4.4,"stroke":"slate"}]},
+        {"when":"k==7","g":[{"path":"M-18 9 A18 22 0 0 1 18 9 Z","fill":"rust","sw":2},{"path":"M-13.5 9 A13.5 17.5 0 0 1 13.5 9 Z","fill":"lamp","sw":2},{"path":"M-9 9 A9 13 0 0 1 9 9 Z","fill":"blue","sw":2},{"path":"M-5 9 A5 8 0 0 1 5 9 Z","fill":"cream","sw":2},{"ellipse":[-15,11,8,5.5,0.4,20],"fill":"white","sw":2.4},{"ellipse":[15,11,8,5.5,0.4,20],"fill":"white","sw":2.4}]}
+      ]
+    },
+    "runeMark": {
+      "name": "Rune",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 10,
+      "names": ["fork","hourglass","flag","lightning","bridge","kite","fishbone","tent","star","stairs"],
+      "desc": "Ten invented angular runes, as if cut with a knife. Ink lines with a cream halo: reads on paper, brass and dark panels.",
+      "tags": ["symbol","rune","glyph","ancient","code"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"ink","halo":"cream"},
+      "paramDocs": {"k":"which symbol, 0 to 9","color":"line colour","halo":"pale edge behind the lines so they read on dark panels; 'none' removes it"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7},{"k":8},{"k":9}],
+      "g": [
+        {"scale":0.91,"repeat":2,"g":[{"g":[{"when":"k==0","path":"M0 17 V-17 M-13 -16 V-8 L0 2 L13 -8 V-16"},{"when":"k==1","path":"M-12 -16 H12 L-12 16 H12 Z"},{"when":"k==2","path":"M-8 17 V-16 L11 -7 L-8 2"},{"when":"k==3","path":"M9 -17 L-9 2 H9 L-9 17"},{"when":"k==4","path":"M-12 -17 V17 M12 -17 V17 M-12 -7 L0 4 L12 -7"},{"when":"k==5","path":"M0 -17 L12 -5 L0 7 L-12 -5 Z M0 7 V17"},{"when":"k==6","path":"M0 -17 V17 M-12 -3 L0 -13 L12 -3 M-12 11 L0 1 L12 11"},{"when":"k==7","path":"M-15 16 L0 -16 L15 16 M0 1 V16"},{"when":"k==8","path":"M0 -17 V17 M-15 -9 L15 9 M15 -9 L-15 9"},{"when":"k==9","path":"M-18 15 H-6 V4 H5 V-7 H17 V-16"}],"fill":"none","stroke":"=i==0?halo:color","sw":"=i==0?9.9:4.4"}]}
+      ]
+    },
+    "alchemySign": {
+      "name": "Alchemy sign",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["gold","silver","mercury","iron","copper","tin","sulphur","salt"],
+      "desc": "Eight traditional alchemy signs for metals and principles. Ink lines with a cream halo: reads on paper, brass and dark panels.",
+      "tags": ["symbol","alchemy","glyph","magic","chemistry"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"ink","halo":"cream"},
+      "paramDocs": {"k":"which symbol, 0 to 7","color":"line colour","halo":"pale edge behind the lines so they read on dark panels; 'none' removes it"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"scale":0.88,"repeat":2,"g":[{"g":[{"when":"k==0","g":[{"circle":[0,0,16],"exact":true},{"circle":[0,0,2.5],"exact":true,"fill":"=i==0?halo:color"}]},{"when":"k==1","path":"M6 -17 A17 17 0 1 0 6 17 A20 20 0 0 1 6 -17 Z"},{"when":"k==2","g":[{"circle":[0,-3,7],"exact":true},{"path":"M-8 -17.3 Q-7 -10 0 -10 Q7 -10 8 -17.3 M0 4 V17.5 M-7 11 H7"}]},{"when":"k==3","g":[{"circle":[-5,5,11],"exact":true},{"path":"M3 -3 L15 -15 M5 -16 H16 V-5"}]},{"when":"k==4","g":[{"circle":[0,-7,10],"exact":true},{"path":"M0 3 V18 M-9 10.5 H9"}]},{"when":"k==5","path":"M-13 -11 C-9 -20 4 -18 2 -7 C1 1 -6 6 -14 8 H15 M8 -3 V18"},{"when":"k==6","path":"M0 -17 L13 4 H-13 Z M0 4 V18 M-8 11 H8"},{"when":"k==7","g":[{"circle":[0,0,16],"exact":true},{"path":"M-16 0 H16"}]}],"fill":"none","stroke":"=i==0?halo:color","sw":"=i==0?9.5:4"}]}
+      ]
+    },
+    "elementTriangle": {
+      "name": "Element triangle",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 4,
+      "names": ["fire","water","air","earth"],
+      "desc": "The four classical element triangles: fire and air point up, water and earth point down, air and earth are crossed. Which way they point matters, so keep them upright. Pale fills: reads on paper, brass and dark panels.",
+      "tags": ["symbol","element","alchemy","glyph","magic"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"fire":"flame","water":"sky","air":"white","earth":"sage"},
+      "paramDocs": {"k":"which symbol, 0 to 3","fire":"fill of the fire triangle","water":"fill of the water triangle","air":"fill of the air triangle","earth":"fill of the earth triangle"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M0 -17 L19 15 H-19 Z","fill":"=fire","sw":4}]},
+        {"when":"k==1","g":[{"path":"M0 17 L19 -15 H-19 Z","fill":"=water","sw":4}]},
+        {"when":"k==2","g":[{"path":"M0 -17 L19 15 H-19 Z","fill":"=air","sw":4},{"path":"M-17 2 H17","fill":"none","sw":4}]},
+        {"when":"k==3","g":[{"path":"M0 17 L19 -15 H-19 Z","fill":"=earth","sw":4},{"path":"M-17 -2 H17","fill":"none","sw":4}]}
+      ]
+    },
+    "elementSign": {
+      "name": "Element",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["fire","water","earth","air","wood","metal"],
+      "desc": "Six elements as little pictures: flame, drop, mountain, gust, tree and ingots. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","element","nature","magic"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-2 -18 C3 -11 10 -9 12 -1 L15 -5 C19 8 12 17 0 17 C-12 17 -18 8 -14 -3 L-9 1 C-11 -7 -2 -10 -2 -18 Z","fill":"rust"},{"path":"M1 -4 C2 2 8 4 7 10 C6 16 -6 16 -7 10 C-7 5 0 3 1 -4 Z","fill":"lamp","sw":2}]},
+        {"when":"k==1","g":[{"path":"M0 -18 C4 -8 14 -2 14 6 A14 12 0 0 1 -14 6 C-14 -2 -4 -8 0 -18 Z","fill":"blue"},{"path":"M-8 6 Q-7 12 -1 13","fill":"none","sw":3,"stroke":"snow"}]},
+        {"when":"k==2","g":[{"path":"M-23 16 L-6 -16 L2 -3 L7 -9 L23 16 Z","fill":"woodL"},{"path":"M-6 -16 L1 -4 L-4 -1 L-8 -5 L-13 -2 Z","fill":"snow","sw":2}]},
+        {"when":"k==3","g":[{"path":"M-21 -5 H6 C16 -5 15 -17 6 -16 Q1 -15 2 -11 M-18 4 H14 C24 4 22 17 13 15 Q9 14 10 10","fill":"none","sw":9,"stroke":"ink"},{"path":"M-21 -5 H6 C16 -5 15 -17 6 -16 Q1 -15 2 -11 M-18 4 H14 C24 4 22 17 13 15 Q9 14 10 10","fill":"none","sw":4.4,"stroke":"snow"}],"at":[0,0.4],"scale":0.97},
+        {"when":"k==4","g":[{"rect":[-3.5,4,7,14,0.4],"fill":"woodL"},{"path":"M0 -18 C10 -18 12 -11 10 -8 C18 -6 17 7 7 6 Q0 10 -7 6 C-17 7 -18 -6 -10 -8 C-12 -11 -10 -18 0 -18 Z","fill":"plant"}]},
+        {"when":"k==5","g":[{"path":"M-22 16 L-18.5 3 H-4.5 L-1 16 Z","fill":"silver","sw":2.6},{"path":"M-16 7.5 H-7","fill":"none","sw":2,"stroke":"steel"},{"path":"M1 16 L4.5 3 H18.5 L22 16 Z","fill":"silver","sw":2.6},{"path":"M7 7.5 H16","fill":"none","sw":2,"stroke":"steel"},{"path":"M-10.5 1 L-7 -12 H7 L10.5 1 Z","fill":"silver","sw":2.6},{"path":"M-4.5 -7.5 H4.5","fill":"none","sw":2,"stroke":"steel"}]}
+      ]
+    },
+    "tallyCount": {
+      "name": "Tally marks",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 10,
+      "names": ["one","two","three","four","five","six","seven","eight","nine","ten"],
+      "desc": "Scratched tally marks for one to ten, crossed in fives; six and up take two rows. Ink lines with a cream halo: reads on paper, brass and dark panels.",
+      "tags": ["symbol","number","counting","prison","scratch"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"ink","halo":"cream"},
+      "paramDocs": {"k":"count minus one (0 shows one mark)","color":"line colour","halo":"pale edge behind the lines so they read on dark panels; 'none' removes it"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7},{"k":8},{"k":9}],
+      "g": [
+        {"scale":0.91,"repeat":2,"g":[{"g":[{"when":"k==0","path":"M-13.5 -14 L-14.5 14","at":[14,0]},{"when":"k==1","path":"M-13.5 -14 L-14.5 14 M-3.5 -13 L-5.5 13","at":[9.5,0]},{"when":"k==2","path":"M-13.5 -14 L-14.5 14 M-3.5 -13 L-5.5 13 M4.5 -12 L3.5 14","at":[5,0]},{"when":"k==3","path":"M-13.5 -14 L-14.5 14 M-3.5 -13 L-5.5 13 M4.5 -12 L3.5 14 M14.5 -14 L12.5 13","at":[0.5,0]},{"when":"k==4","path":"M-13.5 -14 L-14.5 14 M-3.5 -13 L-5.5 13 M4.5 -12 L3.5 14 M14.5 -14 L12.5 13 M-20 8.4 L20 -8.4"},{"when":"k==5","path":"M-13.5 -16.5 L-14.5 -2.5 M-3.5 -15.5 L-5.5 -3.5 M4.5 -14.5 L3.5 -2.5 M14.5 -16.5 L12.5 -3.5 M-20 -5.3 L20 -13.7 M-13.5 2.5 L-14.5 16.5"},{"when":"k==6","path":"M-13.5 -16.5 L-14.5 -2.5 M-3.5 -15.5 L-5.5 -3.5 M4.5 -14.5 L3.5 -2.5 M14.5 -16.5 L12.5 -3.5 M-20 -5.3 L20 -13.7 M-13.5 2.5 L-14.5 16.5 M-3.5 3.5 L-5.5 15.5"},{"when":"k==7","path":"M-13.5 -16.5 L-14.5 -2.5 M-3.5 -15.5 L-5.5 -3.5 M4.5 -14.5 L3.5 -2.5 M14.5 -16.5 L12.5 -3.5 M-20 -5.3 L20 -13.7 M-13.5 2.5 L-14.5 16.5 M-3.5 3.5 L-5.5 15.5 M4.5 4.5 L3.5 16.5"},{"when":"k==8","path":"M-13.5 -16.5 L-14.5 -2.5 M-3.5 -15.5 L-5.5 -3.5 M4.5 -14.5 L3.5 -2.5 M14.5 -16.5 L12.5 -3.5 M-20 -5.3 L20 -13.7 M-13.5 2.5 L-14.5 16.5 M-3.5 3.5 L-5.5 15.5 M4.5 4.5 L3.5 16.5 M14.5 2.5 L12.5 15.5"},{"when":"k==9","path":"M-13.5 -16.5 L-14.5 -2.5 M-3.5 -15.5 L-5.5 -3.5 M4.5 -14.5 L3.5 -2.5 M14.5 -16.5 L12.5 -3.5 M-20 -5.3 L20 -13.7 M-13.5 2.5 L-14.5 16.5 M-3.5 3.5 L-5.5 15.5 M4.5 4.5 L3.5 16.5 M14.5 2.5 L12.5 15.5 M-20 13.7 L20 5.3"}],"fill":"none","stroke":"=i==0?halo:color","sw":"=i==0?9.1:3.6"}]}
+      ]
+    },
+    "romanNumeral": {
+      "name": "Roman numeral",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 12,
+      "names": ["one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"],
+      "desc": "Roman numerals one to twelve. Keep upright: IX and XI swap when turned over. Ink lines with a cream halo: reads on paper, brass and dark panels.",
+      "tags": ["symbol","number","roman","clock","ancient"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"ink","halo":"cream"},
+      "paramDocs": {"k":"number minus one (0 shows I)","color":"line colour","halo":"pale edge behind the lines so they read on dark panels; 'none' removes it"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7},{"k":8},{"k":9},{"k":10},{"k":11}],
+      "g": [
+        {"scale":0.91,"repeat":2,"g":[{"g":[{"when":"k==0","path":"M0 -15 V15"},{"when":"k==1","path":"M-3.2 -15 V15 M3.2 -15 V15"},{"when":"k==2","path":"M-6.4 -15 V15 M0 -15 V15 M6.4 -15 V15"},{"when":"k==3","path":"M-10.2 -15 V15 M-3.8 -15 L3.2 15 L10.2 -15"},{"when":"k==4","path":"M-7 -15 L0 15 L7 -15"},{"when":"k==5","path":"M-10.2 -15 L-3.2 15 L3.8 -15 M10.2 -15 V15"},{"when":"k==6","path":"M-13.4 -15 L-6.4 15 L0.6 -15 M7 -15 V15 M13.4 -15 V15"},{"when":"k==7","path":"M-16.6 -15 L-9.6 15 L-2.6 -15 M3.8 -15 V15 M10.2 -15 V15 M16.6 -15 V15"},{"when":"k==8","path":"M-10.2 -15 V15 M-3.8 -15 L10.2 15 M10.2 -15 L-3.8 15"},{"when":"k==9","path":"M-7 -15 L7 15 M7 -15 L-7 15"},{"when":"k==10","path":"M-10.2 -15 L3.8 15 M3.8 -15 L-10.2 15 M10.2 -15 V15"},{"when":"k==11","path":"M-13.4 -15 L0.6 15 M0.6 -15 L-13.4 15 M7 -15 V15 M13.4 -15 V15"}],"fill":"none","stroke":"=i==0?halo:color","sw":"=i==0?9.3:3.8"}]}
+      ]
+    },
+    "musicNote": {
+      "name": "Music symbol",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["whole note","eighth note","beamed notes","treble clef","bass clef","sharp"],
+      "desc": "Six signs from sheet music. Ink lines with a cream halo: reads on paper, brass and dark panels.",
+      "tags": ["symbol","music","note","sheet","piano"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"ink","halo":"cream"},
+      "paramDocs": {"k":"which symbol, 0 to 5","color":"line colour","halo":"pale edge behind the lines so they read on dark panels; 'none' removes it"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"scale":0.91,"repeat":2,"g":[{"g":[{"when":"k==0","path":"M-16 0 A16 12 0 1 1 16 0 A16 12 0 1 1 -16 0 Z M-7.7 -6.4 A10 7 40 0 0 7.7 6.4 A10 7 40 0 0 -7.7 -6.4 Z","fill":"=i==0?halo:color"},{"when":"k==1","g":[{"ellipse":[-6,13,5.6,4],"exact":true,"rotate":-20,"origin":[-6,13],"fill":"=i==0?halo:color"},{"path":"M-0.8 12 V-17 C1 -8 12 -8 9 4"}]},{"when":"k==2","g":[{"ellipse":[-13,13,5.6,4],"exact":true,"rotate":-20,"origin":[-13,13],"fill":"=i==0?halo:color"},{"ellipse":[9,10,5.6,4],"exact":true,"rotate":-20,"origin":[9,10],"fill":"=i==0?halo:color"},{"path":"M-7.8 12 V-13 M14.2 9 V-16"},{"path":"M-7.8 -12 L14.2 -15","sw":"=i==0?11.5:6"}]},{"when":"k==3","path":"M-5 15 C-3 19 4 18 3 12 L-2 -10 C-3 -18 4 -21 5 -14 C6 -7 -10 -3 -10 5 C-10 13 9 13 9 5 C9 -1 -2 -1 -2 5"},{"when":"k==4","g":[{"circle":[-10,-5,3.4],"exact":true,"fill":"=i==0?halo:color"},{"path":"M-13 -6 C-12 -18 8 -18 7 -4 C6 7 -4 13 -13 17"},{"circle":[15,-9,1.6],"exact":true,"fill":"=i==0?halo:color"},{"circle":[15,1,1.6],"exact":true,"fill":"=i==0?halo:color"}]},{"when":"k==5","g":[{"path":"M-5 -14 V17 M5 -17 V14"},{"path":"M-12 -3 L12 -8 M-12 8 L12 3","sw":"=i==0?10.5:5"}]}],"fill":"none","stroke":"=i==0?halo:color","sw":"=i==0?8.7:3.2"}]}
+      ]
+    },
+    "basicShape": {
+      "name": "Shape",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["circle","triangle","square","star","heart","cross","crescent","ring"],
+      "desc": "Eight plain shapes, each in its own colour. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","shape","geometry","simple"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":""},
+      "paramDocs": {"k":"which symbol, 0 to 7","color":"one colour for all the shapes; '' gives each its own"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"circle":[0,0,17,0.45,28],"fill":"=color||'blue'"}]},
+        {"when":"k==1","g":[{"poly":[[0,-17],[19,16],[-19,16]],"j":0.6,"fill":"=color||'green'"}]},
+        {"when":"k==2","g":[{"rect":[-16,-16,32,32,0.8],"fill":"=color||'rust'"}]},
+        {"when":"k==3","g":[{"path":"M0 -17.5 L4.7 -5 L18.1 -4.4 L7.6 4 L11.2 16.9 L0 9.5 L-11.2 16.9 L-7.6 4 L-18.1 -4.4 L-4.7 -5 Z","fill":"=color||'lamp'"}]},
+        {"when":"k==4","g":[{"path":"M0 17 C-8 10 -19 3 -19 -7 C-19 -14 -14 -17 -9.5 -17 C-5 -17 -1.5 -14 0 -10 C1.5 -14 5 -17 9.5 -17 C14 -17 19 -14 19 -7 C19 3 8 10 0 17 Z","fill":"=color||'pink'"}]},
+        {"when":"k==5","g":[{"poly":[[-6,-17],[6,-17],[6,-6],[17,-6],[17,6],[6,6],[6,17],[-6,17],[-6,6],[-17,6],[-17,-6],[-6,-6]],"j":0.5,"fill":"=color||'cream'"}]},
+        {"when":"k==6","g":[{"path":"M7 -17 A17.5 17.5 0 1 0 7 17 A19 19 0 0 1 7 -17 Z","fill":"=color||'silver'","at":[2,0]}]},
+        {"when":"k==7","g":[{"path":"M-17 0 A17 17 0 1 1 17 0 A17 17 0 1 1 -17 0 Z M-8 0 A8 8 0 1 0 8 0 A8 8 0 1 0 -8 0 Z","fill":"=color||'flame'"}]}
+      ]
+    },
+    "arrowDirection": {
+      "name": "Arrow",
+      "anchor": "item",
+      "size": [40,40],
+      "count": 8,
+      "names": ["up","up and right","right","down and right","down","down and left","left","up and left"],
+      "desc": "A chunky arrow in eight directions, clockwise from up. Direction is the meaning, so never rotate it. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","arrow","direction","compass","sequence"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"mustard"},
+      "paramDocs": {"k":"direction in eighths of a turn clockwise from up","color":"arrow colour"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"g":[{"path":"M0 -18 L14 -2 L6 -2.5 L6.5 17 L-6.5 17 L-6 -2 L-14 -2 Z","fill":"=color"}],"rotate":"=k*45"}
+      ]
+    },
+    "sevenSegment": {
+      "name": "Display digit",
+      "anchor": "item",
+      "size": [30,40],
+      "count": 10,
+      "names": ["zero","one","two","three","four","five","six","seven","eight","nine"],
+      "desc": "A lit seven-segment digit on its own dark plate, so it reads anywhere. Keep upright: 6 and 9 swap when turned over.",
+      "tags": ["symbol","number","digital","display","electronic"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"lamp","back":"black"},
+      "paramDocs": {"k":"the digit itself, 0 to 9","color":"lit segments","back":"plate colour"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7},{"k":8},{"k":9}],
+      "g": [
+        {"rect":[-13.6,-18.6,27.2,37.2,0.3],"fill":"=back","sw":2},
+        {"path":"M-7 -14.5 L-4.5 -16.9 H4.5 L7 -14.5 L4.5 -12.1 H-4.5 Z","stroke":"none","fill":"=color","opacity":"=includes([1,4],k)?0.1:1"},
+        {"path":"M8 -13.899999999999999 L10.4 -11.5 V-3.0999999999999996 L8 -0.7000000000000002 L5.6 -3.0999999999999996 V-11.5 Z","stroke":"none","fill":"=color","opacity":"=includes([5,6],k)?0.1:1"},
+        {"path":"M8 0.7000000000000002 L10.4 3.0999999999999996 V11.5 L8 13.899999999999999 L5.6 11.5 V3.0999999999999996 Z","stroke":"none","fill":"=color","opacity":"=includes([2],k)?0.1:1"},
+        {"path":"M-7 14.5 L-4.5 12.1 H4.5 L7 14.5 L4.5 16.9 H-4.5 Z","stroke":"none","fill":"=color","opacity":"=includes([1,4,7],k)?0.1:1"},
+        {"path":"M-8 0.7000000000000002 L-5.6 3.0999999999999996 V11.5 L-8 13.899999999999999 L-10.4 11.5 V3.0999999999999996 Z","stroke":"none","fill":"=color","opacity":"=includes([1,3,4,5,7,9],k)?0.1:1"},
+        {"path":"M-8 -13.899999999999999 L-5.6 -11.5 V-3.0999999999999996 L-8 -0.7000000000000002 L-10.4 -3.0999999999999996 V-11.5 Z","stroke":"none","fill":"=color","opacity":"=includes([1,2,3,7],k)?0.1:1"},
+        {"path":"M-7 0 L-4.5 -2.4 H4.5 L7 0 L4.5 2.4 H-4.5 Z","stroke":"none","fill":"=color","opacity":"=includes([0,1,7],k)?0.1:1"}
+      ]
+    },
+    "clockFace": {
+      "name": "Clock face",
+      "anchor": "item",
+      "size": [40,44],
+      "count": 12,
+      "names": ["twelve o'clock","one o'clock","two o'clock","three o'clock","four o'clock","five o'clock","six o'clock","seven o'clock","eight o'clock","nine o'clock","ten o'clock","eleven o'clock"],
+      "desc": "A pocket watch showing a whole hour; the thick red hand is the hour. The ring marks the top. Keep upright. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","clock","time","watch","number"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"brass","face":"white"},
+      "paramDocs": {"k":"the hour; 0 is twelve o'clock","color":"case","face":"dial"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7},{"k":8},{"k":9},{"k":10},{"k":11}],
+      "g": [
+        {"g":[{"circle":[0,-20,2.6,0.25,14],"fill":"=color","sw":2},{"circle":[0,0,18,0.45,28],"fill":"=color","sw":2.4},{"circle":[0,0,15.5],"exact":true,"fill":"=face","stroke":"none"},{"path":"M0 -12.5 L0 -15.5 M7 -12.1 L7.7 -13.4 M12.1 -7 L13.4 -7.8 M12.5 0 L15.5 0 M12.1 7 L13.4 7.7 M7 12.1 L7.7 13.4 M0 12.5 L0 15.5 M-7 12.1 L-7.8 13.4 M-12.1 7 L-13.4 7.8 M-12.5 0 L-15.5 0 M-12.1 -7 L-13.4 -7.8 M-7 -12.1 L-7.8 -13.4","fill":"none","sw":1.6},{"path":"M0 0 V-14","fill":"none","sw":1.8},{"path":"M-1.8 3 L-2 -5 L-5 -5 L0 -13.5 L5 -5 L2 -5 L1.8 3 Z","fill":"red","sw":1,"rotate":"=k*30"},{"circle":[0,0,1.8],"exact":true,"fill":"ink","stroke":"none"}],"at":[0,1.5]}
+      ]
+    },
+    "colorSwatch": {
+      "name": "Colour swatch",
+      "anchor": "item",
+      "size": [42,40],
+      "count": 8,
+      "names": ["red","orange","yellow","green","blue","purple","white","black"],
+      "desc": "Eight colours. Each also has its own mark, so players who cannot tell the colours apart can use the marks. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","color","colour","paint","simple"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 7"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"red"},{"circle":[0,0,8],"exact":true,"fill":"cream","stroke":"none"}]},
+        {"when":"k==1","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"flame"},{"path":"M-17.5 -9 H17.5 V-3.5 H-17.5 Z M-17.5 3.5 H17.5 V9 H-17.5 Z","fill":"ink","stroke":"none"}]},
+        {"when":"k==2","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"lamp"},{"path":"M-9 -9 L9 9 M9 -9 L-9 9","fill":"none","sw":5.5}]},
+        {"when":"k==3","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"green"},{"circle":[0,0,9],"exact":true,"fill":"none","stroke":"cream","sw":5}]},
+        {"when":"k==4","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"blue"},{"circle":[-8,-8,4],"exact":true,"fill":"cream","stroke":"none"},{"circle":[8,-8,4],"exact":true,"fill":"cream","stroke":"none"},{"circle":[-8,8,4],"exact":true,"fill":"cream","stroke":"none"},{"circle":[8,8,4],"exact":true,"fill":"cream","stroke":"none"}]},
+        {"when":"k==5","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"purple"},{"path":"M0 -10 L11 9 H-11 Z","fill":"cream","stroke":"none"}]},
+        {"when":"k==6","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"white"}]},
+        {"when":"k==7","g":[{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"cream"},{"path":"M-15 -18 Q0 -18.6 15 -18 Q19 -18 19 -14 Q19.5 0 19 14 Q19 18 15 18 Q0 17.6 -15 18 Q-19 18 -19 14 Q-18.5 0 -19 -14 Q-19 -18 -15 -18 Z","fill":"black","stroke":"none","scale":0.84},{"path":"M0 -12 L12 0 L0 12 L-12 0 Z","fill":"cream","stroke":"none"}]}
+      ]
+    },
+    "gemCut": {
+      "name": "Cut gem",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["ruby","sapphire","emerald","topaz","amethyst","diamond"],
+      "desc": "Six cut gems; both the colour and the cut differ. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","gem","jewel","treasure"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M0 17 C-8 10 -19 3 -19 -7 C-19 -14 -14 -17 -9.5 -17 C-5 -17 -1.5 -14 0 -10 C1.5 -14 5 -17 9.5 -17 C14 -17 19 -14 19 -7 C19 3 8 10 0 17 Z","fill":"red"},{"path":"M-11 -10 Q-7 -13 0 -4 Q7 -13 11 -10 L9 -2 L0 8 L-9 -2 Z","fill":"white","stroke":"none","opacity":0.45},{"path":"M-18 -8 L-9 -2 L0 16 L9 -2 L18 -8 M-9 -2 L0 -10 L9 -2 Z","fill":"none","sw":1.6,"stroke":"ink","opacity":0.75}]},
+        {"when":"k==1","g":[{"circle":[0,0,17.5,0.45,28],"fill":"blue"},{"path":"M3.6 -8.8 L8.8 -3.6 L8.8 3.6 L3.6 8.8 L-3.6 8.8 L-8.8 3.6 L-8.8 -3.6 L-3.6 -8.8 Z","fill":"white","stroke":"none","opacity":0.45},{"path":"M3.6 -8.8 L6.5 -15.7 M3.6 -8.8 L8.8 -3.6 M8.8 -3.6 L15.7 -6.5 M8.8 -3.6 L8.8 3.6 M8.8 3.6 L15.7 6.5 M8.8 3.6 L3.6 8.8 M3.6 8.8 L6.5 15.7 M3.6 8.8 L-3.6 8.8 M-3.6 8.8 L-6.5 15.7 M-3.6 8.8 L-8.8 3.6 M-8.8 3.6 L-15.7 6.5 M-8.8 3.6 L-8.8 -3.6 M-8.8 -3.6 L-15.7 -6.5 M-8.8 -3.6 L-3.6 -8.8 M-3.6 -8.8 L-6.5 -15.7 M-3.6 -8.8 L3.6 -8.8","fill":"none","sw":1.6,"stroke":"ink","opacity":0.75}]},
+        {"when":"k==2","g":[{"poly":[[-15,-15],[15,-15],[22,-8],[22,8],[15,15],[-15,15],[-22,8],[-22,-8]],"j":0.4,"fill":"green"},{"path":"M-11 -7 H11 L13 -5 V5 L11 7 H-11 L-13 5 V-5 Z","fill":"white","stroke":"none","opacity":0.45},{"path":"M-11 -7 H11 L13 -5 V5 L11 7 H-11 L-13 5 V-5 Z M-11 -7 L-15 -15 M11 -7 L15 -15 M-11 7 L-15 15 M11 7 L15 15 M-13 0 H-22 M13 0 H22","fill":"none","sw":1.6,"stroke":"ink","opacity":0.75}]},
+        {"when":"k==3","g":[{"path":"M0 -18 C5 -9 14 -3 14 5 A14 12.5 0 0 1 -14 5 C-14 -3 -5 -9 0 -18 Z","fill":"mustard"},{"path":"M0 -7 L7 4 L4 10 H-4 L-7 4 Z","fill":"white","stroke":"none","opacity":0.45},{"path":"M0 -17 V-7 M0 -7 L7 4 L4 10 H-4 L-7 4 Z M7 4 H14 M-7 4 H-14 M4 10 L7 16 M-4 10 L-7 16","fill":"none","sw":1.6,"stroke":"ink","opacity":0.75}]},
+        {"when":"k==4","g":[{"path":"M-23 0 Q0 -27 23 0 Q0 27 -23 0 Z","fill":"purple"},{"path":"M-12 0 L0 -7 L12 0 L0 7 Z","fill":"white","stroke":"none","opacity":0.45},{"path":"M-12 0 L0 -7 L12 0 L0 7 Z M-23 0 H-12 M12 0 H23 M0 -7 V-13 M0 7 V13","fill":"none","sw":1.6,"stroke":"ink","opacity":0.75}]},
+        {"when":"k==5","g":[{"path":"M-12 -15 H12 L22 -5 L0 17 L-22 -5 Z","fill":"glass"},{"path":"M-12 -15 H12 L8 -5 H-8 Z","fill":"white","stroke":"none","opacity":0.45},{"path":"M-22 -5 H22 M-12 -15 L-8 -5 L0 -15 L8 -5 L12 -15 M-8 -5 L0 17 L8 -5","fill":"none","sw":1.6,"stroke":"ink","opacity":0.75}]}
+      ]
+    },
+    "keyShape": {
+      "name": "Key",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["round key","heart key","square key","clover key","triangle key","crown key"],
+      "desc": "Six keys; the bow and the teeth are both different on each. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","key","lock","metal"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"brassL"},
+      "paramDocs": {"k":"which symbol, 0 to 5","color":"metal"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"rect":[-6,-3,28,6,0.3],"fill":"=color","sw":2.4},{"rect":[12,3,4.5,9,0.2],"fill":"=color","sw":2.2},{"rect":[18,3,4,9,0.2],"fill":"=color","sw":2.2},{"circle":[-13,0,10,0.45,28],"fill":"=color"},{"circle":[-13,0,4.6,0.25,14],"fill":"hole","sw":2}]},
+        {"when":"k==1","g":[{"rect":[-6,-3,28,6,0.3],"fill":"=color","sw":2.4},{"rect":[17,3,5,12,0.2],"fill":"=color","sw":2.2},{"path":"M-4 0 C-8 -3 -8 -13 -15 -13 C-22 -13 -23 -5 -18 0 C-23 5 -22 13 -15 13 C-8 13 -8 3 -4 0 Z","fill":"=color"},{"path":"M-9 0 C-11 -2 -11 -7.5 -15 -7.5 C-19 -7.5 -18.5 -2.5 -14.5 0 C-18.5 2.5 -19 7.5 -15 7.5 C-11 7.5 -11 2 -9 0 Z","fill":"hole","sw":1}]},
+        {"when":"k==2","g":[{"rect":[-6,-3,28,6,0.3],"fill":"=color","sw":2.4},{"rect":[11,3,11,10,0.2],"fill":"=color","sw":2.2},{"rect":[-23,-10.5,18,21,0.4],"fill":"=color"},{"rect":[-18.5,-6,9,12,0.3],"fill":"hole","sw":2}]},
+        {"when":"k==3","g":[{"rect":[8,3,3.6,7,0.2],"fill":"=color","sw":2.2},{"rect":[13.2,3,3.6,10,0.2],"fill":"=color","sw":2.2},{"rect":[18.4,3,3.6,7,0.2],"fill":"=color","sw":2.2},{"rect":[-6,-3,28,6,0.3],"fill":"=color","sw":2.4},{"circle":[-11,-8,6.2,0.25,14],"fill":"=color"},{"circle":[-11,8,6.2,0.25,14],"fill":"=color"},{"circle":[-17.5,0,6.2,0.25,14],"fill":"=color"},{"circle":[-11,0,4.2,0.25,14],"fill":"=color","stroke":"none"},{"circle":[-12,0,2.4],"exact":true,"fill":"hole","stroke":"none"}]},
+        {"when":"k==4","g":[{"rect":[15,-11,6,22,0.2],"fill":"=color","sw":2.2},{"rect":[-6,-3,28,6,0.3],"fill":"=color","sw":2.4},{"poly":[[-4,0],[-23,-14],[-23,14]],"j":0.4,"fill":"=color"},{"poly":[[-11,0],[-19,-6],[-19,6]],"j":0.2,"fill":"hole","sw":2}]},
+        {"when":"k==5","g":[{"rect":[11,3,5,6,0.2],"fill":"=color","sw":2.2},{"rect":[16,3,6,11,0.2],"fill":"=color","sw":2.2},{"rect":[-6,-3,28,6,0.3],"fill":"=color","sw":2.4},{"path":"M-4 -11 V11 L-20 13 L-13 6 L-21 0 L-13 -6 L-20 -13 Z","fill":"=color"},{"circle":[-20,-13,2.6,0.25,14],"fill":"=color","sw":2},{"circle":[-21,0,2.6,0.25,14],"fill":"=color","sw":2},{"circle":[-20,13,2.6,0.25,14],"fill":"=color","sw":2},{"path":"M-8.5 -10 V10","fill":"none","sw":2}]}
+      ]
+    },
+    "bookSpine": {
+      "name": "Book spine",
+      "anchor": "item",
+      "size": [26,40],
+      "count": 8,
+      "names": ["red book with a star","blue book with three bands","green book with a diamond","yellow book with a key","purple book with a moon","white book with a heart","black book with a zigzag","orange book with a ring"],
+      "desc": "Eight book spines; each has its own colour and its own stamp. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","book","library","shelf"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 7"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"red"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"path":"M-8.7 -14.5 H8.7 V-12 H-8.7 Z M-8.7 12 H8.7 V14.5 H-8.7 Z","fill":"brassL","stroke":"none"},{"path":"M0 -8.6 L2.1 -2.9 L8.2 -2.7 L3.4 1.1 L5.1 7 L0 3.6 L-5.1 7 L-3.4 1.1 L-8.2 -2.7 L-2.1 -2.9 Z","fill":"lamp","stroke":"none"}]},
+        {"when":"k==1","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"blue"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"path":"M-8.7 -11.5 H8.7 V-6.5 H-8.7 Z M-8.7 -2.5 H8.7 V2.5 H-8.7 Z M-8.7 6.5 H8.7 V11.5 H-8.7 Z","fill":"cream","stroke":"none"}]},
+        {"when":"k==2","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"green"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"path":"M-8.7 -14.5 H8.7 V-12 H-8.7 Z M-8.7 12 H8.7 V14.5 H-8.7 Z","fill":"brassL","stroke":"none"},{"path":"M0 -10 L8 0 L0 10 L-8 0 Z","fill":"cream","stroke":"none"}]},
+        {"when":"k==3","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"mustard"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"path":"M-5 -8 A5 5 0 1 1 5 -8 A5 5 0 1 1 -5 -8 M0 -3 V12 M0 5 H5 M0 11 H5","fill":"none","sw":3}]},
+        {"when":"k==4","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"purple"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"path":"M-8.7 -14.5 H8.7 V-12 H-8.7 Z M-8.7 12 H8.7 V14.5 H-8.7 Z","fill":"brassL","stroke":"none"},{"path":"M4 -9.5 A9.5 9.5 0 1 0 4 9.5 A10.5 10.5 0 0 1 4 -9.5 Z","fill":"lamp","stroke":"none"}]},
+        {"when":"k==5","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"white"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"path":"M-8.7 -14.5 H8.7 V-12 H-8.7 Z M-8.7 12 H8.7 V14.5 H-8.7 Z","fill":"rose","stroke":"none"},{"path":"M0 17 C-8 10 -19 3 -19 -7 C-19 -14 -14 -17 -9.5 -17 C-5 -17 -1.5 -14 0 -10 C1.5 -14 5 -17 9.5 -17 C14 -17 19 -14 19 -7 C19 3 8 10 0 17 Z","fill":"red","stroke":"none","scale":0.42}]},
+        {"when":"k==6","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"cream"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"charcoal","stroke":"none","scale":[0.74,0.84]},{"path":"M3 -12 L-4.5 -6 L4.5 0 L-4.5 6 L3 12","fill":"none","sw":3,"stroke":"lamp"}]},
+        {"when":"k==7","g":[{"path":"M-10 -17 Q0 -19.5 10 -17 L10.5 17 Q0 19.5 -10.5 17 Z","fill":"flame"},{"path":"M5.5 -16.4 L8.7 -15.8 V15.8 L5.5 16.4 Z","fill":"shadow","stroke":"none","opacity":0.22},{"circle":[0,0,6.5],"exact":true,"fill":"none","sw":4}]}
+      ]
+    },
+    "toolIcon": {
+      "name": "Tool",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["hammer","saw","wrench","screwdriver","axe","scissors"],
+      "desc": "Six workshop tools. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","tool","workshop","repair"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"rect":[-3.5,-8,7,26,0.4],"fill":"woodP"},{"path":"M-15 -17 H8 Q15 -16 19 -7 Q12 -9 8 -6 H-15 Z","fill":"steelL"}]},
+        {"when":"k==1","g":[{"g":[{"path":"M-8 -7 L23 -3 V4 L-8 8 Z","fill":"steelL"},{"path":"M-8 8 L-4 12 L-1 7.2 L3 11 L6 6.2 L10 10 L13 5.4 L17 9 L20 4.6 L23 7 V3 Z","fill":"steelL","sw":2},{"path":"M-8 -10 H-19 Q-24 0 -19 11 H-8 Z","fill":"woodP"},{"path":"M-12 -4 H-17 Q-19 0 -17 5 H-12 Z","fill":"hole","sw":2}]}]},
+        {"when":"k==2","g":[{"g":[{"path":"M-4 -7 C-11 -9 -11 -17 -6 -21 V-14 L0 -11 L6 -14 V-21 C11 -17 11 -9 4 -7 V9 C9 11 9 21 0 21 C-9 21 -9 11 -4 9 Z","fill":"steelL"},{"circle":[0,15,2.6,0.25,14],"fill":"hole","sw":2}],"rotate":48}]},
+        {"when":"k==3","g":[{"g":[{"path":"M-2.2 -2 V-16 L-3.5 -22 H3.5 L2.2 -16 V-2 Z","fill":"steelL","sw":2.4},{"path":"M-6 0 Q0 -5 6 0 L5 5 Q8 12 6 20 Q0 24 -6 20 Q-8 12 -5 5 Z","fill":"rust"},{"path":"M-1 8 V18","fill":"none","sw":2,"stroke":"pink"}],"rotate":48}]},
+        {"when":"k==4","g":[{"rect":[2,-18,6.5,36,0.4],"fill":"woodP"},{"path":"M10 -14 H-2 Q-11 -18 -15 -19 Q-21 -6 -15 7 Q-10 0 -2 0 H10 Z","fill":"steelL"},{"path":"M-14 -13 Q-17 -6 -14 1","fill":"none","sw":2,"stroke":"white"}],"at":[4,0.5],"scale":0.97},
+        {"when":"k==5","g":[{"path":"M-2 5 L6 -18 Q10 -8 3 5 Z","fill":"steelL","sw":2.4},{"path":"M2 5 L-6 -18 Q-10 -8 -3 5 Z","fill":"steelL","sw":2.4},{"circle":[-8,11.5,5],"exact":true,"fill":"none","sw":6.5},{"circle":[8,11.5,5],"exact":true,"fill":"none","sw":6.5},{"circle":[-8,11.5,5],"exact":true,"fill":"none","stroke":"rust","sw":2.8},{"circle":[8,11.5,5],"exact":true,"fill":"none","stroke":"rust","sw":2.8},{"circle":[0,3,1.8],"exact":true,"fill":"ink","stroke":"none"}]}
+      ]
+    },
+    "animalFace": {
+      "name": "Animal face",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["cat","dog","fox","bear","rabbit","owl","pig","frog"],
+      "desc": "Eight animal faces with different ears and noses. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","animal","face","nursery","zoo"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 7"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-17 -17 L-7 -10 Q0 -12 7 -10 L17 -17 L18 2 Q16 17 0 17 Q-16 17 -18 2 Z","fill":"stoneL"},{"circle":[-7.5,0,2.6],"exact":true,"fill":"ink","stroke":"none"},{"circle":[7.5,0,2.6],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-3 5 H3 L0 8.5 Z","fill":"pink","sw":1.5},{"path":"M-8 8 L-21 5 M-8 11 L-20 13 M8 8 L21 5 M8 11 L20 13","fill":"none","sw":1.8}]},
+        {"when":"k==1","g":[{"ellipse":[0,0,15,17,0.4,20],"fill":"sand"},{"path":"M-9 -15 C-22 -17 -25 2 -18 9 C-12 8 -12 -6 -9 -15 Z","fill":"leather"},{"path":"M9 -15 C22 -17 25 2 18 9 C12 8 12 -6 9 -15 Z","fill":"leather"},{"circle":[-6,-4,2.4],"exact":true,"fill":"ink","stroke":"none"},{"circle":[6,-4,2.4],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-3.5 9 H3.5 V15 Q0 19 -3.5 15 Z","fill":"rose","sw":1.8},{"ellipse":[0,4,5,3.6,0.4,20],"fill":"ink","stroke":"none"},{"path":"M0 7 V9 M-7 9 Q-3 12 0 9 Q3 12 7 9","fill":"none","sw":1.8}]},
+        {"when":"k==2","g":[{"path":"M-20 -18 L-8 -10 H8 L20 -18 L19 -1 L0 18 L-19 -1 Z","fill":"flame"},{"path":"M-19 -1 Q-5 0 0 17 Z","fill":"white","sw":2},{"path":"M19 -1 Q5 0 0 17 Z","fill":"white","sw":2},{"circle":[-6.5,-3,2.2],"exact":true,"fill":"ink","stroke":"none"},{"circle":[6.5,-3,2.2],"exact":true,"fill":"ink","stroke":"none"},{"circle":[0,15,3.6],"exact":true,"fill":"ink","stroke":"none"}]},
+        {"when":"k==3","g":[{"circle":[-13,-11,6.5,0.25,14],"fill":"woodL"},{"circle":[13,-11,6.5,0.25,14],"fill":"woodL"},{"ellipse":[0,1.5,17.5,16,0.4,20],"fill":"woodL"},{"ellipse":[0,7.5,8,6.5,0.4,20],"fill":"cream","sw":2},{"circle":[-7,-3,2.2],"exact":true,"fill":"ink","stroke":"none"},{"circle":[7,-3,2.2],"exact":true,"fill":"ink","stroke":"none"},{"ellipse":[0,5,3.4,2.4,0.4,20],"fill":"ink","stroke":"none"},{"path":"M0 7 V10","fill":"none","sw":1.8}]},
+        {"when":"k==4","g":[{"ellipse":[-6.5,-8,4.4,11,0.4,20],"fill":"white","rotate":-8},{"ellipse":[6.5,-8,4.4,11,0.4,20],"fill":"white","rotate":8},{"path":"M-7.2 -14 L-6 -4 M7.2 -14 L6 -4","fill":"none","sw":2.6,"stroke":"pink"},{"ellipse":[0,7,13,11,0.4,20],"fill":"white"},{"circle":[-5.5,4,2.2],"exact":true,"fill":"ink","stroke":"none"},{"circle":[5.5,4,2.2],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-2.4 8 H2.4 L0 10.5 Z","fill":"rose","sw":1.2},{"rect":[-2.6,12,5.2,4,0.2],"fill":"white","sw":1.5}]},
+        {"when":"k==5","g":[{"path":"M-17 -18 Q-8 -12 0 -12 Q8 -12 17 -18 Q20 -4 17 6 Q12 18 0 18 Q-12 18 -17 6 Q-20 -4 -17 -18 Z","fill":"woodP"},{"circle":[-7.5,-2,7.5,0.25,14],"fill":"white","sw":2.2},{"circle":[7.5,-2,7.5,0.25,14],"fill":"white","sw":2.2},{"circle":[-6.5,-2,3.6],"exact":true,"fill":"ink","stroke":"none"},{"circle":[6.5,-2,3.6],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-3 4 H3 L0 11 Z","fill":"ochre","sw":1.8}]},
+        {"when":"k==6","g":[{"path":"M-19 -17 L-5 -13 L-15 -3 Z","fill":"rose","sw":2.4},{"path":"M19 -17 L5 -13 L15 -3 Z","fill":"rose","sw":2.4},{"ellipse":[0,1.5,17.5,15.5,0.4,20],"fill":"pink"},{"ellipse":[0,5.5,8.5,6,0.4,20],"fill":"rose","sw":2.2},{"circle":[-8.5,-4,2.2],"exact":true,"fill":"ink","stroke":"none"},{"circle":[8.5,-4,2.2],"exact":true,"fill":"ink","stroke":"none"},{"circle":[-3,5.5,1.8],"exact":true,"fill":"ink","stroke":"none"},{"circle":[3,5.5,1.8],"exact":true,"fill":"ink","stroke":"none"}]},
+        {"when":"k==7","g":[{"circle":[-11,-11,6.5,0.25,14],"fill":"plant"},{"circle":[11,-11,6.5,0.25,14],"fill":"plant"},{"ellipse":[0,4,21,13,0.4,20],"fill":"plant"},{"circle":[-11,-11.5,4],"exact":true,"fill":"white","stroke":"none"},{"circle":[11,-11.5,4],"exact":true,"fill":"white","stroke":"none"},{"circle":[-11,-11.5,2.2],"exact":true,"fill":"ink","stroke":"none"},{"circle":[11,-11.5,2.2],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-14 5 Q0 15 14 5","fill":"none","sw":2.6},{"circle":[-2,-1,1],"exact":true,"fill":"ink","stroke":"none"},{"circle":[2,-1,1],"exact":true,"fill":"ink","stroke":"none"}]}
+      ]
+    },
+    "seaCreature": {
+      "name": "Sea creature",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["fish","whale","octopus","crab","starfish","turtle"],
+      "desc": "Six sea creatures with clearly different outlines. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","animal","sea","nautical","fish"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-21 0 C-14 -16 4 -16 11 -2 L22 -12 Q18 0 22 12 L11 2 C4 16 -14 16 -21 0 Z","fill":"flame"},{"path":"M-7 -11.5 Q-3 0 -7 11.5 L-1 11.5 Q3 0 -1 -11.5 Z","fill":"white","sw":1.8},{"circle":[-13,-3,2.2],"exact":true,"fill":"ink","stroke":"none"}]},
+        {"when":"k==1","g":[{"path":"M-22 2 C-22 -10 -4 -12 4 -4 C9 1 13 0 14 -6 Q7 -8 8 -15 Q14 -15 16 -10 Q19 -15 23 -14 Q23 -7 18 -5 C20 12 8 17 -6 17 C-17 17 -22 11 -22 2 Z","fill":"blue"},{"path":"M-21 7 Q-10 12 2 8 Q-2 16 -8 16 C-16 16 -20 12 -21 7 Z","fill":"snow","sw":1.8},{"circle":[-14,2,2],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-10 -10 V-15 M-10 -14 Q-16 -20 -18 -14 M-10 -14 Q-4 -20 -2 -14","fill":"none","sw":2.6,"stroke":"sky"}]},
+        {"when":"k==2","g":[{"path":"M-9 6 Q-12 16 -20 13","fill":"none","sw":7.8},{"path":"M-9 6 Q-12 16 -20 13","fill":"none","sw":3.8,"stroke":"purple"},{"path":"M9 6 Q12 16 20 13","fill":"none","sw":7.8},{"path":"M9 6 Q12 16 20 13","fill":"none","sw":3.8,"stroke":"purple"},{"path":"M-4 7 Q-3 16 -8 17","fill":"none","sw":7.8},{"path":"M-4 7 Q-3 16 -8 17","fill":"none","sw":3.8,"stroke":"purple"},{"path":"M4 7 Q3 16 8 17","fill":"none","sw":7.8},{"path":"M4 7 Q3 16 8 17","fill":"none","sw":3.8,"stroke":"purple"},{"path":"M-12 8 C-18 -4 -14 -18 0 -18 C14 -18 18 -4 12 8 Q0 12 -12 8 Z","fill":"purple"},{"circle":[-5,-1,3.4],"exact":true,"fill":"white","stroke":"none"},{"circle":[5,-1,3.4],"exact":true,"fill":"white","stroke":"none"},{"circle":[-5,-0.5,1.6],"exact":true,"fill":"ink","stroke":"none"},{"circle":[5,-0.5,1.6],"exact":true,"fill":"ink","stroke":"none"}],"at":[0,-0.7],"scale":0.96},
+        {"when":"k==3","g":[{"path":"M-11 8 L-20 11 M-9 12 L-16 17 M11 8 L20 11 M9 12 L16 17","fill":"none","sw":3.4,"stroke":"rust"},{"path":"M-11 2 L-16 -5 M11 2 L16 -5","fill":"none","sw":4.4,"stroke":"rust"},{"path":"M-12 -5 C-24 -2 -24 -15 -16 -18 L-15 -11 L-9 -15 Q-7 -8 -12 -5 Z","fill":"red","sw":2.4},{"path":"M12 -5 C24 -2 24 -15 16 -18 L15 -11 L9 -15 Q7 -8 12 -5 Z","fill":"red","sw":2.4},{"ellipse":[0,6,14,9,0.4,20],"fill":"red"},{"circle":[-4,3,2.8],"exact":true,"fill":"white","stroke":"none"},{"circle":[4,3,2.8],"exact":true,"fill":"white","stroke":"none"},{"circle":[-4,3,1.4],"exact":true,"fill":"ink","stroke":"none"},{"circle":[4,3,1.4],"exact":true,"fill":"ink","stroke":"none"}]},
+        {"when":"k==4","g":[{"path":"M-2.7 -15.8 Q0 -19 2.7 -15.8 Q4.7 -5 15.6 -6.4  Q19.5 -4.8 17.3 -1.2 Q7.6 4 12.4 13.9  Q12 18.1 7.9 17.1 Q0 9.5 -7.9 17.1  Q-12 18.1 -12.4 13.9 Q-7.6 4 -17.3 -1.2  Q-19.5 -4.8 -15.6 -6.4 Q-4.7 -5 -2.7 -15.8 Z","fill":"ochre"},{"circle":[0,-7.5,1.7],"exact":true,"fill":"cream","stroke":"none"},{"circle":[8.6,-1.3,1.7],"exact":true,"fill":"cream","stroke":"none"},{"circle":[5.3,8.8,1.7],"exact":true,"fill":"cream","stroke":"none"},{"circle":[-5.3,8.8,1.7],"exact":true,"fill":"cream","stroke":"none"},{"circle":[-8.6,-1.3,1.7],"exact":true,"fill":"cream","stroke":"none"},{"circle":[0,1.5,2],"exact":true,"fill":"cream","stroke":"none"}]},
+        {"when":"k==5","g":[{"ellipse":[-12,-10.5,6.5,3.8,0.4,20],"fill":"sage","sw":2.4,"rotate":40,"origin":[-12,-10.5]},{"ellipse":[12,-10.5,6.5,3.8,0.4,20],"fill":"sage","sw":2.4,"rotate":-40,"origin":[12,-10.5]},{"ellipse":[-12,10.5,6.5,3.8,0.4,20],"fill":"sage","sw":2.4,"rotate":-40,"origin":[-12,10.5]},{"ellipse":[12,10.5,6.5,3.8,0.4,20],"fill":"sage","sw":2.4,"rotate":40,"origin":[12,10.5]},{"ellipse":[-17.5,0,5.5,4.4,0.4,20],"fill":"sage","sw":2.4},{"ellipse":[1,0,14,12,0.4,20],"fill":"olive"},{"path":"M-4 -5 L1 -8 L7 -5 V5 L1 8 L-4 5 Z","fill":"sand","sw":2},{"path":"M-4 -5 L-9 -8 M7 -5 L11 -8 M-4 5 L-9 8 M7 5 L11 8","fill":"none","sw":2},{"circle":[-19,-1,1.2],"exact":true,"fill":"ink","stroke":"none"}],"at":[2.6,0]}
+      ]
+    },
+    "birdKind": {
+      "name": "Bird",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["penguin","flamingo","duck","owl","rooster","swallow"],
+      "desc": "Six birds with clearly different outlines. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","animal","bird","garden"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-9 15 L-13 18 H-2 V14 Z M9 15 L13 18 H2 V14 Z","fill":"flame","sw":2},{"path":"M0 -18 C8 -18 9 -11 9 -7 C17 0 17 8 13 9 L11 5 C12 13 8 16 0 16 C-8 16 -12 13 -11 5 L-13 9 C-17 8 -17 0 -9 -7 C-9 -11 -8 -18 0 -18 Z","fill":"slate"},{"path":"M0 -5 C8 -4 9 13 0 13.5 C-9 13 -8 -4 0 -5 Z","fill":"white","sw":1.6},{"circle":[-3.5,-12,1.6],"exact":true,"fill":"white","stroke":"none"},{"circle":[3.5,-12,1.6],"exact":true,"fill":"white","stroke":"none"},{"path":"M-3 -9.5 H3 L0 -5 Z","fill":"flame","sw":1.4}]},
+        {"when":"k==1","g":[{"path":"M3 5 V18 M3 11 L10 7","fill":"none","sw":2.8,"stroke":"rose"},{"path":"M-9 -3 C-2 -8 14 -8 20 3 C12 10 -6 10 -9 -3 Z","fill":"pink"},{"path":"M-7 0 C-16 -2 -2 -11 -9 -15","fill":"none","sw":7.8},{"path":"M-7 0 C-16 -2 -2 -11 -9 -15","fill":"none","sw":3.8,"stroke":"pink"},{"circle":[-10,-14.5,3.8,0.25,14],"fill":"pink","sw":2},{"path":"M-13 -16 L-19 -11 L-17 -8 L-12 -12 Z","fill":"cream","sw":1.8},{"circle":[-10,-15.5,1.1],"exact":true,"fill":"ink","stroke":"none"},{"path":"M4 -1 Q10 3 16 2","fill":"none","sw":2}]},
+        {"when":"k==2","g":[{"path":"M-13 -1 C-19 -5 -17 -17 -8 -17 C1 -17 2 -8 -1 -3 C6 -1 12 -3 20 -8 C23 6 15 16 0 16 C-14 16 -19 6 -13 -1 Z","fill":"lamp"},{"path":"M-15 -10 L-23 -8 Q-22 -4 -15 -5 Z","fill":"flame","sw":2.2},{"circle":[-9,-10.5,1.9],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-2 3 Q6 1 13 2 Q10 10 2 9 Q-2 8 -2 3 Z","fill":"mustard","sw":2}]},
+        {"when":"k==3","g":[{"path":"M-13 -18 Q-6 -14 0 -14 Q6 -14 13 -18 Q16 -8 14 4 Q11 15 0 16 Q-11 15 -14 4 Q-16 -8 -13 -18 Z","fill":"woodP"},{"path":"M-9 5 Q0 0 9 5 Q7 14 0 14 Q-7 14 -9 5 Z","fill":"cream","sw":1.8},{"circle":[-6,-6,5.6,0.25,14],"fill":"white","sw":2},{"circle":[6,-6,5.6,0.25,14],"fill":"white","sw":2},{"circle":[-5.5,-6,2.6],"exact":true,"fill":"ink","stroke":"none"},{"circle":[5.5,-6,2.6],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-2.4 -2 H2.4 L0 3 Z","fill":"flame","sw":1.5},{"path":"M-18 18 H18","fill":"none","sw":3.4,"stroke":"woodL"}]},
+        {"when":"k==4","g":[{"path":"M0 13 V18 M-4 18 H2","fill":"none","sw":2.6,"stroke":"flame"},{"path":"M8 4 C10 -8 12 -16 21 -15 C25 -8 20 4 13 8 Z","fill":"teal","sw":2.4},{"path":"M-14 -10 C-13 -16 -5 -16 -4 -9 C-2 -2 4 1 12 -2 C16 10 8 15 0 14 C-12 13 -14 2 -14 -10 Z","fill":"white"},{"path":"M-14 -11 L-15 -18 L-10.5 -15 L-8 -19 L-6 -14.5 L-2 -15 L-4 -8 Q-8 -15 -14 -11 Z","fill":"red","sw":1.8},{"path":"M-14 -9 L-21 -6 L-14 -4.5 Z","fill":"flame","sw":1.8},{"path":"M-14 -4 Q-17 3 -12 2 Z","fill":"red","sw":1.6},{"circle":[-9.5,-8,1.6],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-3 5 Q3 10 8 5","fill":"none","sw":2}]},
+        {"when":"k==5","g":[{"path":"M-22 -4 C-19 -9 -13 -9 -10 -5 L-3 -6 C-2 -14 6 -18 18 -18 C10 -13 8 -7 7 -2 L23 1 L13 4 L22 13 L5 6 C4 12 -4 16 -13 17 C-8 12 -8 7 -8 4 C-13 4 -16 1 -17 -2 Z","fill":"blue"},{"path":"M-17 -2 C-16 2 -12 4 -8 4 L3 4 Q-4 -1 -10 -1 Z","fill":"cream","sw":1.6},{"circle":[-15.5,-5,1.4],"exact":true,"fill":"white","stroke":"none"}]}
+      ]
+    },
+    "fruitKind": {
+      "name": "Fruit",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["apple","banana","cherries","grapes","pear","strawberry","pineapple","watermelon"],
+      "desc": "Eight fruits with different outlines. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","fruit","food","kitchen"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 7"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M0 -8 C-6 -13 -18 -11 -17 2 C-16 12 -7 19 0 15 C7 19 16 12 17 2 C18 -11 6 -13 0 -8 Z","fill":"red"},{"path":"M2 -11 Q5 -19 14 -17 Q12 -9 2 -11 Z","fill":"plant","sw":2},{"path":"M0 -8 V-15","fill":"none","sw":3},{"path":"M-12 -1 Q-12 -6 -8 -7","fill":"none","sw":2.6,"stroke":"pink"}]},
+        {"when":"k==1","g":[{"path":"M-21 -13 L-15 -15 C-11 1 4 5 18 -3 L22 1 C10 19 -17 17 -21 -13 Z","fill":"lamp"},{"path":"M-15 -6 C-9 9 6 11 17 2","fill":"none","sw":2,"stroke":"goldD"},{"path":"M-21 -13 L-22 -18 L-17 -18 L-15 -15 Z","fill":"woodD","sw":2}]},
+        {"when":"k==2","g":[{"path":"M-9 4 Q-4 -10 5 -15 Q7 -4 10 5","fill":"none","sw":5.2},{"path":"M-9 4 Q-4 -10 5 -15 Q7 -4 10 5","fill":"none","sw":2,"stroke":"plant"},{"path":"M5 -15 Q12 -21 21 -14 Q13 -8 5 -15 Z","fill":"plant","sw":2},{"circle":[-10,9.5,8,0.25,14],"fill":"red"},{"circle":[10,10,8,0.25,14],"fill":"red"},{"path":"M-14 8 Q-13 5 -11 5 M6 8.5 Q7 5.5 9 5.5","fill":"none","sw":2.2,"stroke":"pink"}]},
+        {"when":"k==3","g":[{"path":"M0 -9 V-16","fill":"none","sw":5.6},{"path":"M0 -9 V-16","fill":"none","sw":2.4,"stroke":"woodL"},{"circle":[-12,-5,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[-4,-6,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[4,-6,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[12,-5,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[-8,2,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[0,2,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[8,2,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[-4,9,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[4,9,4.8,0.25,14],"fill":"purple","sw":2},{"circle":[0,14,4.8,0.25,14],"fill":"purple","sw":2},{"path":"M1 -13 Q8 -20 15 -14 Q10 -8 1 -13 Z","fill":"plant","sw":2}]},
+        {"when":"k==4","g":[{"path":"M0 -13 C6 -13 6 -6 8 -2 C17 5 13 17 0 17 C-13 17 -17 5 -8 -2 C-6 -6 -6 -13 0 -13 Z","fill":"sage"},{"path":"M0 -13 Q0 -17 3 -18.5","fill":"none","sw":3},{"path":"M-9 6 Q-10 11 -5 13","fill":"none","sw":2.6,"stroke":"cream"}]},
+        {"when":"k==5","g":[{"path":"M0 18 C-8 15 -18 2 -14 -6 C-10 -11 10 -11 14 -6 C18 2 8 15 0 18 Z","fill":"red"},{"path":"M0 -18 L3 -12 L11 -15 L9 -9 L16 -5 L6 -5 L0 0 L-6 -5 L-16 -5 L-9 -9 L-11 -15 L-3 -12 Z","fill":"plant","sw":2},{"circle":[-7,3,1.5],"exact":true,"fill":"lamp","stroke":"none"},{"circle":[7,3,1.5],"exact":true,"fill":"lamp","stroke":"none"},{"circle":[0,5,1.5],"exact":true,"fill":"lamp","stroke":"none"},{"circle":[-3,11,1.5],"exact":true,"fill":"lamp","stroke":"none"},{"circle":[4,11,1.5],"exact":true,"fill":"lamp","stroke":"none"}]},
+        {"when":"k==6","g":[{"path":"M0 -19 L3 -12 L10 -17 L7 -10 L13 -10 L6 -5 H-6 L-13 -10 L-7 -10 L-10 -17 L-3 -12 Z","fill":"plant","sw":2},{"ellipse":[0,6.5,10,12,0.4,20],"fill":"mustard"},{"path":"M-8 1 L5 17 M-3 -4 L9 9 M8 1 L-5 17 M3 -4 L-9 9","fill":"none","sw":1.8,"stroke":"oakD"}]},
+        {"when":"k==7","g":[{"path":"M-23 -9 H23 C22 10 12 17 0 17 C-12 17 -22 10 -23 -9 Z","fill":"green"},{"path":"M-17.5 -9 H17.5 C17 6 9 11 0 11 C-9 11 -17 6 -17.5 -9 Z","fill":"red","stroke":"cream","sw":2.4},{"path":"M-23 -9 H23","fill":"none","sw":2},{"circle":[-9,-3,1.8],"exact":true,"fill":"ink","stroke":"none"},{"circle":[0,-3,1.8],"exact":true,"fill":"ink","stroke":"none"},{"circle":[9,-3,1.8],"exact":true,"fill":"ink","stroke":"none"},{"circle":[-4.5,4,1.8],"exact":true,"fill":"ink","stroke":"none"},{"circle":[4.5,4,1.8],"exact":true,"fill":"ink","stroke":"none"}],"at":[0,-4]}
+      ]
+    },
+    "leafShape": {
+      "name": "Leaf",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["oak leaf","maple leaf","willow leaf","ginkgo leaf","fern","holly leaf"],
+      "desc": "Six leaves with different outlines. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","leaf","plant","garden","nature"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M0 -18 C6 -18 6 -12 5 -11 C11 -14 14 -7 9 -4 C16 -5 17 4 10 5 C12 11 4 12 1.5 11 L1.5 19 H-1.5 L-1.5 11 C-4 12 -12 11 -10 5 C-17 4 -16 -5 -9 -4 C-14 -7 -11 -14 -5 -11 C-6 -12 -6 -18 0 -18 Z","fill":"ochre"},{"path":"M0 -11 V12 M0 -1 L6 -6 M0 -1 L-6 -6 M0 7 L6 3 M0 7 L-6 3","fill":"none","sw":2,"stroke":"ink"}],"at":[0,-0.5],"scale":0.98},
+        {"when":"k==1","g":[{"path":"M0 -19 L4 -11 L9 -14 L8 -4 L19 -8 L17 -1 L21 3 L8 10 L9 13 L1.4 12 V19 H-1.4 V12 L-9 13 L-8 10 L-21 3 L-17 -1 L-19 -8 L-8 -4 L-9 -14 L-4 -11 Z","fill":"rust"},{"path":"M0 11 V-10 M0 10 L13 -1 M0 10 L-13 -1","fill":"none","sw":2,"stroke":"ink"}],"at":[0,0],"scale":0.97},
+        {"when":"k==2","g":[{"path":"M-21 14 Q-13 -10 22 -15 Q10 14 -17 12 L-22 17 Z","fill":"sage"},{"path":"M-18 12 Q0 4 15 -11","fill":"none","sw":2,"stroke":"ink"}]},
+        {"when":"k==3","g":[{"path":"M-1.5 18 L-1 7 Q-13 5 -21 -3 Q-19 -16 -3 -17 L0 -5 L3 -17 Q19 -16 21 -3 Q13 5 1 7 L1.5 18 Z","fill":"lamp"},{"path":"M-1 5 L-13 -7 M-1 4 L-7 -12 M1 5 L13 -7 M1 4 L7 -12","fill":"none","sw":2,"stroke":"goldD"}]},
+        {"when":"k==4","g":[{"path":"M0 13 Q-4 6.5 -10 6 Q-7 12.5 0 13 Z","fill":"plant","sw":1.8},{"path":"M0 13 Q4 6.5 10 6 Q7 12.5 0 13 Z","fill":"plant","sw":1.8},{"path":"M0 7.5 Q-6 1 -15 0.5 Q-10.5 7 0 7.5 Z","fill":"plant","sw":1.8},{"path":"M0 7.5 Q6 1 15 0.5 Q10.5 7 0 7.5 Z","fill":"plant","sw":1.8},{"path":"M0 2 Q-6.4 -4.5 -16 -5 Q-11.2 1.5 0 2 Z","fill":"plant","sw":1.8},{"path":"M0 2 Q6.4 -4.5 16 -5 Q11.2 1.5 0 2 Z","fill":"plant","sw":1.8},{"path":"M0 -3.5 Q-5.4 -10 -13.5 -10.5 Q-9.4 -4 0 -3.5 Z","fill":"plant","sw":1.8},{"path":"M0 -3.5 Q5.4 -10 13.5 -10.5 Q9.5 -4 0 -3.5 Z","fill":"plant","sw":1.8},{"path":"M0 -8.5 Q-3.8000000000000003 -15 -9.5 -15.5 Q-6.6 -9 0 -8.5 Z","fill":"plant","sw":1.8},{"path":"M0 -8.5 Q3.8000000000000003 -15 9.5 -15.5 Q6.7 -9 0 -8.5 Z","fill":"plant","sw":1.8},{"path":"M0 18 V-9 C0 -18 9 -19 9 -14 C9 -10 4 -11 5 -14","fill":"none","sw":4.8},{"path":"M0 18 V-9 C0 -18 9 -19 9 -14 C9 -10 4 -11 5 -14","fill":"none","sw":2,"stroke":"plant"}],"at":[0,-0.5],"scale":0.99},
+        {"when":"k==5","g":[{"path":"M-19 -18 Q-10 -18 -5 -14 L-1 -18 Q0 -12 4 -9 L11 -11 Q9 -4 12 0 L20 1 Q15 6 17 13 Q10 11 6 14 L4 19 Q0 13 -5 12 L-12 14 Q-11 6 -14 2 L-21 2 Q-16 -5 -19 -18 Z","fill":"greenD","transform":"translate(2 0)"},{"path":"M-12 -12 L16 11","fill":"none","sw":2,"stroke":"sage"},{"circle":[-14,12,4.8,0.25,14],"fill":"red","sw":2},{"circle":[-6,14.5,4,0.25,14],"fill":"red","sw":2}]}
+      ]
+    },
+    "flowerKind": {
+      "name": "Flower",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["rose","tulip","daisy","bluebell","water lily","thistle"],
+      "desc": "Six flowers with different outlines. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","flower","plant","garden"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-10 8 Q-20 6 -23 14 Q-14 20 -7 13 Z","fill":"plant","sw":2.2},{"path":"M10 8 Q20 6 23 14 Q14 20 7 13 Z","fill":"plant","sw":2.2},{"path":"M-15 -5 C-18 -16 -5 -20 0 -16 C6 -20 18 -15 15 -5 C18 8 8 15 0 15 C-8 15 -18 8 -15 -5 Z","fill":"red"},{"path":"M2 -3 C-3 -6 -5 2 1 3 C9 4 8 -9 -1 -9 C-12 -9 -11 9 1 9 Q9 9 12 2","fill":"none","sw":2.4,"stroke":"redD"}]},
+        {"when":"k==1","g":[{"path":"M0 2 V18","fill":"none","sw":6.6},{"path":"M0 2 V18","fill":"none","sw":3,"stroke":"plant"},{"path":"M0 18 Q-13 16 -15 1 Q-3 5 0 18 Z","fill":"plant","sw":2.2},{"path":"M-10 -17 L-4 -11 L0 -18.5 L4 -11 L10 -17 C14 -4 9 4 0 4 C-9 4 -14 -4 -10 -17 Z","fill":"rose"},{"path":"M-4 -11 Q-6 -4 -3 1 M4 -11 Q6 -4 3 1","fill":"none","sw":2}],"at":[1.5,-0.7],"scale":0.96},
+        {"when":"k==2","g":[{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":0},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":40},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":80},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":120},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":160},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":200},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":240},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":280},{"ellipse":[0,-11.8,4,6.6,0.4,20],"fill":"white","sw":2,"rotate":320},{"circle":[0,0,6,0.25,14],"fill":"lamp","sw":2.4}]},
+        {"when":"k==3","g":[{"path":"M-18 18 C-20 -6 -12 -17 3 -15 L5 -11","fill":"none","sw":6.4},{"path":"M-18 18 C-20 -6 -12 -17 3 -15 L5 -11","fill":"none","sw":2.8,"stroke":"plant"},{"path":"M5 -12 C14 -11 13 2 20 10 L13 9 L10 15 L5 10 L0 15 L-3 9 L-10 10 C-3 2 -4 -11 5 -12 Z","fill":"blue"},{"path":"M5 -5 V5 M0 0 L-2 5 M10 0 L12 5","fill":"none","sw":2,"stroke":"sky"}],"at":[0,-1.3],"scale":0.97},
+        {"when":"k==4","g":[{"ellipse":[0,12,22,5.5,0.4,20],"fill":"plant"},{"path":"M-21 3 Q-12 -4 -3 11 Q-15 13 -21 3 Z","fill":"pink","sw":2.2},{"path":"M21 3 Q12 -4 3 11 Q15 13 21 3 Z","fill":"pink","sw":2.2},{"path":"M-14 -10 Q-2 -6 -1 11 Q-13 7 -14 -10 Z","fill":"pink","sw":2.2},{"path":"M14 -10 Q2 -6 1 11 Q13 7 14 -10 Z","fill":"pink","sw":2.2},{"path":"M0 -17 Q9 -2 0 11 Q-9 -2 0 -17 Z","fill":"white","sw":2.2}]},
+        {"when":"k==5","g":[{"path":"M0 8 V18","fill":"none","sw":6.6},{"path":"M0 8 V18","fill":"none","sw":3,"stroke":"plant"},{"path":"M-9 -2 L-16 -14 L-9 -12 L-8 -18 L-3 -13 L0 -19 L3 -13 L8 -18 L9 -12 L16 -14 L9 -2 Z","fill":"purple","sw":2.4},{"circle":[0,3,9,0.45,28],"fill":"sage"},{"path":"M-5 -1 L5 8 M5 -1 L-5 8","fill":"none","sw":1.8},{"path":"M0 17 L-14 11 L-10 17 Z M0 17 L14 11 L10 17 Z","fill":"plant","sw":2}],"at":[0,-0.6],"scale":0.95}
+      ]
+    },
+    "maskFace": {
+      "name": "Theatre mask",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 6,
+      "names": ["happy","sad","angry","surprised","asleep","dizzy"],
+      "desc": "Six theatre masks, each with its own feeling and colour. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","mask","face","theatre","emotion"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0},
+      "paramDocs": {"k":"which symbol, 0 to 5"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-19 -13 Q-9 -19 0 -16 Q9 -19 19 -13 C21 4 12 18 0 18 C-12 18 -21 4 -19 -13 Z","fill":"lamp"},{"path":"M-12 -4 Q-8 -11 -4 -4 M4 -4 Q8 -11 12 -4","fill":"none","sw":3},{"path":"M-12 2 H12 Q9 14 0 14 Q-9 14 -12 2 Z","fill":"ink","sw":1}]},
+        {"when":"k==1","g":[{"path":"M-19 -13 Q-9 -19 0 -16 Q9 -19 19 -13 C21 4 12 18 0 18 C-12 18 -21 4 -19 -13 Z","fill":"sky"},{"path":"M-12 -2 L-4 -6 Q-4 0 -8 0 Z M12 -2 L4 -6 Q4 0 8 0 Z","fill":"ink","sw":1},{"path":"M-8 12 Q0 1 8 12","fill":"none","sw":3.6},{"path":"M-10 2 Q-5 9 -10 10 Q-15 9 -10 2 Z","fill":"blue","sw":1.6}]},
+        {"when":"k==2","g":[{"path":"M-19 -13 Q-9 -19 0 -16 Q9 -19 19 -13 C21 4 12 18 0 18 C-12 18 -21 4 -19 -13 Z","fill":"rust"},{"path":"M-14 -10 L-3 -4 M14 -10 L3 -4","fill":"none","sw":4},{"circle":[-8,-2,2.6],"exact":true,"fill":"ink","stroke":"none"},{"circle":[8,-2,2.6],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-11 12 L-9 4 H9 L11 12 L7 8 L3.5 12 L0 8 L-3.5 12 L-7 8 Z","fill":"white","sw":2}]},
+        {"when":"k==3","g":[{"path":"M-19 -13 Q-9 -19 0 -16 Q9 -19 19 -13 C21 4 12 18 0 18 C-12 18 -21 4 -19 -13 Z","fill":"cream"},{"circle":[-8,-5,4.6,0.25,14],"fill":"white","sw":2.4},{"circle":[8,-5,4.6,0.25,14],"fill":"white","sw":2.4},{"circle":[-8,-5,1.6],"exact":true,"fill":"ink","stroke":"none"},{"circle":[8,-5,1.6],"exact":true,"fill":"ink","stroke":"none"},{"ellipse":[0,8.5,4.6,6,0.4,20],"fill":"ink"}]},
+        {"when":"k==4","g":[{"path":"M-19 -13 Q-9 -19 0 -16 Q9 -19 19 -13 C21 4 12 18 0 18 C-12 18 -21 4 -19 -13 Z","fill":"silver"},{"path":"M-13 -2 Q-8 4 -3 -2 M3 -2 Q8 4 13 -2","fill":"none","sw":3},{"path":"M-3 10 H3","fill":"none","sw":3.4},{"path":"M-4 -13 H4 L-4 -6.5 H4","fill":"none","sw":2.4}]},
+        {"when":"k==5","g":[{"path":"M-19 -13 Q-9 -19 0 -16 Q9 -19 19 -13 C21 4 12 18 0 18 C-12 18 -21 4 -19 -13 Z","fill":"sage"},{"path":"M-12 -8 L-4 0 M-4 -8 L-12 0 M12 -8 L4 0 M4 -8 L12 0","fill":"none","sw":3},{"path":"M-11 9 q3.7 -6 7.4 0 t7.4 0 t7.4 0","fill":"none","sw":3}]}
+      ]
+    },
+    "pictogram": {
+      "name": "Tomb pictogram",
+      "anchor": "item",
+      "size": [50,40],
+      "count": 8,
+      "names": ["eye","serpent","winged sun","hand","boat","jar","beetle","feather"],
+      "desc": "Eight invented tomb-wall pictures in the manner of hieroglyphs. Light fills with ink outlines: reads on paper, brass and dark panels.",
+      "tags": ["symbol","hieroglyph","egypt","tomb","ancient","glyph"],
+      "roles": ["symbol","clue"],
+      "params": {"k":0,"color":"sand","accent":"teal"},
+      "paramDocs": {"k":"which symbol, 0 to 7","color":"main fill","accent":"second fill"},
+      "variants": [{"k":0},{"k":1},{"k":2},{"k":3},{"k":4},{"k":5},{"k":6},{"k":7}],
+      "g": [
+        {"when":"k==0","g":[{"path":"M-21 -3 Q-2 -20 20 -3 Q2 9 -21 -3 Z","fill":"cream"},{"circle":[0,-5,5.4,0.25,14],"fill":"=accent","sw":2},{"circle":[0,-5,2.2],"exact":true,"fill":"ink","stroke":"none"},{"path":"M-4 4 H1 L-1 18 L-5 17 Z","fill":"=color","sw":2},{"path":"M4 4 L9 2 Q10 12 20 10 Q17 17 9 14 Q4 11 4 4 Z","fill":"=color","sw":2}],"at":[0.5,-3]},
+        {"when":"k==1","g":[{"path":"M21 13 H-2 C-14 13 -14 4 -3 3 C9 2 8 -7 -1 -8","fill":"none","sw":8.8},{"path":"M21 13 H-2 C-14 13 -14 4 -3 3 C9 2 8 -7 -1 -8","fill":"none","sw":4.4,"stroke":"=color"},{"path":"M3 -13 C-4 -18 -13 -15 -19 -8 Q-12 -3 -3 -4 Q5 -6 3 -13 Z","fill":"=color"},{"circle":[-9,-10,1.8],"exact":true,"fill":"ink","stroke":"none"}],"at":[-2.5,0]},
+        {"when":"k==2","g":[{"scale":[-1,1],"g":[{"path":"M5 -7 Q14 -13 23 -12 Q23 -4 18 -2 Q18 4 12 5 Q11 9 5 9 Z","fill":"=color","sw":2.4},{"path":"M8 -3 L18 -2 M8 3 L12 5","fill":"none","sw":2}]},{"scale":[1,1],"g":[{"path":"M5 -7 Q14 -13 23 -12 Q23 -4 18 -2 Q18 4 12 5 Q11 9 5 9 Z","fill":"=color","sw":2.4},{"path":"M8 -3 L18 -2 M8 3 L12 5","fill":"none","sw":2}]},{"circle":[0,0,8.5,0.45,28],"fill":"=accent"}]},
+        {"when":"k==3","g":[{"path":"M-9 18 V4 L-16 -4 Q-15 -9 -10 -5 L-8 -3 V-13 Q-5.5 -17 -3 -13 V-16 Q0 -20 2.5 -16 V-13 Q5.5 -17 8 -12 V-8 Q11 -11 13 -7 V6 Q12 12 8 18 Z","fill":"=color"},{"path":"M-3 -12 V-2 M2.5 -13 V-2 M8 -9 V-1","fill":"none","sw":2},{"path":"M-9 12 H10","fill":"none","sw":2.6,"stroke":"=accent"}]},
+        {"when":"k==4","g":[{"path":"M-23 -5 Q-18 7 0 7 Q18 7 23 -5 Q24 17 0 17 Q-24 17 -23 -5 Z","fill":"=color"},{"path":"M-1.5 7 V-18 H1.5 V7 Z","fill":"=color","sw":2},{"path":"M2 -15 Q16 -10 13 3 H2 Z","fill":"=accent","sw":2.4}]},
+        {"when":"k==5","g":[{"path":"M-10 -8 C-21 -9 -20 5 -11 4 M10 -8 C21 -9 20 5 11 4","fill":"none","sw":6},{"path":"M-10 -8 C-21 -9 -20 5 -11 4 M10 -8 C21 -9 20 5 11 4","fill":"none","sw":2.4,"stroke":"=color"},{"path":"M-8 -17 H8 V-12 H5 C17 -5 13 12 5 17 H-5 C-13 12 -17 -5 -5 -12 H-8 Z","fill":"=color"},{"path":"M-12 -3 H12 L11.5 4 H-11.5 Z","fill":"=accent","sw":2}]},
+        {"when":"k==6","g":[{"path":"M-9 -4 L-18 -8 V-14 M9 -4 L18 -8 V-14 M-10 3 H-20 M10 3 H20 M-9 8 L-17 12 V17 M9 8 L17 12 V17","fill":"none","sw":5.4},{"path":"M-9 -4 L-18 -8 V-14 M9 -4 L18 -8 V-14 M-10 3 H-20 M10 3 H20 M-9 8 L-17 12 V17 M9 8 L17 12 V17","fill":"none","sw":2,"stroke":"=color"},{"path":"M-6 -11 Q-8 -18 -3 -18 L0 -15 L3 -18 Q8 -18 6 -11 Z","fill":"=color","sw":2.4},{"ellipse":[0,3,11.5,14,0.4,20],"fill":"=accent"},{"path":"M-10.5 -3 H10.5 M0 -3 V17","fill":"none","sw":2}]},
+        {"when":"k==7","g":[{"path":"M-11 9 C-13 -5 2 -17 20 -18 C20 -13 18 -9 16 -6 L11 -5 L13 -2 C10 3 6 6 2 8 L-1 6 L-1 10 C-4 11 -7 11 -11 9 Z","fill":"=color"},{"path":"M-19 17 L-9 7","fill":"none","sw":5.6},{"path":"M-19 17 L-9 7","fill":"none","sw":2.2,"stroke":"=color"},{"path":"M-9 7 Q2 -4 13 -12","fill":"none","sw":2.6,"stroke":"=accent"}]}
+      ]
+    }
+  }
+}

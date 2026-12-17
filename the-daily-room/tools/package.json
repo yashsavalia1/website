@@ -1,0 +1,7 @@
+{
+  "name": "the-daily-room-tools",
+  "private": true,
+  "description": "Only the tests need this. Building the site needs nothing but node.",
+  "type": "module",
+  "dependencies": { "playwright": "^1.66.0" }
+}
