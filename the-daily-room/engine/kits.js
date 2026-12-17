@@ -5,10 +5,15 @@
 (function (root) {
 'use strict';
 const q = s => "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+// text with {expressions} in it, as one expression: "It is {on?'on':'off'}." -> ('It is '+str(on?'on':'off')+'.')
+const tq = s => '(' + String(s).split(/\{([^{}]*)\}/).map((t, i) => i % 2 ? `str(${t})` : q(t)).join('+') + ')';
+const listOf = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
 const arr = x => x === undefined || x === null ? [] : Array.isArray(x) ? x : [x];
 const digitsOf = a => Array.isArray(a) ? a.map(Number) : String(a).split('').map(Number);
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const toMin = t => { if (typeof t === 'number') return t; const [hh, mm] = String(t).split(':').map(Number); return ((hh % 12) * 60 + (mm || 0)); };
+// "Box of matches" -> "the box of matches"; "Gran's key" stays as it is
+const the = (name, n) => { const own = /^\S+'s\b/.test(name), x = own ? name : name[0].toLowerCase() + name.slice(1); return n > 1 ? `${n} × ${x}` : own || /^(the|an?|your|my|some) /i.test(x) ? x : 'the ' + x; };
 const KITS = ['scenery', 'pickup', 'clue', 'container', 'exit', 'socket', 'switch'];
 const LOCKS = ['none', 'key', 'code', 'letters', 'symbols', 'keypad', 'time', 'dial', 'slider', 'switches', 'tiles', 'rotate', 'hold', 'items', 'condition'];
 const SFX_OK = {none: 'creak', key: 'unlock', code: 'unlock', letters: 'unlock', symbols: 'creak', keypad: 'solve', time: 'solve', dial: 'unlock', slider: 'chime', switches: 'solve', tiles: 'solve', rotate: 'solve', hold: 'clunk', items: 'solve', condition: 'chime'};
@@ -44,6 +49,7 @@ function expand(P0) {
   Object.keys(P.items).forEach(ensureItem);
 
   const goalsById = {};
+  const placed = [], artOf = {}; // what stands where: a close-up of a thing on a table shows the table, and the table's shows the thing
   objs.forEach((o, idx) => {
     if (!o || typeof o !== 'object') return E(o, 'each object is an object');
     const id = o.id;
@@ -121,6 +127,7 @@ function expand(P0) {
         widget = [{type: 'stepper', rows: [
           {label: L.hourLabel || 'Hour hand', var: V, step: 60, aria: ['Move hour hand back', 'Move hour hand forward']},
           {label: L.minuteLabel || 'Minute hand', var: V, step: L.step || 5, aria: ['Move minute hand back', 'Move minute hand forward']}]},
+          {type: 'text', style: 'cap', text: `Set to {clock(${V})}`},
           {type: 'button', label: L.button || BUTTON.time, onClick: S('_try')}];
       } else if (t === 'dial') {
         P.state[V] = L.start || 0;
@@ -172,6 +179,11 @@ function expand(P0) {
         if (!Object.keys(needs).length) E(o, 'a socket needs "needs": [items]');
       } else if (t === 'condition') { if (!L.when) E(o, 'a condition lock needs "when"'); }
     }
+    // confirm: the player has to press a button, so a dial can't be swept until it clicks
+    if (L && L.confirm && ['dial', 'slider', 'switches', 'tiles'].includes(L.type)) {
+      const {onRelease, onChange, ...quiet} = widget;
+      auto = false; widget = [quiet, {type: 'button', label: L.confirm === true ? 'TRY' : L.confirm, onClick: S('_try')}];
+    }
     // only pass a value the prop can show: a list to a list parameter, a number to a number one
     if (bind.value && L && Array.isArray(params.value) !== Array.isArray(P.state[V])) delete bind.value;
     const withP = {...bind, ...(o.with || {})};
@@ -193,19 +205,22 @@ function expand(P0) {
       const off = (i - (contents.length - 1) / 2) * 34 * scale;
       return {use: P.items[it].prop, with: P.items[it].with || {}, at: [+(x + inside[0] * scale + off).toFixed(1), +(y + inside[1] * scale).toFixed(1)], scale: s, when: `${OPEN} && !${TAKEN}` + (o.when ? ` && (${o.when})` : '')};
     }).filter(Boolean) : [];
+    const under = anchor === 'table' ? placed.filter(p => p.wall === o.wall && p.box[0] <= x && x <= p.box[0] + p.box[2] && p.box[1] - 6 <= y && y <= p.box[1] + p.box[3]) : [];
+    under.forEach(p => p.above.push(node));
+    const above = [];
+    placed.push({wall: o.wall, box, node, above});
     const tip = [Math.round(cx), Math.max(22, Math.round(by - 14))];
     const wallNode = {g: [node, ...contentNodes]};
     if (kit === 'pickup') wallNode.hot = {label, box, tip, onClick: S('_take')};
     else if (kit === 'switch') wallNode.hot = {label, box, tip, onClick: S('_toggle')};
     else if (kit !== 'scenery') wallNode.hot = {label, box, tip, open: id};
-    if (vis && kit !== 'pickup') wallNode.when = o.when;
+    if (vis) wallNode.when = vis; // the hotspot goes with the picture: nothing invisible can be clicked
     if (o.layer === 'back') wall.g.unshift(wallNode); else wall.g.push(wallNode);
 
     // ---- actions
     const success = [
       {sfx: (L && L.sfx) || SFX_OK[L ? L.type : 'none']}, {set: {[OPEN]: true}},
-      {fb: {text: T.opened, ok: true}}, // using an item replaces the footer's "… selected. Use it on something."
-      ...(T.say || (L && (L.type === 'key' || L.type === 'items')) ? [{say: T.say || T.opened}] : []),
+      {fb: {text: T.opened, ok: true}}, ...(T.say ? [{say: T.say}] : []),
       ...arr(o.onOpen),
       ...(kit === 'exit' ? [{escape: {wall: o.wall, ...(o.exit && typeof o.exit === 'object' ? o.exit : {})}}] : [])
     ];
@@ -215,7 +230,7 @@ function expand(P0) {
       if (t === 'key') {
         P.actions[S('_use')] = [{guard: `!${OPEN}`}, ...blocked,
           {if: `selected==${q(L.item)}`, then: [...(L.consume === false ? [] : [{take: L.item}]), ...success],
-            else: [{wrong: `{has(${q(L.item)})?${q(T.select || `Select the ${itemName(L.item).toLowerCase()} in your inventory first.`)}:${q(T.locked || T.look || 'It is locked.')}}`}]}];
+            else: [{wrong: `{selected!=''?${tq(T.wrongItem || 'That is no use here.')}:has(${q(L.item)})?${tq(T.select || 'Choose something from your inventory first.')}:${tq(T.locked || T.look || 'It is locked.')}}`}]}];
       } else if (t === 'items') {
         const needs = L.needsMap, total = Object.values(needs).reduce((a, b) => a + +b, 0);
         const branches = Object.entries(needs).reduce((elseB, [it, n]) => [{if: `selected==${q(it)} && ${S('got_' + it)}<${n}`,
@@ -224,10 +239,10 @@ function expand(P0) {
           else: elseB}], [{wrong: T.needs || T.wrong || `It needs something else.`}]);
         P.actions[S('_use')] = [{guard: `!${OPEN}`}, ...blocked, ...branches];
       } else if (auto) {
-        P.actions[S('_auto')] = [{guard: `!${OPEN}`}, {if: `${req} && ${answerExpr}`, then: success}];
+        P.actions[S('_auto')] = [{guard: `!${OPEN}`}, {if: `${req} && ${answerExpr}`, then: success, ...(o.text && o.text.wrong && ['dial', 'slider', 'rotate'].includes(L.type) ? {else: [{fb: T.wrong}]} : {})}];
         if (L.type === 'hold') P.actions[S('_auto')] = [{guard: `!${OPEN}`}, ...blocked, ...success];
       } else if (t === 'condition') {
-        P.rules.push({when: `(${L.when}) && !${OPEN}`, do: [{sfx: L.sfx || SFX_OK.condition}, {set: {[OPEN]: true}}, ...arr(o.onOpen), ...(kit === 'exit' ? [{escape: {wall: o.wall}}] : [])]});
+        P.rules.push({when: `(${L.when}) && !${OPEN}`, do: [{sfx: L.sfx || SFX_OK.condition}, {set: {[OPEN]: true}}, ...arr(o.onOpen), ...(kit === 'exit' ? [{escape: {wall: o.wall, ...(o.exit && typeof o.exit === 'object' ? o.exit : {})}}] : [])]});
       } else {
         P.actions[S('_try')] = [{guard: `!${OPEN}`}, ...blocked,
           {if: answerExpr, then: success, else: [{wrong: T.wrong}, ...(t === 'keypad' ? [{reset: V}] : []), ...(L.countWrong ? [{inc: {[L.countWrong]: 1}}] : [])]}];
@@ -236,14 +251,14 @@ function expand(P0) {
     if (contents.length) {
       const names = contents.map(([i, n]) => (n > 1 ? `${n} × ` : '') + itemName(i));
       P.actions[S('_take')] = [{guard: (kit === 'pickup' ? '' : `${OPEN} && `) + `!${TAKEN}`}, {sfx: o.takeSfx || 'pick'}, {set: {[TAKEN]: true}},
-        {give: Object.fromEntries(contents.map(([i, n]) => [i, n]))}, {fb: T.take || `You take ${names.join(' and ').toLowerCase()}.`},
-        {say: T.added || `${names.join(' and ')} added to your inventory.`}, ...arr(o.onTake)];
+        {give: Object.fromEntries(contents.map(([i, n]) => [i, n]))}, {fb: T.take || `You take ${listOf(contents.map(([i, n]) => the(itemName(i), n)))}.`},
+        {say: T.added || `${listOf(names)} added to your inventory.`}, ...arr(o.onTake)];
     }
     if (kit === 'pickup') {
       const it = o.item;
       ensureItem(it);
       if (!P.items[it]) E(o, `pickup item "${it}" is neither an item nor a prop`);
-      P.actions[S('_take')] = [{guard: `!${TAKEN}`}, ...(o.requires ? [{if: `!${req}`, then: [{say: T.blocked}, {stop: true}]}] : []),
+      P.actions[S('_take')] = [{guard: vis}, ...(o.requires ? [{if: `!${req}`, then: [{say: T.blocked}, {stop: true}]}] : []),
         {sfx: o.takeSfx || 'pick'}, {set: {[TAKEN]: true}}, {give: {[it]: o.count || 1}}, {say: T.added || `${itemName(it)} added to your inventory.`}, ...arr(o.onTake)];
     }
     if (kit === 'switch') {
@@ -253,11 +268,12 @@ function expand(P0) {
 
     // ---- close-up view
     if (kit !== 'scenery' && kit !== 'pickup' && kit !== 'switch') {
-      const pad = Math.max(w, h) * .14 + 12;
+      const pad = Math.max(w, h) * .08 + 12;
       const vb = o.viewBox || [box[0] - pad, box[1] - pad, box[2] + 2 * pad, box[3] + 2 * pad].map(n => Math.round(n)).join(' ');
       const closeNode = {...node, with: {...withP, ...((o.closeup && o.closeup.with) || {})}};
       delete closeNode.when;
-      const art = [closeNode, ...contentNodes.map(n => ({...n, when: `${OPEN} && !${TAKEN}`}))];
+      const art = [...under.map(p => p.node), closeNode, ...contentNodes.map(n => ({...n, when: `${OPEN} && !${TAKEN}`}))];
+      artOf[id] = {art, at: under.length + 1, above};
       if (L && (L.type === 'key' || L.type === 'items')) {
         const its = L.type === 'key' ? [L.item] : Object.keys(L.needsMap || {});
         art.push({rect: box, exact: true, fill: 'transparent', stroke: 'none', onClick: S('_use'), label: L.target || (L.type === 'key' ? `Keyhole of the ${label.toLowerCase()}` : `Slots of the ${label.toLowerCase()}`), when: `!${OPEN}`});
@@ -272,13 +288,13 @@ function expand(P0) {
       if (L && widget) arr(widget).forEach(wd => ctl.push({...wd, when: `!${OPEN} && ${req}`}));
       if (L && L.type === 'none') ctl.push({type: 'button', label: L.button || BUTTON.none, onClick: S('_try'), when: `!${OPEN}`});
       if (contents.length) {
-        ctl.push({type: 'collect', when: `${OPEN} && !${TAKEN}`, label: contents.map(([i, n]) => (n > 1 ? `${n} × ` : '') + itemName(i).toUpperCase()).join(' AND '), onClick: S('_take')});
+        ctl.push({type: 'collect', when: `${OPEN} && !${TAKEN}`, label: listOf(contents.map(([i, n]) => (n > 1 ? `${n} × ` : '') + itemName(i))).toUpperCase(), onClick: S('_take')});
         ctl.push({type: 'text', when: `${OPEN} && ${TAKEN}`, text: T.empty});
       }
       if (ctl.length) body.push({type: 'controls', children: ctl});
       const look = T.look || '';
       P.views[id] = {title: o.title || label,
-        caption: L ? `{!${req}?${q(T.blocked)}:!${OPEN}?${q(look)}:${contents.length ? `${TAKEN}?${q(T.empty)}:''` : q(T.after || '')}}` : (T.look || ''),
+        caption: L ? `{!${req}?${tq(T.blocked)}:!${OPEN}?${tq(look)}:${contents.length ? `${TAKEN}?${tq(T.empty)}:''` : tq(T.after || '')}}` : (T.look || ''),
         body, ...(o.onLook ? {onOpen: arr(o.onLook)} : {})};
     }
 
@@ -288,6 +304,8 @@ function expand(P0) {
       goalsById[id] = {id, done: o.done || done, hints: o.hints};
     }
   });
+
+  for (const a of Object.values(artOf)) a.art.splice(a.at, 0, ...a.above);
 
   // goals: {"object": "id"} entries take that object's hints; the rest follow in object order
   const used = new Set();

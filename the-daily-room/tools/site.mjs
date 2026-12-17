@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds the playable site from days/, props/ and engine/. Needs only node.
- *   node tools/site.mjs <output folder> [--gallery]
+ *   node tools/site.mjs <output folder> [--gallery] [--drafts]
  * Every day is checked first. Any problem stops the build, so a bad day never goes live. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,10 +15,10 @@ const pad3 = n => String(n).padStart(3, '0');
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-/* files: puzzle files to include; leave out to take everything in days/ */
-export function buildSite(out, {files, gallery = false} = {}) {
-  const real = !files, dir = path.join(root, 'days'), problems = [];
-  files ||= fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => path.join(dir, f));
+/* files: puzzle files to include; leave out to take everything in days/ (and drafts/, when asked) */
+export function buildSite(out, {files, gallery = false, drafts = false} = {}) {
+  const real = !files, problems = [];
+  files ||= ['days', ...(drafts ? ['drafts'] : [])].map(d => path.join(root, d)).filter(d => fs.existsSync(d)).flatMap(d => fs.readdirSync(d).filter(f => /^\d+\.json$/.test(f)).map(f => path.join(d, f)));
   const L = loadLibrary(), lib = packLibrary(L);
   problems.push(...L.errors);
   const days = files.map(f => {
@@ -86,6 +86,6 @@ export function buildSite(out, {files, gallery = false} = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const out = process.argv.slice(2).find(a => !a.startsWith('--'));
   if (!out) { console.error('usage: node tools/site.mjs <output folder> [--gallery]'); process.exit(1); }
-  try { const l = buildSite(path.resolve(out), {gallery: process.argv.includes('--gallery')}); console.log(`built ${l.length} days into ${out}; latest is #${l[0].n} ${l[0].title}`); }
+  try { const l = buildSite(path.resolve(out), {gallery: process.argv.includes('--gallery'), drafts: process.argv.includes('--drafts')}); console.log(`built ${l.length} days into ${out}; latest is #${l[0].n} ${l[0].title}`); }
   catch (e) { console.error(e.message); process.exit(1); }
 }

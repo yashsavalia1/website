@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {buildSite} from '../tools/site.mjs';
-import {serve, open} from './serve.mjs';
+import {serve, open, playStep} from './serve.mjs';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -28,19 +28,9 @@ const snap = async label => { if (shots) await page.screenshot({path: path.join(
 await snap('start');
 for (const s of steps) {
   n++;
-  const times = s.times || 1;
   const desc = JSON.stringify(s);
   try {
-    if (s.click) for (let i = 0; i < times; i++) await page.locator(`[aria-label="${s.click.replace(/"/g, '\\"')}"]`).first().click({timeout: 4000});
-    else if (s.press) for (let i = 0; i < times; i++) await page.getByRole('button', {name: s.press, exact: true}).first().click({timeout: 4000});
-    else if (s.select) await page.locator(`.inv button[aria-label^="${s.select}"]`).first().click({timeout: 4000});
-    else if (s.back) await page.getByRole('button', {name: '← Back to room'}).click({timeout: 4000});
-    else if (s.turn) for (let i = 0; i < times; i++) { await page.getByRole('button', {name: s.turn === 'left' ? 'Turn left' : 'Turn right'}).click({timeout: 4000}); await page.waitForTimeout(80); }
-    else if (s.key) { const el = page.locator(`[aria-label="${s.on}"]`).first(); await el.focus(); for (let i = 0; i < times; i++) await el.press(s.key); }
-    else if (s.wait) await page.waitForTimeout(s.wait);
-    else if (s.expect) await page.getByText(s.expect, {exact: false}).first().waitFor({state: 'visible', timeout: 4000});
-    else if (s.expectItem) await page.locator(`.inv button[aria-label^="${s.expectItem}"]`).first().waitFor({timeout: 3000});
-    else if (s.expectWall) await page.locator('.wn', {hasText: s.expectWall}).waitFor({timeout: 3000});
+    await playStep(page, s);
     await page.waitForTimeout(+opt('--settle', 60));
     if (!s.wait && !s.expect && !s.expectItem && !s.expectWall) await snap(Object.values(s)[0] + '');
   } catch (e) {

@@ -16,20 +16,11 @@ node tests/play.mjs days/003.json --mobile
 
 The deploy checks every day again. If one is invalid, the deploy stops and the live site stays as it was. It does not play the walkthrough, so run `play.mjs` before pushing.
 
-### What every day has in common
+`WRITING-A-DAY.md` says what makes a good day, and what must stay the same and what must differ.
 
-- 4 walls, 7 goals, 3 hints per goal. This keeps length and difficulty level.
-- Everything else should differ from past days: theme, setting, story, colours, fonts, puzzle ideas, locks, props and answers. Read the recent files in `days/` first.
-- No torn-up picture puzzles.
-- `sound.ambient` is `"none"` unless a sound has been listened to and approved. The generated loops are only noise, and nobody can judge them from a test.
+### Drafts
 
-### What the tests can't tell you
-
-A passing walkthrough only proves the intended path works. Look at the screenshots and ask:
-
-- Can a step be skipped? (The bakery's unlit neon sign was once readable, so its fuse was pointless.)
-- Does every clue say how to read it, without giving the answer?
-- Do the props stand out against the backdrop?
+Put unreleased days in `drafts/`. Git ignores it, because this repo is public and the files hold the solutions. `node tools/local.mjs` plays days and drafts on this computer. To release a draft, move it to `days/`.
 
 ## What's here
 
@@ -38,17 +29,16 @@ A passing walkthrough only proves the intended path works. Look at the screensho
 | `days/` | one JSON file per day, with its solution (`walkthrough`), which is left out of the published copy |
 | `props/` | 395 drawings the days are built from. `AUTHORING.md` says how to add more |
 | `engine/` | draws and runs a day, and the page around it |
-| `tools/` | `site.mjs` builds the site, `validate.mjs` checks days, `props.mjs` checks props and draws contact sheets |
-| `tests/` | `play.mjs` plays a day, `site.mjs` checks the page and sharing, `kits.mjs` operates every prop |
+| `tools/` | `site.mjs` builds the site, `local.mjs` plays it here with drafts, `validate.mjs` checks days, `variety.mjs` finds repeats, `props.mjs` checks props and draws contact sheets |
+| `tests/` | `play.mjs` plays a day's walkthrough, `blind.mjs` lets an agent play without the solution, `site.mjs` checks the page and sharing, `kits.mjs` operates every prop |
 
 ## Running it here
 
 ```bash
-node tools/site.mjs ../_site/the-daily-room --gallery
-python3 -m http.server -d ../_site
+node tools/local.mjs
 ```
 
-`--gallery` also builds `gallery.html`, a catalogue of every prop. The tests need `npm install` and `npx playwright install` in `tools/`.
+The tests need `npm install` and `npx playwright install` in `tools/`. `node tools/site.mjs <folder> --gallery` also builds a catalogue of every prop.
 
 ## Gotchas
 

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {buildSite} from '../tools/site.mjs';
-import {serve, open} from './serve.mjs';
+import {serve, open, playStep} from './serve.mjs';
 const i = process.argv.indexOf('--shots'), shots = i > 0 ? process.argv[i + 1] : null;
 if (shots) fs.mkdirSync(shots, {recursive: true});
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-room-site-'));
@@ -35,16 +35,7 @@ for (const mobile of [false, true]) {
   await page.getByRole('button', {name: 'ENTER THE ROOM'}).click();
   await page.getByRole('button', {name: 'Hint', exact: true}).click(); await page.getByRole('button', {name: /Reveal hint 1/}).click(); await page.getByRole('button', {name: 'Close'}).click();
   await page.getByRole('button', {name: 'Turn sound off'}).click();
-  for (const s of steps) {
-    const times = s.times || 1;
-    for (let k = 0; k < times; k++) {
-      if (s.click) await page.locator(`[aria-label="${s.click}"]`).first().click();
-      else if (s.press) await page.getByRole('button', {name: s.press, exact: true}).first().click();
-      else if (s.select) await page.locator(`.inv button[aria-label^="${s.select}"]`).first().click();
-      else if (s.back) await page.getByRole('button', {name: '← Back to room'}).click();
-      else if (s.turn) await page.getByRole('button', {name: 'Turn ' + s.turn}).click();
-    }
-  }
+  for (const s of steps) await playStep(page, s);
   await page.getByRole('button', {name: 'SHARE'}).click({timeout: 15000});
   await page.getByText('Copied.').waitFor(); await snap('3-results');
   const text = await page.evaluate(() => navigator.clipboard.readText());

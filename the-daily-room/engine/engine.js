@@ -1,6 +1,6 @@
 /* The Daily Room: renders and runs any puzzle file that follows SPEC.md. */
 {
-const {useState, useEffect, useRef, Fragment} = React;
+const {useState, useEffect, useLayoutEffect, useRef, Fragment} = React;
 const h = React.createElement;
 const K = DECore;
 const kd = fn => e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
@@ -114,7 +114,7 @@ const DEFAULT_TEXT = {
   hint: 'Hint', hintCount: ' · {hints} used', hintsTitle: 'Hints for where you are',
   hintsNone: 'Stuck? Reveal a hint. Each one is counted in your result.', reveal: 'Reveal hint {n} of {total}',
   hintsDone: "That's every hint for this step.", close: 'Close',
-  selected: '{name} selected. Use it on something.', escaped: 'YOU ESCAPED!', collect: 'COLLECT', inspect: 'Inspect',
+  selected: '{name} selected. Use it on something.', selectedView: '{name} selected. Inspect, or use on something.', escaped: 'YOU ESCAPED!', collect: 'COLLECT', inspect: 'Inspect',
   share: 'SHARE', replay: 'Play again', past: 'Past rooms', latest: 'Latest room', copied: 'Copied. Paste it anywhere.', copyBlocked: 'Your browser blocked copying. Select the text above instead.',
   solved: 'You escaped this room in {time} with {hints} {plural(hints,\'hint\',\'hints\')}.',
   time: 'Time', hintsUsed: 'Hints used', steps: 'One square per step: green without hints, yellow with some, red with all three.',
@@ -261,7 +261,7 @@ function exec(rt, list, s, loc) {
         const v = e[op], cc = C(), list2 = typeof v === 'string' ? [[v, 1]] : Array.isArray(v) ? v.map(x => [x, 1]) : Object.entries(v).map(([k, n]) => [k, K.ev(n, cc)]);
         for (const [id, n] of list2) {
           if (op === 'give') s.inv[id] = (s.inv[id] || 0) + (+n);
-          else { s.inv[id] = Math.max(0, (s.inv[id] || 0) - (+n)); if (!s.inv[id]) { delete s.inv[id]; if (s.sel === id) s.sel = null; } }
+          else { s.inv[id] = Math.max(0, (s.inv[id] || 0) - (+n)); if (!s.inv[id]) { delete s.inv[id]; if (s.sel === id) { s.sel = null; s.msg = ''; } } }
         }
         break;
       }
@@ -606,7 +606,7 @@ function inline(str) {
 }
 function Sketch({sk, P, c, cls}) {
   if (!sk) return null;
-  return h('svg', {className: 'sk ' + (cls || ''), viewBox: sk.viewBox || '0 0 70 80', 'aria-hidden': true},
+  return h('svg', {className: 'sk ' + (cls || '') + (sk.big ? ' big' : ''), viewBox: sk.viewBox || '0 0 70 80', 'aria-hidden': true},
     h('g', {fill: 'none', stroke: col(P, 'ink'), strokeWidth: 1.6, strokeLinecap: 'round'}, drawList(sk.g, c, {}, 'sk', {P})));
 }
 function Note({b, P, c}) {
@@ -622,16 +622,38 @@ function Note({b, P, c}) {
 function Shk({s, k, on, children}) { return on === false ? children : h('div', {key: k + s.shake, className: s.shake ? 'shk' : ''}, children); }
 
 function Art({b, P, s, rt, path, c}) {
-  const vb = b.viewBox.split(/[ ,]+/).map(Number);
+  const vb = b.viewBox.split(/[ ,]+/).map(Number), el = useRef(null), [view, setView] = useState(vb);
+  // a close-up of a wall: widen the view to the shape of its box on screen, then slide it back inside the room
+  useLayoutEffect(() => {
+    if (!b.backdrop) return;
+    const fit = () => {
+      const r = el.current.clientWidth / el.current.clientHeight, [W, H] = P.room.size; if (!r) return;
+      const w = Math.max(vb[2], vb[3] * r), hh = w / r, slide = (c0, len, max) => len >= max ? (max - len) / 2 : Math.min(Math.max(c0 - len / 2, 0), max - len);
+      setView([slide(vb[0] + vb[2] / 2, w, W), slide(vb[1] + vb[3] / 2, hh, H), w, hh]);
+    };
+    const o = new ResizeObserver(fit); o.observe(el.current); fit(); return () => o.disconnect();
+  }, [b.viewBox, b.shake && s.shake]); // a shake puts a new svg in place, so watch that one
+  const [gx, gy, gw, gh] = b.backdrop ? view : vb;
+  // the frame takes the shape of what it shows: tall for a door, wide for a shelf
+  const shape = Math.min(Math.max(vb[2] / vb[3], .8), 1.5), frame = b.backdrop && (b.size || 'l') === 'l' ? {aspectRatio: shape, width: `min(92vw, 560px, ${(shape * 56).toFixed(1)}vh)`} : undefined;
   const M = {P, rt, s, live: false, interactive: true, act: rt.act};
-  const svg = h('svg', {className: 'art ' + (b.size || 'l') + (b.frame && b.frame !== 'none' ? ' ' + b.frame : ''), viewBox: b.viewBox, role: 'img', 'aria-label': b.label ? K.text(b.label, c) : undefined},
+  const svg = h('svg', {className: 'art ' + (b.size || 'l') + (b.frame && b.frame !== 'none' ? ' ' + b.frame : '') + (b.backdrop ? ' onwall' : ''), ref: el, style: frame, viewBox: [gx, gy, gw, gh].join(' '), role: 'img', 'aria-label': b.label ? K.text(b.label, c) : undefined},
     h('g', PEN(P),
       b.backdrop ? drawList(P.room.background, c, {}, 'bg', M) : null,
       drawList(b.g, c, {}, path, M),
-      b.grain === false ? null : h('rect', {x: vb[0], y: vb[1], width: vb[2], height: vb[3], fill: 'url(#grain)', stroke: 'none', pointerEvents: 'none'})));
+      b.grain === false || !(b.backdrop || (b.frame && b.frame !== 'none')) ? null : h('rect', {x: gx - gw, y: gy - gh, width: 3 * gw, height: 3 * gh, fill: 'url(#grain)', stroke: 'none', pointerEvents: 'none'})));
   return b.shake ? h(Shk, {s, k: path}, svg) : svg;
 }
 
+/* a wheel's arrow: one step per click, and it keeps turning while it is held */
+function Arrow({up, label, disabled, step}) {
+  const t = useRef(null), spun = useRef(false), fn = useRef(step); fn.current = step;
+  const stop = () => { clearTimeout(t.current); t.current = null; };
+  useEffect(() => stop, []);
+  const down = () => { spun.current = false; stop(); const turn = () => { spun.current = true; fn.current(); t.current = setTimeout(turn, 110); }; t.current = setTimeout(turn, 400); };
+  return h('button', {className: 'arr', 'aria-label': label, disabled: disabled || undefined, onPointerDown: down, onPointerUp: stop, onPointerLeave: stop, onPointerCancel: stop, onContextMenu: e => e.preventDefault(),
+    onClick: () => { if (spun.current) spun.current = false; else step(); }}, h(Chev, {up}));
+}
 function Dials({b, P, s, rt, c, path}) {
   const arr = s.v[b.var] || [], n = b.count || arr.length;
   const labels = Array.isArray(b.values) ? b.values : null, N = labels ? labels.length : (b.values || 10);
@@ -646,11 +668,11 @@ function Dials({b, P, s, rt, c, path}) {
       ? h('div', {className: 'fdig', 'aria-label': K.text(A.shows || 'Dial {n} shows {label}', cc)},
           h('svg', {viewBox: b.symbolViewBox || '0 0 60 40'}, h('g', PEN(P), drawList(b.symbol, K.scope(c, {v, i}), {v, i}, path + '.sym', {P}))))
       : h('div', {className: 'dig', 'aria-label': K.text(A.shows || 'Wheel {n} shows {label}', cc)},
-          h('span', null, lab(K.pmod(v - 1, N))), h('b', null, lab(v)), h('span', null, lab(K.pmod(v + 1, N))));
+          h('span', null, lab(K.pmod(v + 1, N))), h('b', null, lab(v)), h('span', null, lab(K.pmod(v - 1, N))));
     return h('div', {className: 'wheel', key: i},
-      h('button', {className: 'arr', 'aria-label': K.text(A.up || 'Turn wheel {n} up', cc), onClick: () => step(i, 1), disabled: dis || undefined}, h(Chev, {up: true})),
+      h(Arrow, {up: true, label: K.text(A.up || 'Turn wheel {n} up', cc), step: () => step(i, 1), disabled: dis}),
       face,
-      h('button', {className: 'arr', 'aria-label': K.text(A.down || 'Turn wheel {n} down', cc), onClick: () => step(i, -1), disabled: dis || undefined}, h(Chev, {up: false})));
+      h(Arrow, {up: false, label: K.text(A.down || 'Turn wheel {n} down', cc), step: () => step(i, -1), disabled: dis}));
   }));
   const sub = b.submit && h('button', {className: 'main', onClick: () => rt.act(b.submit.onClick), disabled: dis || (b.submit.disabled !== undefined && K.cond(b.submit.disabled, c)) || undefined}, K.text(b.submit.label || 'TRY', c));
   if (b.look === 'lock') {
@@ -840,9 +862,13 @@ function Game({P}) {
   const scr = useRef(null);
   const T = P.text;
   useEffect(() => () => rt.clear(), []);
+  // on a phone the reply can be below the fold of a tall close-up
+  useEffect(() => { if (s.fb) document.querySelector('.view .cap')?.scrollIntoView({block: 'nearest'}); }, [s.fb, s.shake]);
   useEffect(() => { SND.muted = s.muted; if (SND.m) SND.m.gain.value = s.muted ? 0 : .8; }, [s.muted]);
   useEffect(() => { const e = scr.current; if (e) e.scrollLeft = (e.scrollWidth - e.clientWidth) / 2; }, [s.screen, s.startedAt, s.wall]);
-  const turnWall = d => { if (ref.current.escaped) return; SFX.step(); setHintOpen(false); rt.update(st => rt.enterWall(st, K.pmod(st.wall + d, P.walls.length))); };
+  // the footer says what is in hand, or nothing; older messages go when the player moves on
+  const selMsg = st => { const id = validSel(st); return id ? K.text(P.items[id].view ? T.selectedView : T.selected, K.scope(rt.ctx(st), {name: P.items[id].name})) : ''; };
+  const turnWall = d => { if (ref.current.escaped) return; SFX.step(); setHintOpen(false); rt.update(st => { st.msg = selMsg(st); rt.enterWall(st, K.pmod(st.wall + d, P.walls.length)); }); };
   useEffect(() => {
     if (s.screen !== 'game') return;
     const k = e => {
@@ -863,14 +889,14 @@ function Game({P}) {
     if (P.onStart) exec(rt, P.onStart, st, {});
     rt.commit(st);
   };
-  const pick = id => { if (ref.current.escaped) return; SFX.click(); setHintOpen(false); rt.update(st => rt.openView(st, id)); };
+  const pick = id => { if (ref.current.escaped) return; SFX.click(); setHintOpen(false); rt.update(st => { st.msg = selMsg(st); rt.openView(st, id); }); };
   const close = () => { SFX.click(); rt.update(st => rt.closeView(st)); };
   const selItem = id => {
     SFX.click();
     const cur = validSel(ref.current);
     const combo = cur && cur !== id && ((P.items[cur].combine || []).find(x => x.with === id) || ((P.items[id].combine || []).find(x => x.with === cur)));
     if (combo) { rt.act(combo.run, {a: cur, b: id}); return; }
-    rt.update(st => { if (validSel(st) === id) { st.sel = null; st.msg = ''; } else { st.sel = id; st.msg = K.text(T.selected, K.scope(rt.ctx(st), {name: P.items[id].name})); } });
+    rt.update(st => { if (validSel(st) === id) { st.sel = null; st.msg = ''; } else { st.sel = id; st.msg = selMsg(st); } });
   };
   const goals = P.goals;
   const goal = goals.find(g => !K.cond(g.done, c)) || goals[goals.length - 1];
@@ -934,7 +960,7 @@ function Game({P}) {
         h(Timer, {a: s.startedAt, b: s.endedAt, label: T.timer}),
         h('button', {className: 'tb', 'aria-label': s.muted ? T.soundOn : T.soundOff, 'aria-pressed': s.muted, onClick: mute}, h(Spk, {off: s.muted})),
         rc ? h('span', {className: 'rc'}, T.restartQ + ' ', h('button', {className: 'tb', onClick: start}, T.yes), h('button', {className: 'tb', onClick: () => setRc(false)}, T.no))
-          : h('button', {className: 'tb', onClick: () => setRc(true)}, T.restart))),
+          : h('button', {className: 'tb', 'aria-label': T.restart, onClick: () => setRc(true)}, h('span', {className: 'wide'}, T.restart), h('svg', {className: 'thin', width: 22, height: 22, viewBox: '0 0 24 24', 'aria-hidden': true}, h('path', {d: 'M19 12a7 7 0 1 1-2.1-5M19 3v5h-5', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round'}))))),
     h('main', null,
       h('div', {className: 'scr', ref: scr}, h(Room, {P, s, rt, live: true, onPick: pick})),
       h('div', {className: 'wn', 'aria-live': 'polite'}, (P.walls[s.wall].name || '') + ' ', P.walls.length > 1 ? P.walls.map((_, i) => h('i', {key: i, className: i === s.wall ? 'on' : ''})) : null),

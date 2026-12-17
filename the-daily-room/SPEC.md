@@ -51,7 +51,7 @@ Most days need no drawing and almost no effect lists. Place **props from the lib
 | `item`, `count` | for pickups: the item lying in the room |
 | `note` | for clues: a paper note (§5b note block) |
 | `when` | only exists while true (secret compartments, things revealed later) |
-| `text` | `look` (caption while locked), `blocked`, `wrong`, `opened`, `empty`, `select`, `needs`, `say`, `added`, `on`, `off` |
+| `text` | `look` (caption while locked), `blocked`, `wrong`, `wrongItem` (a key lock was given something else), `opened`, `empty`, `select`, `needs`, `say`, `added`, `on`, `off` |
 | `onOpen`, `onTake`, `onToggle`, `onLook` | extra effects (§7.1) |
 | `hints` | three hints; they become a goal (done when the object is taken or open). Place it in `goals` with `{ "object": "id" }`, or leave it out and it follows object order |
 | `layer: "back"` | drawn behind the wall's other nodes |
@@ -77,7 +77,7 @@ Most days need no drawing and almost no effect lists. Place **props from the lib
 | `items` | puts items in | `needs: { "fuse": 3 }` (same as an object's `needs`) |
 | `condition` | nothing: opens itself when a condition becomes true | `when` |
 
-All locks accept `sfx`, `button`, `label` and `aria`. Objects interact through state: a socket opening (`panel_open`) can power an exit (`requires`), a switch (`lamp_on`) can reveal a clue (`when`) or open a `condition` lock, and a chest's dials show on its hasp as you turn them.
+All locks accept `sfx`, `button`, `label` and `aria`. `dial`, `slider`, `switches` and `tiles` open by themselves when they are right. Give them `"confirm": "TEST IT"` (or `true`) to make the player press a button instead, so nobody can sweep a dial until it clicks; a wrong try then says `text.wrong`. Without `confirm`, `text.wrong` shows as a caption when a dial, slider or `rotate` is let go in the wrong place. Objects interact through state: a socket opening (`panel_open`) can power an exit (`requires`), a switch (`lamp_on`) can reveal a clue (`when`) or open a `condition` lock, and a chest's dials show on its hasp as you turn them.
 
 Everything in the sections below still works alongside objects, for the parts of a day that need something custom.
 
@@ -469,7 +469,7 @@ Blocks sit side by side and wrap on small screens. Every block takes `when`.
 | Block | What it is | Key fields |
 |---|---|---|
 | `art` | a drawing | `viewBox`; `size` s\|m\|l\|xl; `frame` zoom\|window\|round\|none; `backdrop: true` (draws `room.background` behind, for zooming into a wall); `shake`; `grain`; `label`; `g` |
-| `note` | paper | `style` journal (lined, handwritten) \| pinned (printed notice) \| letter \| card; `title`, `subtitle`, `paragraphs` (use `**bold**` and `*italic*`), `table: {head, rows}`, `sketch: {viewBox, g}` |
+| `note` | paper | `style` journal (lined, handwritten) \| pinned (printed notice) \| letter \| card; `title`, `subtitle`, `paragraphs` (use `**bold**` and `*italic*`), `table: {head, rows}`, `sketch: {viewBox, g, big}` (a small doodle in the corner; `big: true` for a diagram the player has to read) |
 | `controls` | a column of controls | `children` |
 | `row` | a row | `children` |
 | `button` | main button | `label`, `onClick`, `disabled`, `style: "alt"` |

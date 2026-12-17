@@ -1,0 +1,35 @@
+#!/usr/bin/env node
+/* Same shape, different everything else: compares all days and drafts, and fails on repeats.
+ *   node tools/variety.mjs */
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), bad = [];
+const days = ['days', 'drafts'].map(d => path.join(root, d)).filter(d => fs.existsSync(d)).flatMap(d => fs.readdirSync(d).filter(f => /^\d+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')))).sort((a, b) => a.number - b.number);
+const KEYS = ['click', 'press', 'select', 'back', 'turn', 'key'];
+const rows = days.map(P => {
+  const objs = P.objects || [], locks = objs.map(o => o.needs ? {type: 'items'} : typeof o.lock === 'string' ? {type: o.lock} : o.lock).filter(l => l && l.type);
+  const ids = (P.goals || []).map(g => g.object ? (objs.find(o => o.id === g.object) || {}).hints || [] : g.hints || []);
+  return {n: P.number, title: P.title, goals: ids.length, hints: ids.every(h => h.length === 3), walls: P.walls.length,
+    inputs: (P.walkthrough || []).filter(s => KEYS.some(k => k in s)).reduce((a, s) => a + (s.times || 1), 0),
+    room: (JSON.stringify(P.room || {}).match(/"use":\s*"(\w+)"/) || [])[1] || 'drawn', font: ((P.theme || {}).fonts || {}).display, bg: ((P.theme || {}).ui || {}).bg,
+    locks: locks.map(l => l.type).sort(), answers: locks.filter(l => l.answer !== undefined).map(l => l.type + ':' + JSON.stringify(l.answer)),
+    sets: [...new Set(locks.map(l => l.symbol).filter(Boolean))], props: new Set(objs.filter(o => o.kit !== 'scenery').map(o => o.prop)), exit: (objs.find(o => o.kit === 'exit' || o.exit) || {}).prop || 'drawn'};
+});
+for (const r of rows) {
+  console.log(`#${r.n} ${r.title}: ${r.walls} walls, ${r.goals} goals, ${r.inputs} inputs, ${r.room}, ${r.exit}, [${r.locks.join(' ')}]${r.sets.length ? ' symbols: ' + r.sets.join(' ') : ''}`);
+  if (r.goals !== 7) bad.push(`#${r.n} has ${r.goals} goals, not 7`);
+  if (r.walls !== 4) bad.push(`#${r.n} has ${r.walls} walls, not 4`);
+  if (!r.hints) bad.push(`#${r.n}: every goal needs exactly 3 hints`);
+  if (r.inputs < 60 || r.inputs > 125) bad.push(`#${r.n} takes ${r.inputs} inputs; keep it between 60 and 125`);
+}
+rows.forEach((a, i) => rows.slice(i + 1).forEach(b => {
+  const both = `#${a.n} and #${b.n}`;
+  for (const k of ['room', 'font', 'bg', 'exit']) if (a[k] && a[k] !== 'drawn' && a[k] === b[k]) bad.push(`${both} share the same ${k}: ${a[k]}`);
+  for (const x of a.answers) if (b.answers.includes(x)) bad.push(`${both} share an answer: ${x}`);
+  for (const x of a.sets) if (b.sets.includes(x)) bad.push(`${both} share a symbol set: ${x}`);
+  if (a.locks.length && a.locks.join() === b.locks.join()) bad.push(`${both} use exactly the same mix of locks`);
+  const same = [...a.props].filter(p => b.props.has(p)); if (same.length > 3) bad.push(`${both} share ${same.length} interactive props: ${same.join(', ')}`);
+}));
+if (bad.length) { console.log('\n' + bad.map(b => 'REPEAT OR OFF-SIZE: ' + b).join('\n')); process.exit(1); }
+console.log(`\nOK: ${rows.length} days, all the same size and all different`);
