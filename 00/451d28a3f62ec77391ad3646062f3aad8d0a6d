@@ -1,0 +1,23 @@
+.github/workflows/deploy.yml
+  s_f1a24ab636e289::t_5c4bc43a8eccd0 25
+README.md
+  s_f1a24ab636e289::t_d746d0968f5bf8 5,7
+the-daily-room/index.html
+  s_f1a24ab636e289::t_0eb35dafba9350 1,6-22,24-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "00451d28a3f62ec77391ad3646062f3aad8d0a6d",
+  "prompts": {},
+  "sessions": {
+    "s_f1a24ab636e289": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10946cdb-e81f-4a79-aa95-4748ea3f06b4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}
