@@ -1,0 +1,23 @@
+the-daily-room/tests/site.mjs
+  s_f1a24ab636e289::t_216ef18c5a45ac 68
+  s_f1a24ab636e289::t_281ff67a9e0e3a 32-42
+the-daily-room/engine/engine.js
+  s_f1a24ab636e289::t_dd19327733cd62 1018-1021,1027
+  s_f1a24ab636e289::t_12a424aeda3b27 1010-1012,1016-1017,1037,1045-1047
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e60fd1e14164892dc6f48634cc49fdb1ed2706cf",
+  "prompts": {},
+  "sessions": {
+    "s_f1a24ab636e289": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10946cdb-e81f-4a79-aa95-4748ea3f06b4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}
