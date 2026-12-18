@@ -1,7 +1,7 @@
 {
   "engine": "1.0",
   "number": 3,
-  "date": "2026-12-18",
+  "date": "2026-12-17",
   "door": {"prop":"airlockDoor","with":{"accent":"flame"}},
   "title": "Airlock Nine",
   "meta": {"search":"A point-and-click escape room game set on a tiny space station on the last day of your shift. The station's computer has misplaced your keycard because she doesn't want to be left alone. Open the shutters, count the moons, aim the dish, follow the shuttle line, wake the cleaning robot and route the power around the ring to reach the shuttle home. Hand-drawn flat 2D illustration in cold blue and orange, like a small room escape adventure game."},

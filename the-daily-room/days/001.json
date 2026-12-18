@@ -2,7 +2,7 @@
   "//": "A day of The Daily Room. Every field is described in SPEC.md.",
   "engine": "1.0",
   "number": 1,
-  "date": "2026-12-16",
+  "date": "2026-12-15",
   "door": {"prop": "plankDoor", "with": {"color": "blue"}},
   "title": "The Lighthouse Keeper",
   "meta": {

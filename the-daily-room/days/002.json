@@ -1,7 +1,7 @@
 {
   "engine": "1.0",
   "number": 2,
-  "date": "2026-12-17",
+  "date": "2026-12-16",
   "door": {"prop": "panelDoor", "with": {"color": "rose"}},
   "title": "Gran's Bakery",
   "meta": { "search": "A point-and-click escape room game set in a small bakery at dawn. You light the oven, read a message in the steam, pick fruit in the right order, add up a customer's order and find the word hidden in the menu to unlock the shop door. Hand-drawn flat 2D illustration in warm pink, cream and brick, like a small room escape adventure game." },
