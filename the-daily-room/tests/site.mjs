@@ -29,6 +29,17 @@ for (const mobile of [false, true]) {
   assert.equal(await page.locator('.past li').count(), Math.min(PAGE, days.length), 'past rooms does not show a page of rooms');
   assert.equal(await page.locator('.pager').count(), pages > 1 ? 1 : 0, 'pages are missing or not needed');
   await snap('2-past');
+  const scroll = () => page.evaluate(() => { const e = document.querySelector('.past'); return {top: e.scrollTop, max: e.scrollHeight - e.clientHeight}; });
+  if (pages > 1) {
+    // changing page keeps the scroll where it was, so Older can be pressed again and again from the bottom
+    await page.evaluate(() => { const e = document.querySelector('.past'); e.scrollTop = e.scrollHeight; });
+    await page.getByRole('link', {name: 'Older →'}).click(); await page.getByText(`Page 2 of ${pages}`).waitFor();
+    const at = await scroll(); assert(at.top > 0 && at.top >= at.max - 2, `page 2 jumped to the top (scroll ${at.top} of ${at.max})`);
+    // a room opened from page 2 leads back to page 2
+    await page.locator('.past li a').first().click(); await page.getByRole('button', {name: 'ENTER THE ROOM'}).waitFor();
+    await page.getByRole('link', {name: 'Past rooms'}).click(); await page.getByText(`Page 2 of ${pages}`).waitFor();
+    await page.goto(home + '#past-1'); await page.getByText(`Page 1 of ${pages}`).waitFor();
+  }
   for (let n = 2; n <= pages; n++) { await page.getByRole('link', {name: 'Older →'}).click(); await page.getByText(`Page ${n} of ${pages}`).waitFor(); }
   assert(page.url().endsWith(pages > 1 ? '#past-' + pages : '#past'));
   assert.equal(await page.locator('.past li').count(), days.length - (pages - 1) * PAGE, 'the last page lists the wrong rooms');
@@ -54,7 +65,7 @@ for (const mobile of [false, true]) {
   await page.evaluate(() => navigator.clipboard.writeText(''));
   await page.getByRole('button', {name: 'Share your result'}).click(); await page.getByText('Copied.').waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text, 'sharing from the room page gives a different text');
-  await page.getByRole('link', {name: 'Past rooms'}).click(); await page.getByText(/Escaped in/).waitFor(); await snap('5-past-solved');
+  await page.getByRole('link', {name: 'Past rooms'}).click(); await h1('Past rooms'); await page.goto(home + '#past-1'); await page.getByText(/Escaped in/).waitFor(); await snap('5-past-solved');
   await page.goto(home); await page.getByRole('button', {name: 'ENTER THE ROOM'}).click(); await page.getByRole('button', {name: 'Turn sound on'}).waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'the page scrolls sideways');
   assert.deepEqual(problems, []);

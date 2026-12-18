@@ -1007,17 +1007,24 @@ function Door({P, door = {}, open}) {
   const id = P.symbols[door.prop] ? door.prop : 'panelDoor', [w, hh] = P.__props[id].size, loc = {...P.symbols[id].params, ...door.with, open};
   return h('svg', {viewBox: `${-w / 2 - 4} ${-hh - 4} ${w + 8} ${hh + 6}`, 'aria-hidden': true}, h('g', PEN(P), drawList(P.symbols[id].g, K.scope(NOTHING, loc), loc, 's:' + id, {P})));
 }
-const PAGE = 10;
+const PAGE = 10, PAGE_KEY = 'the-daily-room-page';
+// #past opens the page last looked at in this tab; #past-N is a given page
+const lastPage = () => { try { return +sessionStorage.getItem(PAGE_KEY) || 1; } catch (e) { return 1; } };
 function Past({page}) {
   const P = useRef(null), solved = memory().solved;
   const pages = Math.ceil(DAYS.length / PAGE), pg = Math.min(Math.max(page || 1, 1), pages), from = (pg - 1) * PAGE;
-  const go = n => n === 1 ? '#past' : '#past-' + n;
+  const go = n => '#past-' + n;
+  try { sessionStorage.setItem(PAGE_KEY, pg); } catch (e) {}
+  // if the reader was at the bottom, the next page opens at the bottom too, next to Older
+  const box = useRef(null), atEnd = useRef(false);
+  useLayoutEffect(() => { const e = box.current; if (e && atEnd.current) e.scrollTop = e.scrollHeight; }, [pg]);
+  const onScroll = e => { const t = e.currentTarget; atEnd.current = t.scrollTop >= t.scrollHeight - t.clientHeight - 4; };
   const pager = pages > 1 ? h('nav', {className: 'pager', 'aria-label': 'Pages'},
     pg > 1 ? h('a', {className: 'tb', href: go(pg - 1)}, '← Newer') : h('span'),
     h('span', null, `Page ${pg} of ${pages}`),
     pg < pages ? h('a', {className: 'tb', href: go(pg + 1)}, 'Older →') : h('span')) : null;
   if (!P.current) P.current = prepare(HOUSE);
-  return h('div', {className: 'past'}, h(Defs, {P: P.current}),
+  return h('div', {className: 'past', ref: box, onScroll}, h(Defs, {P: P.current}),
     h('header', null, h('div', null, h('a', {className: 'mark', href: '#'}, 'THE DAILY ROOM'), h('h1', null, 'Past rooms')), h('a', {className: 'main', href: '#'}, 'LATEST ROOM')),
     h('ol', null, DAYS.slice(from, from + PAGE).map((d, j) => { const r = solved[d.n], i = from + j; return h('li', {key: d.n}, h('a', {href: '#day-' + d.n},
       h(Door, {P: P.current, door: d.door, open: !!r}),
@@ -1027,7 +1034,7 @@ function Past({page}) {
 /* ---------------------------------------------------------------- the page: #day-N, #past, or the latest day */
 function route() {
   const pm = location.hash.match(/^#past(?:-(\d+))?$/);
-  if (pm) return {past: true, page: +(pm[1] || 1)};
+  if (pm) return {past: true, page: pm[1] ? +pm[1] : lastPage()};
   const m = location.hash.match(/^#day-0*(\d+)$/);
   return {day: (m && DAYS.find(d => d.n === +m[1])) || DAYS[0]};
 }
@@ -1035,7 +1042,9 @@ function App() {
   const [r, setR] = useState(route);
   const [P, setP] = useState(null);
   const [err, setErr] = useState(false);
-  useEffect(() => { const f = () => { setP(null); setErr(false); setR(route()); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  const rNow = useRef(r); rNow.current = r;
+  // moving between pages of Past rooms keeps the same screen, so the scroll position stays where it was
+  useEffect(() => { const f = () => { const nr = route(); if (!(rNow.current.past && nr.past)) setP(null); setErr(false); setR(nr); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   useEffect(() => {
     let here = true;
     startAmb('none');
