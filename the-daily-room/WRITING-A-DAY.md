@@ -4,7 +4,7 @@ A day is one JSON file. `SPEC.md` is the format; §0 (objects) covers most of wh
 
 ## The shape never changes
 
-Players come back for a familiar format, so every day has the same size and difficulty. `days/002.json` (Gran's Bakery) is the yardstick, approved by the owner.
+Players come back for a familiar format, so every day has the same size and a difficulty in a narrow band. `days/002.json` (Gran's Bakery) is the yardstick, approved by the owner.
 
 - 4 walls, 7 goals, 3 hints per goal, 60 to 125 inputs in the walkthrough.
 - The 7 goals follow this rhythm, in roughly this order:
@@ -15,7 +15,9 @@ Players come back for a familiar format, so every day has the same size and diff
   5. **Use it.** The reward changes the room again.
   6. **Think.** The best puzzle of the day, and it needs that change.
   7. **Leave.** Quick and satisfying.
-- Aim for a blind player's difficulty of 4.5 to 5.5 out of 10 (the bakery is 3). The three Think steps should each need a real moment of thought: an inference, an order to work out, a rule with a twist, two clues that only make sense together. Copying a symbol or a number from one place to another doesn't count.
+- **Difficulty moves a little from day to day.** Pick a target between 3 and 4.5 on a blind player's 10-point scale (the bakery is 3), and keep the average near 3.75. Mix easy and harder days, and never put two 4.5s in a row. Say the target in `meta.difficulty`.
+- **Thinking means noticing and connecting, not calculating.** The thought is in finding which clue matters, which two go together, or what order things go in. Once found, the answer should go into the lock as the player sees it, or after one obvious step that the room itself shows, such as reading the marked letters top to bottom. Avoid mental arithmetic, unit or angle conversions, counting more than a handful, and decoding with a rule the player has to invent. A room may have one small transformation, on a harder day, and only if the room states the rule.
+- The three Think steps should still each need a real moment of thought. On an easy day that can be spotting which clue goes where. On a harder day, two clues that only make sense together, or an order to work out.
 - Harder means more thinking. It never means a longer walk, smaller text, a vaguer clue, a pixel hunt or an unfair leap. After the third hint or the reveal, the player should say "of course".
 - No lock should fall to sweeping or a few guesses. Use `confirm`, more options, or a cost-free reply that sends the player back to the clue.
 - A goal never needs more than two clues. Never three.
@@ -30,7 +32,7 @@ Theme, place, story, tone, colours, fonts, backdrop, exit, the kind of thinking,
 
 - **Cause and effect you can see.** Lighting the bakery's oven steams up a mirror on the same wall. Say what changed in `text.opened`, and say where to look if it's on another wall.
 - **Clues are things that belong in the place**, not notes that say "the code is in the painting".
-- **No skipping.** Before a step is done, its clue must be hidden, not just greyed out. For clue text that needs power, write `"text": "=power_open?'WORDS':''"`. Ask of each lock: could I open this without the step before it?
+- **No skipping.** A lock with few settings (a dial, slider, time, lever row, short keypad or a couple of picture wheels: 200 or fewer) must refuse to move until its clue exists: give it `"requires"` with the state its clue appears in, and a `blocked` line saying why. Codes and longer words are safe; nobody guesses them. `node tools/variety.mjs` fails on any that are open from the start. Before a step is done, its clue must be hidden, not just greyed out. For clue text that needs power, write `"text": "=power_open?'WORDS':''"`. Ask of each lock: could I open this without the step before it?
 - **No red herrings that look like clues.** Digits, symbols, letters and odd counts on scenery will be tried on locks. Check the defaults of decorative props (a calendar's ringed day, a clock's time, a plaque's words, symbols on a chest) and set them to something harmless.
 - **Anything big or curious answers a click.** A crate or dresser that ignores the player feels broken. Give it `"kit": "clue"` and one line in `text.look`. Don't let that line sound like a clue.
 - **Don't hand over the answer in the step before it.** Say that something changed, not what to do about it.
@@ -40,6 +42,7 @@ Theme, place, story, tone, colours, fonts, backdrop, exit, the kind of thinking,
 - **Hints**: the first points at the right area, the second names the two clues, the third gives the answer outright. Each must make sense on its own.
 - No torn-up picture puzzles.
 - `"sound": { "ambient": "none" }`. Always.
+- The top-level `door` (its picture in Past rooms) is drawn with the site's colours, not the room's. Use library colour names or `#hex` there.
 
 ## Placing things
 
@@ -68,4 +71,4 @@ node tools/variety.mjs
 
 In the walkthrough, also `expect` the important clues and one wrong try, so it proves that they show.
 
-Then have somebody play it who hasn't seen the file. `tests/blind.mjs` lets an agent do that: it gives a picture and what can be clicked, never the solution.
+Then have somebody play it who hasn't seen the file. `tests/blind.mjs` lets an agent do that: it gives a picture and what can be clicked, never the solution. Give the player `tests/PLAYTESTER.md` and a copy of the day outside this folder, so they can't read the answers. Fix what they report, then have a new player try it. The room is done when a fresh player escapes, rates it within one point of the target, and calls nothing unfair.

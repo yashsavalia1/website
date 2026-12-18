@@ -114,8 +114,8 @@ const DEFAULT_TEXT = {
   hint: 'Hint', hintCount: ' · {hints} used', hintsTitle: 'Hints for where you are',
   hintsNone: 'Stuck? Reveal a hint. Each one is counted in your result.', reveal: 'Reveal hint {n} of {total}',
   hintsDone: "That's every hint for this step.", close: 'Close',
-  selected: '{name} selected. Use it on something.', selectedView: '{name} selected. Inspect, or use on something.', escaped: 'YOU ESCAPED!', collect: 'COLLECT', inspect: 'Inspect',
-  share: 'SHARE', replay: 'Play again', past: 'Past rooms', latest: 'Latest room', copied: 'Copied. Paste it anywhere.', copyBlocked: 'Your browser blocked copying. Select the text above instead.',
+  selected: '{name} selected. Use it on something.', deselected: '{name} put away. Nothing selected.', selectedView: '{name} selected. Inspect, or use on something.', escaped: 'YOU ESCAPED!', collect: 'COLLECT', inspect: 'Inspect',
+  share: 'SHARE', shareResult: 'Share your result', replay: 'Play again', past: 'Past rooms', latest: 'Latest room', copied: 'Copied. Paste it anywhere.', copyBlocked: 'Your browser blocked copying. Select the text above instead.',
   solved: 'You escaped this room in {time} with {hints} {plural(hints,\'hint\',\'hints\')}.',
   time: 'Time', hintsUsed: 'Hints used', steps: 'One square per step: green without hints, yellow with some, red with all three.',
   turnLeft: 'Turn left', turnRight: 'Turn right', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
@@ -523,7 +523,7 @@ function Grab({n, el, c, L, M}) {
   const up = () => {
     document.body.classList.remove('dragging');
     const S = st.current; if (!S) return;
-    if (S.holding) { S.holding = false; cancelAnimationFrame(S.raf); if (hold.var && !hold.keep) rt.update(s => { s.v[hold.var] = 0; }); }
+    if (S.holding) { S.holding = false; cancelAnimationFrame(S.raf); rt.update(s => { if (hold.var && !hold.keep) s.v[hold.var] = 0; if (hold.early) s.msg = K.text(hold.early, c); }); }
     if (d) setVal(S.val, true);
     st.current = null;
   };
@@ -896,15 +896,27 @@ function Game({P}) {
     const cur = validSel(ref.current);
     const combo = cur && cur !== id && ((P.items[cur].combine || []).find(x => x.with === id) || ((P.items[id].combine || []).find(x => x.with === cur)));
     if (combo) { rt.act(combo.run, {a: cur, b: id}); return; }
-    rt.update(st => { if (validSel(st) === id) { st.sel = null; st.msg = ''; } else { st.sel = id; st.msg = selMsg(st); } });
+    rt.update(st => { if (validSel(st) === id) { st.sel = null; st.msg = K.text(T.deselected, K.scope(rt.ctx(st), {name: P.items[id].name})); } else { st.sel = id; st.msg = selMsg(st); } });
   };
   const goals = P.goals;
   const goal = goals.find(g => !K.cond(g.done, c)) || goals[goals.length - 1];
   const nh = goal ? (s.hintSteps[goal.id] || 0) : 0, total = goal ? goal.hints.length : 0;
   const reveal = () => { if (!goal || nh >= total) return; SFX.click(); rt.update(st => { st.hintSteps[goal.id] = nh + 1; st.hints++; }); };
   const mute = () => { au(); rt.update(st => { st.muted = !st.muted; remember(m => { m.muted = st.muted; }); }); };
+  const squaresOf = st => goals.map(g => { const n = st.hintSteps[g.id] || 0; return !n ? '🟩' : n < g.hints.length ? '🟨' : '🟥'; }).join('');
+  // results saved before squares were kept: no hints means every step was green; otherwise they are unknown
+  const shareOf = r => {
+    const R = P.results, squares = r.squares || (r.hints ? '' : goals.map(() => '🟩').join(''));
+    const badge = (R.badges.find(b => b.maxHints === undefined || r.hints <= b.maxHints) || {}).label || '';
+    const sc = K.scope(c, {time: fmt(r.time), hints: r.hints, num: P.num, brand: 'The Daily Room', title: P.title, badge, squares, url: `${location.origin}${location.pathname}#day-${P.number}`});
+    return {sc, badge, squares, text: K.text(R.share, sc).replace(/\n\s*\n/g, '\n')};
+  };
+  const shareText = async text => {
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({text}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); setCp('copied'); } catch (e) { setCp('copyBlocked'); }
+  };
   useEffect(() => {
-    if (s.screen === 'results') remember(m => { m.solved[P.number] = m.solved[P.number] || {time: s.endedAt - s.startedAt, hints: s.hints}; });
+    if (s.screen === 'results') remember(m => { m.solved[P.number] = m.solved[P.number] || {time: s.endedAt - s.startedAt, hints: s.hints, squares: squaresOf(s)}; });
   }, [s.screen]);
   const kicker = K.text(P.intro.kicker || T.brand, c), numLine = `${T.brand} #${P.num}`;
 
@@ -920,19 +932,16 @@ function Game({P}) {
         h('div', {className: 'story'}, story.map((p, i) => h('p', {key: i}, inline(K.text(p, c))))),
         h('button', {className: 'main go', onClick: start}, T.enter),
         done ? h('p', {className: 'small'}, K.text(T.solved, K.scope(c, {time: fmt(done.time), hints: done.hints}))) : P.intro.help ? h('p', {className: 'small'}, K.text(P.intro.help, c)) : null,
+        done && cp === 'copyBlocked' ? h('pre', {className: 'share'}, shareOf(done).text) : null,
+        done ? h('button', {className: 'tb shareBtn', onClick: () => shareText(shareOf(done).text)}, T.shareResult) : null,
+        done && cp ? h('p', {className: 'small', 'aria-live': 'polite'}, T[cp]) : null,
         h('nav', {className: 'links'}, P.number !== DAYS[0].n ? h('a', {href: '#'}, T.latest) : null, h('a', {href: '#past'}, T.past)))));
   }
 
   if (s.screen === 'results') {
     const t = fmt(s.endedAt - s.startedAt), hn = s.hints, R = P.results;
-    const badge = (R.badges.find(b => b.maxHints === undefined || hn <= b.maxHints) || {}).label || '';
-    const squares = goals.map(g => { const n = s.hintSteps[g.id] || 0; return !n ? '🟩' : n < g.hints.length ? '🟨' : '🟥'; }).join('');
-    const rc2 = K.scope(c, {time: t, hints: hn, num: P.num, brand: 'The Daily Room', title: P.title, badge, squares, url: `${location.origin}${location.pathname}#day-${P.number}`});
-    const text = K.text(R.share, rc2);
-    const share = async () => {
-      if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({text}); return; } catch (e) { if (e.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(text); setCp('copied'); } catch (e) { setCp('copyBlocked'); }
-    };
+    const {sc: rc2, badge, squares, text} = shareOf({time: s.endedAt - s.startedAt, hints: hn, squares: squaresOf(s)});
+    const share = () => shareText(text);
     const bg = R.background;
     return h('div', {className: 'res'}, h(Defs, {P}),
       bg ? h('svg', {className: 'resbg', viewBox: bg.viewBox, preserveAspectRatio: bg.fit === 'meet' ? 'xMidYMid meet' : 'xMidYMid slice', 'aria-hidden': true},
@@ -998,19 +1007,27 @@ function Door({P, door = {}, open}) {
   const id = P.symbols[door.prop] ? door.prop : 'panelDoor', [w, hh] = P.__props[id].size, loc = {...P.symbols[id].params, ...door.with, open};
   return h('svg', {viewBox: `${-w / 2 - 4} ${-hh - 4} ${w + 8} ${hh + 6}`, 'aria-hidden': true}, h('g', PEN(P), drawList(P.symbols[id].g, K.scope(NOTHING, loc), loc, 's:' + id, {P})));
 }
-function Past() {
+const PAGE = 10;
+function Past({page}) {
   const P = useRef(null), solved = memory().solved;
+  const pages = Math.ceil(DAYS.length / PAGE), pg = Math.min(Math.max(page || 1, 1), pages), from = (pg - 1) * PAGE;
+  const go = n => n === 1 ? '#past' : '#past-' + n;
+  const pager = pages > 1 ? h('nav', {className: 'pager', 'aria-label': 'Pages'},
+    pg > 1 ? h('a', {className: 'tb', href: go(pg - 1)}, '← Newer') : h('span'),
+    h('span', null, `Page ${pg} of ${pages}`),
+    pg < pages ? h('a', {className: 'tb', href: go(pg + 1)}, 'Older →') : h('span')) : null;
   if (!P.current) P.current = prepare(HOUSE);
   return h('div', {className: 'past'}, h(Defs, {P: P.current}),
     h('header', null, h('div', null, h('a', {className: 'mark', href: '#'}, 'THE DAILY ROOM'), h('h1', null, 'Past rooms')), h('a', {className: 'main', href: '#'}, 'LATEST ROOM')),
-    h('ol', null, DAYS.map((d, i) => { const r = solved[d.n]; return h('li', {key: d.n}, h('a', {href: '#day-' + d.n},
+    h('ol', null, DAYS.slice(from, from + PAGE).map((d, j) => { const r = solved[d.n], i = from + j; return h('li', {key: d.n}, h('a', {href: '#day-' + d.n},
       h(Door, {P: P.current, door: d.door, open: !!r}),
-      h('span', {className: 'plate'}, h('b', null, `#${d.n} ${d.title}`), h('span', null, niceDate(d.date) + (i ? '' : ' · latest')), h('span', null, r ? `Escaped in ${fmt(r.time)}` : 'Not escaped yet')))); })));
+      h('span', {className: 'plate'}, h('b', null, `#${d.n} ${d.title}`), h('span', null, niceDate(d.date) + (i ? '' : ' · latest')), h('span', null, r ? `Escaped in ${fmt(r.time)}` : 'Not escaped yet')))); })), pager);
 }
 
 /* ---------------------------------------------------------------- the page: #day-N, #past, or the latest day */
 function route() {
-  if (location.hash === '#past') return {past: true};
+  const pm = location.hash.match(/^#past(?:-(\d+))?$/);
+  if (pm) return {past: true, page: +(pm[1] || 1)};
   const m = location.hash.match(/^#day-0*(\d+)$/);
   return {day: (m && DAYS.find(d => d.n === +m[1])) || DAYS[0]};
 }
@@ -1032,7 +1049,7 @@ function App() {
   }, [r]);
   if (err) return h('div', {className: 'boot'}, h('p', null, 'This room would not open. Check your connection.'), h('button', {className: 'main', onClick: () => location.reload()}, 'TRY AGAIN'));
   if (!P) return h('p', {className: 'boot'}, 'Opening the room…');
-  return r.past ? h(Past) : h(Game, {key: r.day.n, P});
+  return r.past ? h(Past, {page: r.page}) : h(Game, {key: r.day.n, P});
 }
 
 /* ---------------------------------------------------------------- prop gallery */

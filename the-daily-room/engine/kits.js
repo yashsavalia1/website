@@ -13,7 +13,7 @@ const digitsOf = a => Array.isArray(a) ? a.map(Number) : String(a).split('').map
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const toMin = t => { if (typeof t === 'number') return t; const [hh, mm] = String(t).split(':').map(Number); return ((hh % 12) * 60 + (mm || 0)); };
 // "Box of matches" -> "the box of matches"; "Gran's key" stays as it is
-const the = (name, n) => { const own = /^\S+'s\b/.test(name), x = own ? name : name[0].toLowerCase() + name.slice(1); return n > 1 ? `${n} × ${x}` : own || /^(the|an?|your|my|some) /i.test(x) ? x : 'the ' + x; };
+const the = (name, n) => { const own = /^(\S+ ){0,2}\S+'s\b/.test(name), x = own ? name : name[0].toLowerCase() + name.slice(1); return n > 1 ? `${n} × ${x}` : own || /^(the|an?|your|my|some) /i.test(x) ? x : 'the ' + x; };
 const KITS = ['scenery', 'pickup', 'clue', 'container', 'exit', 'socket', 'switch'];
 const LOCKS = ['none', 'key', 'code', 'letters', 'symbols', 'keypad', 'time', 'dial', 'slider', 'switches', 'tiles', 'rotate', 'hold', 'items', 'condition'];
 const SFX_OK = {none: 'creak', key: 'unlock', code: 'unlock', letters: 'unlock', symbols: 'creak', keypad: 'solve', time: 'solve', dial: 'unlock', slider: 'chime', switches: 'solve', tiles: 'solve', rotate: 'solve', hold: 'clunk', items: 'solve', condition: 'chime'};
@@ -236,7 +236,7 @@ function expand(P0) {
         const branches = Object.entries(needs).reduce((elseB, [it, n]) => [{if: `selected==${q(it)} && ${S('got_' + it)}<${n}`,
           then: [{take: it}, {inc: {[S('got_' + it)]: 1, [S('filled')]: 1}}, {sfx: L.pieceSfx || 'install'},
             {if: `${S('filled')}>=${total}`, then: success, else: [{fb: `{${S('filled')}} of ${total} in place.`}]}],
-          else: elseB}], [{wrong: T.needs || T.wrong || `It needs something else.`}]);
+          else: elseB}], [{wrong: T.needs && !T.select && !T.wrongItem ? T.needs : `{selected=='' && (${Object.keys(needs).map(it => `has(${q(it)})`).join(' || ')})?${tq(T.select || 'Choose something from your inventory first.')}:selected!=''?${tq(T.wrongItem || T.needs || T.wrong || 'It needs something else.')}:${tq(T.needs || T.wrong || 'It needs something else.')}}`}]);
         P.actions[S('_use')] = [{guard: `!${OPEN}`}, ...blocked, ...branches];
       } else if (auto) {
         P.actions[S('_auto')] = [{guard: `!${OPEN}`}, {if: `${req} && ${answerExpr}`, then: success, ...(o.text && o.text.wrong && ['dial', 'slider', 'rotate'].includes(L.type) ? {else: [{fb: T.wrong}]} : {})}];
@@ -280,7 +280,7 @@ function expand(P0) {
         art.push({rect: box, exact: true, rx: 10, cls: 'ready', fill: 'none', stroke: 'lamp', sw: 3, when: `!${OPEN} && (${its.map(i => `selected==${q(i)}`).join(' || ')})`});
       }
       if (L && L.type === 'rotate') closeNode.drag = {mode: 'rotate', var: V, center: [+cx.toFixed(1), +cy.toFixed(1)], step: L.step || 90, onRelease: S('_auto')}, closeNode.label = L.label || `Turn the ${label.toLowerCase()}`;
-      if (L && L.type === 'hold') art.push({rect: box, exact: true, fill: 'transparent', stroke: 'none', label: L.label || `Hold the ${label.toLowerCase()}`, hold: {ms: L.ms || 1500, sfx: L.holdSfx || 'ratchet', onComplete: S('_auto')}, when: `!${OPEN}`});
+      if (L && L.type === 'hold') art.push({rect: box, exact: true, fill: 'transparent', stroke: 'none', label: L.label || `Hold the ${label.toLowerCase()}`, hold: {ms: L.ms || 1500, sfx: L.holdSfx || 'ratchet', early: T.early || 'Not long enough. Keep holding.', onComplete: S('_auto')}, when: `!${OPEN}`});
       const body = [];
       if (o.note) body.push({type: 'note', ...o.note});
       if (!o.note || L) body.push({type: 'art', viewBox: vb, size: (o.closeup && o.closeup.size) || 'l', frame: 'zoom', backdrop: o.backdrop !== false, shake: true, label, g: art});
