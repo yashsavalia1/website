@@ -1,0 +1,386 @@
+{
+  "engine": "1.0",
+  "number": 4,
+  "date": "2026-12-18",
+  "door": {"prop": "elevatorDoor", "with": {"color": "mustard", "frame": "ironL", "text": "GO"}},
+  "title": "Form 27B",
+  "meta": { "search": "A point-and-click escape room game set in a 1970s government office after closing time. You work out your number in the queue, route your own file past five absent clerks, untangle the filing rules and put the right rubber stamp in the right box of the only form that lets you leave. Hand-drawn flat 2D illustration in mustard, olive and beige, like a small room escape adventure game." },
+  "story": {
+    "intro": [
+      "Some weeks ago you asked the Department of Departures where the exit was. They have been looking into it.",
+      "Tonight everyone else went home at five. The lift still works, but it only carries people with a stamped Form 27B.",
+      "Nobody has ever been given a Form 27B. Nobody is sure anyone has asked."
+    ],
+    "outro": "The lift reads your form twice, sighs, and takes you up. The department, it turns out, was in the basement. Outside it is raining, and nobody wants you to sign for it. On the back of the form, in very small print: \"Please keep this safe. You will need it to come back in.\""
+  },
+  "intro": { "preview": "lobby", "start": "lobby", "help": "Turn between all four walls. Inspect objects. Collect and use items. Find a way out." },
+  "theme": {
+    "googleFonts": "family=Special+Elite&family=Zilla+Slab:ital,wght@0,400;0,700;1,400&family=Patrick+Hand",
+    "fonts": { "display": "'Special Elite','Courier New',monospace", "body": "'Zilla Slab',Georgia,serif", "hand": "'Patrick Hand',cursive", "serif": "'Zilla Slab',Georgia,serif" },
+    "palette": { "beige": "#d3c6a2", "booth": "#4b4a2f", "lino": "#857a52" },
+    "ui": {
+      "bg": "#3a3a34", "text": "#efe6cc", "accent": "#d0a13c", "accentHi": "#e2b654", "accentLo": "#7d5f1e", "muted": "#c2b998", "line": "#5d5c4c",
+      "panel": "#47473d", "panelHi": "#55554a", "overlay": "#2a2a24f2", "slotLine": "#7b7a63", "dot": "#7b7a63", "preview": "#b9a667", "badge": "#7a7a3c"
+    }
+  },
+  "ui": { "loading": "Please take a seat. Please do not sit down.", "slots": 4, "text": { "startDesktop": "Use the arrows to turn between the four walls. Click anything that catches your eye." } },
+  "sound": { "ambient": "none" },
+  "consts": { "CLERKS": ["GRUBB", "PYM", "FINCH", "DOBBS", "NOOK"], "FACES": ["WELCOME", "APPROVED", "DENIED"], "STAMPS": ["stampRound", "stampSquare", "stampLong"] },
+  "state": { "stamped": false, "rung": false, "box": "" },
+  "symbols": {
+    "serviceBell": { "params": { "open": false, "empty": false, "desk": false }, "g": [
+      { "rect": [-130, -3, 260, 70, 0.6], "fill": "wood", "pen": true, "when": "desk" },
+      { "use": "ticketStub", "with": { "text": "QUEUE", "color": "pink" }, "at": [46, -14], "scale": 0.8, "when": "open && !empty" },
+      { "path": "M-42 -16 C-42 -62 42 -62 42 -16 Z", "fill": "steelL", "pen": true },
+      { "path": "M-28 -24 C-26 -42 -14 -48 -4 -49", "fill": "none", "stroke": "white", "sw": 4, "opacity": 0.9, "lc": "round" },
+      { "rect": [-7, -64, 14, 13, 0.4], "fill": "iron", "pen": true },
+      { "rect": [-50, -16, 100, 15, 0.6], "fill": "iron", "pen": true },
+      { "g": [ { "rect": [-55, -68, 110, 68], "exact": true, "fill": "transparent", "stroke": "none", "label": "Press and hold the service bell", "hold": { "ms": 1500, "sfx": "bell", "onComplete": [ { "set": { "rung": true } } ] } } ],
+        "when": "desk && !rung", "label": "Tap the service bell", "onClick": [ { "guard": "!rung" }, { "fb": "One short ding. Far away, somebody chooses not to hear it." } ] }
+    ] },
+    "deskTypewriter": { "params": { "desk": false }, "g": [
+      { "rect": [-200, -3, 400, 80, 0.6], "fill": "wood", "pen": true, "when": "desk" },
+      { "use": "typewriter", "with": { "text": "PLEASE IGNORE|OUR LAST LETTER.|AND THIS ONE.", "color": "rust" } },
+      { "rect": [-82, -136, 164, 136], "exact": true, "fill": "transparent", "stroke": "none", "when": "desk", "onClick": "typeOnIt", "label": "Keys of the typewriter" }
+    ] },
+    "fileFolder": [
+      { "poly": [[-36, -26], [-8, -26], [-2, -18], [36, -18], [36, 28], [-36, 28]], "j": 0.5, "fill": "ochre", "pen": true },
+      { "rect": [-28, -14, 58, 36, 0.5], "fill": "paper", "pen": true, "sw": 2 },
+      { "poly": [[-36, -6], [36, -6], [33, 28], [-36, 28]], "j": 0.5, "fill": "mustard", "pen": true },
+      { "rect": [-18, 5, 34, 12, 0.4], "fill": "cream", "pen": true, "sw": 2 }
+    ],
+    "postHatch": { "params": { "open": false, "empty": false, "on": false }, "g": [
+      { "use": "dumbwaiter", "with": { "open": "=open", "on": "=on", "color": "olive", "frame": "oakD" }, "at": [0, -113] },
+      { "use": "fileFolder", "at": [0, -62], "scale": 0.9, "when": "open && !empty" }
+    ] },
+    "formCabinet": { "params": { "open": false, "empty": false, "value": [0, 0, 0, 0] }, "g": [
+      { "use": "filingCabinet", "with": { "open": "=open", "empty": "=empty", "color": "olive", "color2": "sageD", "accent": "cream", "labels": ["FORM", "MORE", "MISC", "LOST"] } },
+      { "g": [ { "use": "paperForm", "at": [-16, -206], "scale": 0.62, "rotate": -6 }, { "use": "silverKey", "at": [24, -198], "scale": 0.5 } ], "when": "open && !empty" },
+      { "g": [
+        { "rect": [-37, -227, 74, 27, 0.5], "fill": "brass", "pen": true, "sw": 2.5 },
+        { "repeat": 4, "g": [
+          { "rect": ["=-32+i*16.5", -223, 14.5, 19, 0.2], "fill": "cream", "sw": 1.5 },
+          { "text": "{value[i]}", "at": ["=-24.7+i*16.5", -208], "size": 16, "font": "body", "weight": 700, "fill": "ink" }
+        ] }
+      ], "when": "!open" }
+    ] },
+    "bigForm": { "params": { "done": false }, "g": [
+      { "rect": [6, 6, 428, 380, 1], "fill": "paper", "pen": true },
+      { "rect": [6, 6, 428, 50, 0.8], "fill": "mustard", "pen": true },
+      { "text": "FORM 27B", "at": [24, 40], "anchor": "start", "size": 27, "font": "display", "fill": "ink" },
+      { "text": "Request to go home", "at": [416, 39], "anchor": "end", "size": 18, "font": "body", "fill": "ink" },
+      { "text": "Name: you.   Reason: it is after five.", "at": [24, 90], "anchor": "start", "size": 21, "font": "body", "fill": "ink" },
+      { "text": "Small print", "at": [24, 128], "anchor": "start", "size": 21, "font": "body", "weight": 700, "fill": "ink" },
+      { "text": "Nobody simply leaves. Everyone who leaves", "at": [24, 155], "anchor": "start", "size": 21, "font": "body", "fill": "ink" },
+      { "text": "here arrives somewhere else, and it is the", "at": [24, 182], "anchor": "start", "size": 21, "font": "body", "fill": "ink" },
+      { "text": "arriving that this form is for.", "at": [24, 209], "anchor": "start", "size": 21, "font": "body", "fill": "ink" },
+      { "text": "One stamp, in one box:", "at": [24, 252], "anchor": "start", "size": 21, "font": "body", "weight": 700, "fill": "ink" },
+      { "repeat": [0, 1, 2], "as": "b", "g": [
+        { "rect": ["=22+b*134", 264, 128, 110, 0.5], "fill": "cream", "pen": true, "sw": 2.5 },
+        { "text": "{at(['A','B','C'],b)}", "at": ["=86+b*134", 294], "size": 26, "font": "display", "fill": "rustD" },
+        { "text": "{at(['Stamp in','Do not stamp','Do not stamp'],b)}", "at": ["=86+b*134", 327], "size": 19, "font": "body", "fill": "ink", "when": "!done || b<2" },
+        { "text": "{at(['this box.','box A.','this box.'],b)}", "at": ["=86+b*134", 350], "size": 19, "font": "body", "fill": "ink", "when": "!done || b<2" }
+      ] },
+      { "g": [ { "ellipse": [0, 0, 60, 34], "exact": true, "fill": "rust", "fo": 0.16, "stroke": "rust", "sw": 4 }, { "text": "WELCOME", "at": [0, 8], "size": 22, "font": "display", "fill": "rustD" } ], "transform": "translate(354 334) rotate(-12)", "when": "done" }
+    ] },
+    "servingBoard": { "params": { "value": 41, "on": false, "open": false }, "g": [
+      { "rect": [-120, -134, 240, 133, 1], "fill": "charcoal", "pen": true },
+      { "rect": [-108, -122, 216, 34, 0.6], "fill": "mustard", "pen": true, "sw": 2 },
+      { "text": "NOW SERVING", "at": [0, -98], "size": 22, "font": "display", "fill": "ink", "spacing": 1 },
+      { "repeat": 2, "g": [
+        { "rect": ["=i*56-52", -80, 48, 68, 0.4], "fill": "black", "sw": 2 },
+        { "use": "sevenSegment", "with": { "k": "=i==0?floor(value/10):mod(value,10)" }, "at": ["=i*56-28", -46], "scale": 1.6, "when": "on" }
+      ] }
+    ] },
+    "counterWindow": { "params": { "open": false }, "g": [
+      { "rect": [-128, -250, 256, 250, 1], "fill": "oakD", "pen": true },
+      { "rect": [-110, -214, 220, 186], "exact": true, "fill": "booth", "pen": true },
+      { "g": [
+        { "rect": [-108, -62, 216, 32], "exact": true, "fill": "shadow", "stroke": "none", "opacity": 0.3 },
+        { "rect": [-98, -204, 196, 164, 1], "fill": "paper", "pen": true },
+        { "text": "WE ARE ALL OUT", "at": [0, -178], "size": 18, "font": "display", "fill": "rustD" },
+        { "line": [-82, -168, 82, -168, 0.4], "stroke": "ink", "sw": 1.5 },
+        { "text": "Ms Pym's files", "at": [0, -142], "size": 19, "font": "body", "weight": 700, "fill": "ink" },
+        { "text": "go to Mr Dobbs.", "at": [0, -120], "size": 19, "font": "body", "fill": "ink" },
+        { "text": "Mr Nook's files", "at": [0, -86], "size": 19, "font": "body", "weight": 700, "fill": "ink" },
+        { "text": "come from Mr Grubb.", "at": [0, -64], "size": 19, "font": "body", "fill": "ink" }
+      ], "when": "open" },
+      { "g": [
+        { "repeat": 9, "g": [ { "rect": [-110, "=-214+i*20.6", 220, 20.6, 0.5], "fill": "olive", "sw": 2 } ] },
+        { "rect": [-66, -142, 132, 44, 0.6], "fill": "cream", "pen": true },
+        { "text": "CLOSED", "at": [0, -112], "size": 26, "font": "display", "fill": "rustD" }
+      ], "when": "!open" },
+      { "rect": [-128, -250, 256, 34, 1], "fill": "oak", "pen": true },
+      { "text": "DEPARTURES", "at": [0, -226], "size": 20, "font": "display", "fill": "cream", "spacing": 2 },
+      { "rect": [-140, -30, 280, 20, 1], "fill": "oak", "pen": true }
+    ] },
+    "rubberStamp": { "params": { "k": 0 }, "g": [
+      { "ellipse": [0, 24, 25, 11], "fill": "charcoal", "pen": true, "when": "k==0" },
+      { "ellipse": [0, 17, 25, 11], "fill": "woodL", "pen": true, "when": "k==0" },
+      { "poly": [[-22, 12], [22, 12], [22, 34], [-22, 34]], "j": 0.5, "fill": "woodL", "pen": true, "when": "k==1" },
+      { "rect": [-22, 28, 44, 8, 0.4], "fill": "charcoal", "pen": true, "when": "k==1" },
+      { "rect": [-38, 14, 76, 14, 0.4], "fill": "woodL", "pen": true, "when": "k==2" },
+      { "rect": [-38, 27, 76, 8, 0.4], "fill": "charcoal", "pen": true, "when": "k==2" },
+      { "path": "M-6 16 C-4 4 -10 -2 -12 -12 H12 C10 -2 4 4 6 16 Z", "fill": "=at(['rust','mustard','teal'],k)", "pen": true },
+      { "circle": [0, -20, 14, 0.5], "fill": "=at(['rust','mustard','teal'],k)", "pen": true },
+      { "path": "M-7 -24 Q-4 -29 1 -29", "fill": "none", "stroke": "white", "sw": 3, "opacity": 0.6, "lc": "round" }
+    ] },
+    "stampFace": { "params": { "k": 0 }, "g": [
+      { "ellipse": [0, 0, 112, 100], "exact": true, "fill": "rustD", "pen": true, "when": "k==0" },
+      { "ellipse": [0, 0, 98, 86], "exact": true, "fill": "none", "stroke": "pink", "sw": 4, "when": "k==0" },
+      { "rect": [-108, -92, 216, 184, 1], "fill": "rustD", "pen": true, "when": "k==1" },
+      { "rect": [-96, -80, 192, 160, 1], "fill": "none", "stroke": "pink", "sw": 4, "when": "k==1" },
+      { "rect": [-136, -46, 272, 92, 1], "fill": "rustD", "pen": true, "when": "k==2" },
+      { "rect": [-125, -35, 250, 70, 1], "fill": "none", "stroke": "pink", "sw": 4, "when": "k==2" },
+      { "g": [ { "text": "{FACES[k]}", "at": [0, 12], "size": "=k==2?44:34", "font": "display", "fill": "cream" } ], "transform": "scale(-1 1)" }
+    ] },
+    "paperForm": { "params": { "done": false }, "g": [
+      { "rect": [-26, -34, 52, 68, 0.6], "fill": "paper", "pen": true },
+      { "rect": [-26, -34, 52, 15, 0.4], "fill": "mustard", "pen": true, "sw": 2 },
+      { "text": "27B", "at": [0, -22], "size": 13, "font": "display", "fill": "ink" },
+      { "path": "M-18 -10 H18 M-18 -2 H18 M-18 6 H4", "fill": "none", "stroke": "stoneD", "sw": 2 },
+      { "rect": [-4, 12, 22, 15], "exact": true, "fill": "none", "stroke": "stoneD", "sw": 1.5, "dash": "3 3", "when": "!done" },
+      { "circle": [5, 14, 15, 0.5], "fill": "rust", "fo": 0.25, "stroke": "rust", "sw": 3, "when": "done" },
+      { "path": "M-2 14 L4 20 L13 7", "fill": "none", "stroke": "rustD", "sw": 3.5, "lc": "round", "when": "done" }
+    ] },
+    "stampCupboard": { "params": { "open": false, "empty": false }, "g": [
+      { "use": "wallCupboard", "with": { "open": "=open", "empty": true, "color": "oak", "color2": "oakD" }, "at": [0, -88] },
+      { "g": [ { "repeat": 3, "g": [ { "use": "rubberStamp", "with": { "k": "=i" }, "at": ["=i*42-42", -102], "scale": 0.62 } ] } ], "when": "open && !empty" },
+      { "g": [
+        { "rect": [-9, -70, 18, 28, 0.4], "fill": "brass", "pen": true, "sw": 2 },
+        { "circle": [0, -60, 3.6, 0.2], "fill": "ink", "stroke": "none" },
+        { "poly": [[-2, -60], [2, -60], [3.5, -48], [-3.5, -48]], "exact": true, "fill": "ink", "stroke": "none" }
+      ], "when": "!open" },
+      { "rect": [-40, -172, 80, 20, 0.5], "fill": "cream", "pen": true, "sw": 2 },
+      { "text": "STAMPS", "at": [0, -157], "size": 15, "font": "display", "fill": "ink" }
+    ] }
+  },
+  "room": { "label": "The Department of Departures", "grain": true, "background": [ { "use": "officeRoom", "with": { "wall": "beige", "wall2": "mustard", "floor": "lino", "trim": "wood" } } ] },
+  "walls": [
+    { "id": "lobby", "name": "Lift lobby", "g": [] },
+    { "id": "counter", "name": "Counter wall", "g": [] },
+    { "id": "post", "name": "Post room wall", "g": [] },
+    { "id": "records", "name": "Records wall", "g": [] }
+  ],
+  "items": {
+    "ticketStub": { "name": "Queue ticket", "with": { "text": "QUEUE", "color": "pink" }, "view": "ticket" },
+    "file": { "name": "Your file", "view": "file", "icon": { "viewBox": "-44 -40 88 80", "g": [ { "use": "fileFolder" } ] } },
+    "silverKey": "Cupboard key",
+    "stampSet": { "name": "Three stamps", "icon": { "viewBox": "-44 -42 88 84", "g": [ { "use": "rubberStamp" } ] } },
+    "stampRound": { "name": "Round stamp", "view": "faceRound", "icon": { "viewBox": "-44 -42 88 84", "g": [ { "use": "rubberStamp", "with": { "k": 0 } } ] } },
+    "stampSquare": { "name": "Square stamp", "view": "faceSquare", "icon": { "viewBox": "-44 -42 88 84", "g": [ { "use": "rubberStamp", "with": { "k": 1 } } ] } },
+    "stampLong": { "name": "Long stamp", "view": "faceLong", "icon": { "viewBox": "-44 -42 88 84", "g": [ { "use": "rubberStamp", "with": { "k": 2 } } ] } },
+    "form": { "name": "Blank Form 27B", "view": "formBlank", "icon": { "viewBox": "-44 -42 88 84", "g": [ { "use": "paperForm" } ] },
+      "combine": [
+        { "with": "stampRound", "run": [ { "select": "stampRound" }, { "open": "formBlank" } ] },
+        { "with": "stampSquare", "run": [ { "select": "stampSquare" }, { "open": "formBlank" } ] },
+        { "with": "stampLong", "run": [ { "select": "stampLong" }, { "open": "formBlank" } ] }
+      ] },
+    "formStamped": { "name": "Stamped Form 27B", "view": "formDone", "icon": { "viewBox": "-44 -42 88 84", "g": [ { "use": "paperForm", "with": { "done": true } } ] } }
+  },
+  "views": {
+    "ticket": { "title": "Queue ticket", "caption": "It is still warm.", "body": [
+      { "type": "note", "style": "card", "title": "You are in the queue", "paragraphs": ["**Your number:** sorry, the printer is out of numbers.", "**At the counter now:** see the board.", "**Waiting in front of you:** four people."] }
+    ] },
+    "file": { "title": "Your file", "caption": "They have spelled your name in two ways, both wrong.", "body": [
+      { "type": "note", "style": "letter", "title": "Person wishing to leave: U. Vizzitor, or possibly U. Vissiter", "table": { "head": ["", "Day", "Month"], "rows": [["First visit", "26", "10"], ["Second visit", "14", "11"], ["Latest visit", "08", "12"]] }, "paragraphs": ["What they want: the exit.", "Form needed: 27B. Kept in the filing cabinet, under the usual rules."] }
+    ] },
+    "formBlank": { "title": "Form 27B", "caption": "{has('stampRound')?'Select a stamp, then click one of the boxes.':'Nobody has ever filled one in.'}", "body": [
+      { "type": "art", "viewBox": "0 0 440 392", "size": "l", "frame": "none", "grain": false, "shake": true, "label": "Form 27B", "g": [
+        { "use": "bigForm", "with": { "done": false } },
+        { "repeat": ["A", "B", "C"], "as": "b", "index": "i", "g": [ { "rect": ["=22+i*134", 264, 128, 110], "exact": true, "fill": "transparent", "stroke": "lamp", "sw": "=includes(STAMPS,selected)?4:0", "onClick": [ { "set": { "box": "=b" } }, { "run": "stampBox" } ], "label": "Box {b} of the form" } ] }
+      ] }
+    ] },
+    "formDone": { "title": "Form 27B", "caption": "Complete. There has never been one before.", "body": [
+      { "type": "art", "viewBox": "0 0 440 392", "size": "l", "frame": "none", "grain": false, "shake": true, "label": "Form 27B", "g": [
+        { "use": "bigForm", "with": { "done": true } }
+      ] }
+    ] },
+    "faceRound": { "title": "Round stamp", "caption": "The words on a stamp are always backwards.", "body": [ { "type": "art", "viewBox": "-160 -120 320 240", "size": "m", "frame": "none", "label": "Rubber face of the round stamp. Backwards, it says WELCOME.", "g": [ { "use": "stampFace", "with": { "k": 0 } } ], "grain": false } ] },
+    "faceSquare": { "title": "Square stamp", "caption": "The words on a stamp are always backwards.", "body": [ { "type": "art", "viewBox": "-160 -120 320 240", "size": "m", "frame": "none", "label": "Rubber face of the square stamp. Backwards, it says APPROVED.", "g": [ { "use": "stampFace", "with": { "k": 1 } } ], "grain": false } ] },
+    "faceLong": { "title": "Long stamp", "caption": "The words on a stamp are always backwards. This one is very worn.", "body": [ { "type": "art", "viewBox": "-160 -120 320 240", "size": "m", "frame": "none", "label": "Rubber face of the long stamp. Backwards, it says DENIED.", "g": [ { "use": "stampFace", "with": { "k": 2 } } ], "grain": false } ] }
+  },
+  "actions": {
+    "typeOnIt": [ { "if": "selected=='form'", "then": [ { "wrong": "The typewriter adds one word: PLEASE. Then it rubs it out. Form 27B is already typed." } ], "else": [ { "fb": "{selected!=''?'That will not go round the roller.':'You press a key. It types PLEASE. They all type PLEASE.'}" } ] } ],
+    "stampBox": [
+      { "guard": "!stamped" },
+      { "if": "!includes(STAMPS,selected)", "then": [ { "wrong": "{selected==''?'A finger leaves no mark. This wants a stamp.':'That leaves no mark. This wants a stamp.'}" }, { "stop": true } ] },
+      { "if": "selected=='stampRound' && box=='C'",
+        "then": [ { "sfx": "thud" }, { "set": { "stamped": true } }, { "take": ["form", "stampRound", "stampSquare", "stampLong"] }, { "give": "formStamped" }, { "open": "formDone" }, { "say": "WELCOME, in box C. The ink takes at once. You put the stamps down." } ],
+        "else": [ { "wrong": "{at(FACES,indexOf(STAMPS,selected))} in box {box}. The ink fades politely. Wrong word, wrong box, or both." } ] }
+    ]
+  },
+  "objects": [
+    { "id": "lift", "prop": "elevatorDoor", "wall": "lobby", "at": [270, 545], "label": "Lift", "kit": "exit", "with": { "text": "=stamped?'GO':'NO'", "color": "#b9ae8c", "frame": "ironL", "on": "=stamped" }, "lock": { "type": "items", "needs": { "formStamped": 1 }, "target": "Panel of the lift" },
+      "text": { "look": "{has('formStamped')?'The panel has seen what you are holding. It hums.':'The panel says: one Form 27B, stamped, please.'}", "needs": "{selected=='form'?'The lift reads your form and hands it back. No stamp.':'The panel only wants a stamped Form 27B.'}", "opened": "The lift reads every word. Then it opens." },
+      "exit": { "banner": "DEPARTURE GRANTED" },
+      "hints": ["Your form is complete. Someone should look at it.", "The lift in the lobby is waiting for a stamped Form 27B.", "Select the stamped Form 27B, then click the panel of the lift."] },
+    { "id": "notices", "prop": "corkBoard", "wall": "lobby", "at": [620, 205], "label": "Notices", "kit": "clue", "with": { "lines": ["PLEASE|RING THE|BELL", "PLEASE|DO NOT|RING", "PLEASE|IGNORE|NOTICES"] }, "text": { "look": "Three notices, all very sure of themselves." } },
+    { "id": "frontDesk", "prop": "writingDesk", "wall": "lobby", "at": [620, 545], "label": "Front desk", "kit": "clue", "text": { "look": "The drawers are locked. A label says the keys are in the drawers." } },
+    { "id": "bell", "prop": "serviceBell", "size": [110, 68], "wall": "lobby", "at": [620, 400], "label": "Service bell", "closeup": { "with": { "desk": true } }, "lock": { "type": "condition", "when": "rung", "sfx": "bell" }, "onOpen": [{ "fb": { "text": "Nobody comes. But a ticket slides out from under the bell.", "ok": true } }], "contains": ["ticketStub"],
+      "text": { "look": "For attention, press and keep pressing.", "empty": "You could ring again. You would only be ignored again." },
+      "hints": ["The lobby has a front desk. Try to get some attention.", "There is a service bell on the desk, and it wants more than a tap.", "Press and hold the service bell, then take the ticket."] },
+    { "id": "fern", "prop": "tallFern", "wall": "lobby", "at": [850, 545], "label": "Fern", "kit": "clue", "with": { "color": "rust" }, "text": { "look": "Plastic. It had to apply to be here." } },
+
+    { "id": "shutter", "prop": "counterWindow", "size": [280, 250], "wall": "counter", "at": [310, 410], "label": "Counter window", "kit": "clue", "with": { "open": "=serving_open" },
+      "text": { "look": "{serving_open?'Open at last, and nobody is in. They have left a card about where the files go.':'Shut. It opens when your number is called.'}" } },
+    { "id": "serving", "prop": "servingBoard", "size": [240, 134], "wall": "counter", "at": [690, 290], "label": "Number board", "with": { "on": "=bell_taken" }, "requires": "bell_taken", "lock": { "type": "slider", "answer": 55, "start": 39, "min": 31, "max": 60, "label": "Number to call", "show": "Number {v}", "marks": ["31", "60"], "confirm": "CALL IT" }, "onOpen": [{ "take": "ticketStub" }],
+      "text": { "look": "Number 39 has been at the counter since lunch. There is nobody left to call the next ones.", "blocked": "Dark. It wakes up when somebody takes a ticket.", "wrong": "{serving_v==39?'39 is still here, and still not you.':serving_v==54?'So close. Then the board notices the 4, and will not say it.':serving_v%10==4||floor(serving_v/10)==4?'The board clears its throat and refuses to say that one.':serving_v+' is called. Nobody stands up. Not even you.'}", "opened": "Fifty-five. That's you. The counter shutter rattles up.", "after": "Now serving: you." },
+      "hints": ["Your ticket has no number on it, but your number can be worked out.", "Count on from 39 for the four people on your ticket, then yourself. The sign over the bench says which numbers are left out.", "No number may have a 4 in it. The four in front of you are 50, 51, 52 and 53, and 54 is left out, so call 55."] },
+    { "id": "seats", "prop": "bench", "wall": "counter", "at": [690, 545], "label": "Bench", "kit": "clue", "text": { "look": "Bolted to the floor, in case it tries to leave." } },
+    { "id": "seatSign", "prop": "hangingSign", "wall": "counter", "at": [690, 375], "label": "Bench sign", "kit": "clue", "with": { "text": "NUMBERS WITH A 4|IN THEM ARE|NEVER CALLED", "color": "cream", "ink": "rustD" }, "text": { "look": "There was an incident with Number 4." } },
+
+    { "id": "hatch", "prop": "postHatch", "size": [170, 226], "wall": "post", "at": [230, 363], "label": "Post hatch", "closeup": { "size": "m" }, "with": { "on": "=serving_open" }, "requires": "serving_open", "lock": { "type": "tiles", "rows": 1, "cols": 5, "mode": "swap", "answer": [1, 3, 0, 4, 2], "start": [2, 0, 3, 1, 4], "aria": "Clerk {i+1}", "confirm": "SEND IT",
+        "cell": [ { "text": "{at(['1st','2nd','3rd','4th','5th'],i)}", "at": [50, 30], "size": 20, "font": "body", "fill": "stoneD" }, { "text": "{CLERKS[v]}", "at": [50, 68], "size": 27, "font": "display", "fill": "ink" } ] }, "contains": ["file"],
+      "text": { "look": "Your file has to visit five clerks in the right order. Click two names to swap them.", "wrong": "The file sets off, gets passed to the wrong person, and comes back.", "blocked": "The internal post only runs while a counter is open. None is.", "opened": "The hatch slides up. Your file has travelled eleven feet.", "empty": "Empty. The internal post has done its work for the year." },
+      "hints": ["The light on the post hatch is on. It wants five clerks in the right order.", "Two steps of the journey are on the card in the counter window. The other two are on the whiteboard on the records wall.", "The order is Pym, Dobbs, Grubb, Nook, Finch."] },
+    { "id": "rules", "prop": "pinnedNote", "wall": "post", "at": [480, 215], "scale": 1.3, "label": "Filing rules", "kit": "clue", "with": { "text": "FILING|RULES", "color": "cream", "ink": "rustD" },
+      "note": { "style": "pinned", "title": "The usual filing rules", "paragraphs": ["**Rule 1.** The cabinet opens with the date of the **first** visit.", "**Rule 2.** Rule 1 is wrong, sorry. Use the **latest** visit.", "**Rule 3.** Put the **month** first, then the day.", "**Rule 4.** Please ignore Rule 2. It was written in a hurry.", "**Rule 5.** Rule 4 is only for people who have visited **once or twice**."] } },
+    { "id": "stamps", "prop": "stampCupboard", "size": [220, 176], "wall": "post", "at": [740, 290], "label": "Stamp cupboard", "closeup": { "size": "m" }, "lock": { "type": "key", "item": "silverKey" }, "contains": ["stampSet"], "onTake": [{ "take": "stampSet" }, { "give": ["stampRound", "stampSquare", "stampLong"] }],
+      "text": { "look": "Locked. Stamps have to be kept away from the public.", "opened": "Three stamps. A stamp guide drops down under the cupboard.", "empty": "No stamps left. The whole department is powerless.", "take": "You take all three stamps.", "wrongItem": "The cupboard does not accept that as a reason.", "added": "Three stamps added to your inventory." },
+      "hints": ["The filing cabinet gave you more than a form.", "The stamp cupboard on the post room wall has a small keyhole.", "Select the cupboard key, click the stamp cupboard's keyhole, and take the three stamps."] },
+    { "id": "guide", "prop": "pinnedNote", "wall": "post", "at": [740, 348], "label": "Stamp guide", "kit": "clue", "when": "stamps_open", "with": { "text": "STAMP|GUIDE", "color": "cream", "ink": "navy" },
+      "note": { "style": "card", "title": "Stamp guide", "table": { "head": ["A form for", "is stamped"], "rows": [["Staying", "APPROVED"], ["Leaving", "DENIED"], ["Arriving", "WELCOME"]] }, "paragraphs": ["Please read the form first. Of its boxes, only **one** is telling the truth. We are looking into it."] } },
+    { "id": "parcels", "prop": "cardboardBox", "wall": "post", "at": [230, 545], "label": "Large box", "kit": "clue", "text": { "look": "Suggestions from the public. Still sealed." } },
+    { "id": "parcel", "prop": "cardboardBox", "wall": "post", "at": [375, 545], "label": "Small box", "kit": "clue", "text": { "look": "Replies to the suggestions. Also still sealed." }, "scale": 0.7, "flip": true },
+    { "id": "bin", "prop": "trashBin", "wall": "post", "at": [610, 545], "label": "Bin", "kit": "clue", "text": { "look": "Full of notices about keeping the bin empty." }, "with": { "color": "olive", "color2": "#6b6b38" } },
+    { "id": "stool", "prop": "stool", "wall": "post", "at": [740, 545], "label": "Stool", "kit": "clue", "text": { "look": "For staff to reach the stamps. Staff have to be approved to use it." } },
+
+    { "id": "cabinet", "prop": "formCabinet", "size": [120, 265], "requires": "hatch_taken", "wall": "records", "at": [220, 545], "scale": 1.15, "label": "Filing cabinet", "viewBox": "125 222 190 172", "lock": { "type": "code", "answer": "1208" }, "contains": ["form", "silverKey"], "onOpen": [{ "take": "file" }],
+      "text": { "look": "Four number wheels. A sticker says: the usual filing rules apply.", "blocked": "Four number wheels, and they will not turn. A sticker says: no file, no filing.", "wrong": "{cabinet_v==[1,0,2,6]?'Rule 4 would be proud of you. The cabinet is not.':'The cabinet stays shut. Somewhere, a rule has been broken.'}", "opened": "One blank Form 27B, never used, and a small key.", "empty": "The rest is forms for requesting forms." },
+      "hints": ["Your file says where Form 27B is kept.", "Inspect your file for the dates, then read the filing rules on the post room wall.", "You have visited three times, so Rule 4 is not for you and Rule 2 stands. Use the latest visit, month first: 1208."] },
+    { "id": "board", "prop": "whiteboard", "wall": "records", "at": [530, 178], "scale": 0.92, "label": "Whiteboard", "kit": "clue", "with": { "lines": ["BACK SOON (MARCH)", "Grubb: mine come from Dobbs", "Finch: mine come from Nook"], "colors": ["rustD", "navy", "navy"] }, "text": { "look": "Two more clerks, explaining whose fault it is." } },
+    { "id": "typingDesk", "prop": "writingDesk", "wall": "records", "at": [530, 545], "label": "Typing desk", "kit": "clue", "text": { "look": "Carbon paper in one drawer. Copies of the carbon paper in the other." } },
+    { "id": "typewriter", "prop": "deskTypewriter", "size": [164, 136], "closeup": { "with": { "desk": true } }, "wall": "records", "at": [530, 401], "label": "Typewriter", "kit": "clue", "text": { "look": "A letter to the public, almost finished." } },
+    { "id": "stores", "prop": "shelfUnit", "wall": "records", "at": [820, 545], "label": "Shelves", "kit": "clue", "with": { "color": "stoneD", "color2": "ironL" }, "text": { "look": "Paper clips, in order of seniority." } }
+  ],
+  "goals": [ { "object": "bell" }, { "object": "serving" }, { "object": "hatch" }, { "object": "cabinet" }, { "object": "stamps" },
+    { "id": "stamping", "done": "stamped", "hints": ["Form 27B needs one word in one box. Inspect everything you are carrying.", "The small print on the form and the stamp guide settle the word. The guide also says only one of the three boxes tells the truth, so try each box in turn and count.", "The form is for arriving, so the word is WELCOME. If C is the right box, only B is true. Put the round stamp in box C."] },
+    { "object": "lift" } ],
+  "walkthrough": [
+    {"click": "Lift"},
+    {"click": "Panel of the lift"},
+    {"expect": "only wants a stamped"},
+    {"back": true},
+    {"click": "Notices"},
+    {"expect": "very sure of themselves"},
+    {"back": true},
+    {"click": "Service bell"},
+    {"click": "Press and hold the service bell"},
+    {"expect": "One short ding"},
+    {"key": "Enter", "on": "Press and hold the service bell"},
+    {"expect": "Nobody comes."},
+    {"press": "COLLECT"},
+    {"expectItem": "Queue ticket"},
+    {"back": true},
+    {"select": "Queue ticket"},
+    {"press": "Inspect"},
+    {"expect": "four people"},
+    {"back": true},
+    {"turn": "right"},
+    {"expectWall": "Counter wall"},
+    {"click": "Counter window"},
+    {"expect": "Shut."},
+    {"back": true},
+    {"click": "Bench sign"},
+    {"expect": "an incident"},
+    {"back": true},
+    {"click": "Number board"},
+    {"expect": "since lunch"},
+    {"key": "ArrowRight", "on": "Number to call", "times": 15},
+    {"press": "CALL IT"},
+    {"expect": "So close"},
+    {"key": "ArrowRight", "on": "Number to call"},
+    {"press": "CALL IT"},
+    {"expect": "shutter rattles up"},
+    {"back": true},
+    {"click": "Counter window"},
+    {"expect": "Open at last"},
+    {"back": true},
+    {"turn": "right", "times": 2},
+    {"expectWall": "Records wall"},
+    {"click": "Whiteboard"},
+    {"expect": "whose fault"},
+    {"back": true},
+    {"turn": "left"},
+    {"expectWall": "Post room wall"},
+    {"click": "Post hatch"},
+    {"expect": "five clerks"},
+    {"click": "Clerk 1"}, {"click": "Clerk 4"},
+    {"click": "Clerk 2"}, {"click": "Clerk 3"},
+    {"click": "Clerk 4"}, {"click": "Clerk 5"},
+    {"press": "SEND IT"},
+    {"expect": "eleven feet"},
+    {"press": "COLLECT"},
+    {"expectItem": "Your file"},
+    {"back": true},
+    {"select": "Your file"},
+    {"press": "Inspect"},
+    {"expect": "Latest visit"},
+    {"back": true},
+    {"click": "Filing rules"},
+    {"expect": "once or twice"},
+    {"back": true},
+    {"turn": "right"},
+    {"click": "Filing cabinet"},
+    {"click": "Turn wheel 1 up"},
+    {"click": "Turn wheel 3 up", "times": 2},
+    {"click": "Turn wheel 4 down", "times": 4},
+    {"press": "TRY"},
+    {"expect": "Rule 4 would be proud"},
+    {"click": "Turn wheel 2 up", "times": 2},
+    {"click": "Turn wheel 3 down", "times": 2},
+    {"click": "Turn wheel 4 up", "times": 2},
+    {"press": "TRY"},
+    {"expect": "never used"},
+    {"press": "COLLECT"},
+    {"expectItem": "Blank Form 27B"},
+    {"back": true},
+    {"select": "Blank Form 27B"},
+    {"press": "Inspect"},
+    {"expect": "Nobody has ever filled"},
+    {"back": true},
+    {"click": "Typewriter"},
+    {"click": "Keys of the typewriter"},
+    {"expect": "already typed"},
+    {"back": true},
+    {"turn": "left"},
+    {"click": "Stamp cupboard"},
+    {"select": "Cupboard key"},
+    {"click": "Keyhole of the stamp cupboard"},
+    {"expect": "Three stamps."},
+    {"press": "COLLECT"},
+    {"expectItem": "Round stamp"},
+    {"back": true},
+    {"click": "Stamp guide"},
+    {"expect": "We are looking into it"},
+    {"back": true},
+    {"select": "Long stamp"},
+    {"press": "Inspect"},
+    {"expect": "very worn"},
+    {"back": true},
+    {"select": "Blank Form 27B"},
+    {"click": "Box A of the form"},
+    {"expect": "DENIED in box A"},
+    {"back": true},
+    {"select": "Round stamp"},
+    {"press": "Inspect"},
+    {"expect": "always backwards"},
+    {"back": true},
+    {"select": "Blank Form 27B"},
+    {"click": "Box B of the form"},
+    {"expect": "WELCOME in box B"},
+    {"click": "Box C of the form"},
+    {"expect": "The ink takes at once"},
+    {"expect": "never been one before"},
+    {"expectItem": "Stamped Form 27B"},
+    {"back": true},
+    {"turn": "left", "times": 2},
+    {"expectWall": "Lift lobby"},
+    {"click": "Lift"},
+    {"select": "Stamped Form 27B"},
+    {"click": "Panel of the lift"},
+    {"wait": 6000},
+    {"expect": "ESCAPED"}
+  ]
+}
