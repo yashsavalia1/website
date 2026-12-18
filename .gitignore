@@ -1,7 +1,3 @@
 node_modules/
 _site/
 .DS_Store
-/the-daily-room/props/_sheets/
-/the-daily-room/tools/package-lock.json
-# unreleased rooms: this repo is public, so pushing them would publish the solutions
-/the-daily-room/drafts/

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Daily Room has moved</title>
+<link rel="canonical" href="https://thedailyroom.io/">
+<meta name="robots" content="noindex">
+<script>
+// The Daily Room now lives at thedailyroom.io. Keep the #day-N or #past part of the link, and hand over this
+// browser's saved results once, because the new address cannot read this site's storage.
+(function () {
+  var to = 'https://thedailyroom.io/';
+  try {
+    var saved = JSON.parse(localStorage.getItem('the-daily-room') || 'null');
+    if (saved && saved.solved && Object.keys(saved.solved).length)
+      to += '?import=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({solved: saved.solved})))));
+  } catch (e) {}
+  location.replace(to + location.hash);
+})();
+</script>
+<meta http-equiv="refresh" content="3; url=https://thedailyroom.io/">
+</head>
+<body style="font-family:Georgia,serif;text-align:center;padding:15vh 20px;background:#1c2327;color:#ebdfc3">
+<p>The Daily Room has moved to <a href="https://thedailyroom.io/" style="color:#c4a04c">thedailyroom.io</a>.</p>
+</body>
+</html>
