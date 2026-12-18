@@ -1,0 +1,19 @@
+the-daily-room/days/005.json
+  s_b45306ee107ccf::t_46b7d36ad3620d 1-989
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4c71e911b1a24d83c7f0f3bd9c7cc4715c04552c",
+  "prompts": {},
+  "sessions": {
+    "s_b45306ee107ccf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15044b79-816c-408a-8581-4e565b5a654e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Yash Savalia <yashsavalia1@gmail.com>"
+    }
+  }
+}
